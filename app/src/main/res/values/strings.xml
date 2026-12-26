@@ -1,3 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MoneyMate</string>
+    <string name="tagline">Kelola Keuangan Pribadi Lebih Cerdas</string>
+
+    <!-- Auth -->
+    <string name="login_title">Selamat Datang Kembali</string>
+    <string name="login_subtitle">Masuk untuk mengelola keuangan Anda</string>
+    <string name="register_title">Buat Akun Baru</string>
+    <string name="register_subtitle">Mulai atur pemasukan, pengeluaran, dan tabungan</string>
+    <string name="hint_name">Nama Lengkap</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Konfirmasi Password</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="btn_biometric">Masuk dengan Biometrik</string>
+    <string name="forgot_password">Lupa Password?</string>
+    <string name="no_account">Belum punya akun? Daftar di sini</string>
+    <string name="have_account">Sudah punya akun? Masuk di sini</string>
+    <string name="profile_type_label">Jenis Profil Pengguna</string>
+    <string name="profile_general">Umum</string>
+    <string name="profile_student">Mahasiswa</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_transactions">Transaksi</string>
+    <string name="nav_savings">Tabungan</string>
+    <string name="nav_reports">Laporan</string>
+    <string name="nav_split_bill">Split Bill</string>
+    <string name="nav_profile">Profil</string>
+    <string name="nav_admin_users">Pengguna</string>
+    <string name="nav_admin_categories">Kategori</string>
 </resources>
