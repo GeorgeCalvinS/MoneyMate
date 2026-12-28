@@ -14,7 +14,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="88dp">
 
             <!-- Header -->
             <LinearLayout
@@ -230,7 +232,7 @@
                         android:layout_marginTop="10dp"
                         android:background="@color/bg_light"
                         android:gravity="center"
-                        android:text="Belum ada data grafik"
+                        android:text="@string/empty_chart"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -261,7 +263,8 @@
                 android:background="@color/surface_white"
                 android:gravity="center"
                 android:padding="20dp"
-                android:text="Belum ada transaksi. Tekan + untuk menambah."
+                android:text="@string/empty_transactions"
+                android:visibility="gone"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
@@ -274,7 +277,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
-        android:contentDescription="Tambah Transaksi"
+        android:contentDescription="@string/add_transaction"
         android:src="@drawable/ic_add"
         app:backgroundTint="@color/blue_accent"
         app:tint="@color/surface_white" />

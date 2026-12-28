@@ -32,7 +32,7 @@ class DatesTest {
         val date = date(2026, 12, 28, 9)
 
         assertEquals("Desember 2026", Dates.monthLabel(date))
-        assertEquals("28 Desember 2026", Dates.dayLabel(date))
+        assertEquals("28 Des 2026", Dates.shortDayLabel(date))
         assertEquals("Senin, 28 Desember 2026", Dates.fullDayLabel(date))
     }
 

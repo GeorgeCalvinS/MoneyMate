@@ -18,8 +18,9 @@ object Dates {
     /** Contoh: Desember 2026. */
     fun monthLabel(date: Date): String = SimpleDateFormat("MMMM yyyy", indonesian).format(date)
 
-    /** Contoh: 28 Desember 2026. */
-    fun dayLabel(date: Date): String = SimpleDateFormat("d MMMM yyyy", indonesian).format(date)
+    /** Contoh: 28 Des 2026. */
+    fun shortDayLabel(date: Date): String =
+        SimpleDateFormat("d MMM yyyy", indonesian).format(date)
 
     /** Contoh: Senin, 28 Desember 2026. */
     fun fullDayLabel(date: Date): String =

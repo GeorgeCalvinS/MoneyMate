@@ -35,3 +35,14 @@ fun View.padForSystemBars(includeBottom: Boolean = true) {
         insets
     }
 }
+
+/** Memberi jarak saat keyboard terbuka. Untuk bottom sheet, yang sudah mengatur navigation bar. */
+fun View.padForKeyboard() {
+    val originalBottom = paddingBottom
+    ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+        val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+        val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
+        view.updatePadding(bottom = originalBottom + (keyboard - systemBars).coerceAtLeast(0))
+        insets
+    }
+}

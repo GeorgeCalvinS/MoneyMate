@@ -45,6 +45,43 @@
     <string name="role_vip">VIP</string>
     <string name="role_admin">Admin</string>
 
+    <!-- Transactions -->
+    <string name="transactions_title">Riwayat Transaksi</string>
+    <string name="transactions_subtitle">Kelola pemasukan dan pengeluaran Anda</string>
+    <string name="search_transactions">Cari kategori atau catatan</string>
+    <string name="filter_all">Semua</string>
+    <string name="income">Pemasukan</string>
+    <string name="expense">Pengeluaran</string>
+    <string name="today">Hari ini</string>
+    <string name="yesterday">Kemarin</string>
+    <string name="empty_transactions">Belum ada transaksi. Tekan + untuk menambah.</string>
+    <string name="no_matching_transactions">Tidak ada transaksi yang cocok</string>
+    <string name="add_transaction">Tambah Transaksi</string>
+    <string name="edit_transaction">Ubah Transaksi</string>
+    <string name="hint_amount">Jumlah</string>
+    <string name="currency_prefix">Rp</string>
+    <string name="hint_date">Tanggal</string>
+    <string name="pick_date">Pilih tanggal</string>
+    <string name="hint_note">Catatan (opsional)</string>
+    <string name="category_label">Kategori</string>
+    <string name="category_with_icon" translatable="false">%1$s %2$s</string>
+    <string name="save_transaction">Simpan transaksi</string>
+    <string name="delete_transaction">Hapus transaksi</string>
+    <string name="transaction_saved">Transaksi disimpan</string>
+    <string name="transaction_deleted">Transaksi dihapus</string>
+    <string name="undo">Urungkan</string>
+    <string name="error_amount_empty">Jumlah wajib diisi</string>
+    <string name="error_amount_too_big">Jumlah terlalu besar</string>
+    <string name="error_category_empty">Pilih satu kategori</string>
+    <string name="error_load_transactions">Transaksi gagal dimuat. Buka ulang aplikasi.</string>
+    <string name="error_save_transaction">Transaksi gagal disimpan. Coba lagi.</string>
+    <string name="error_delete_transaction">Transaksi gagal dihapus. Coba lagi.</string>
+
+    <!-- Dashboard -->
+    <string name="month_summary">Ringkasan %1$s</string>
+    <string name="empty_chart">Belum ada data grafik</string>
+    <string name="chart_coming_soon">Grafik akan diaktifkan pada Tahap 6</string>
+
     <!-- Navigation -->
     <string name="nav_dashboard">Beranda</string>
     <string name="nav_transactions">Transaksi</string>

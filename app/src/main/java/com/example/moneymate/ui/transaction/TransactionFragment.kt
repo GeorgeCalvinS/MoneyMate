@@ -4,14 +4,29 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentTransactionBinding
+import com.example.moneymate.model.TransactionType
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class TransactionFragment : Fragment() {
 
     private var _binding: FragmentTransactionBinding? = null
     private val binding get() = _binding!!
+    private val viewModel: TransactionViewModel by activityViewModels()
+
+    private val adapter = TransactionAdapter {
+        TransactionFormSheet.show(parentFragmentManager, it.id)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -25,17 +40,58 @@ class TransactionFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.rvTransactions.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvTransactions.adapter = adapter
         binding.fabAddTransaction.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "CRUD transaksi akan diaktifkan pada Tahap 5",
-                Toast.LENGTH_SHORT
-            ).show()
+            TransactionFormSheet.show(parentFragmentManager)
         }
+        setupFilter()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.listItems.filterNotNull().collect(::render)
+            }
+        }
+    }
+
+    private fun setupFilter() {
+        val filter = viewModel.filter.value
+        binding.etSearch.setText(filter.query)
+        binding.chipsType.check(
+            when (filter.type) {
+                TransactionType.INCOME -> R.id.chipIncome
+                TransactionType.EXPENSE -> R.id.chipExpense
+                else -> R.id.chipAll
+            }
+        )
+
+        binding.etSearch.doAfterTextChanged { viewModel.search(it.toString()) }
+        binding.chipsType.setOnCheckedStateChangeListener { _, checkedIds ->
+            viewModel.showOnly(
+                when (checkedIds.firstOrNull()) {
+                    R.id.chipIncome -> TransactionType.INCOME
+                    R.id.chipExpense -> TransactionType.EXPENSE
+                    else -> null
+                }
+            )
+        }
+    }
+
+    private fun render(items: List<TransactionListItem>) {
+        adapter.submitList(items)
+        binding.tvEmptyTransactions.isVisible = items.isEmpty()
+        binding.tvEmptyTransactions.setText(
+            if (viewModel.transactions.value.isNullOrEmpty()) {
+                R.string.empty_transactions
+            } else {
+                R.string.no_matching_transactions
+            }
+        )
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        binding.rvTransactions.adapter = null
         _binding = null
     }
 }
