@@ -1,6 +1,5 @@
 package com.example.moneymate.ui.transaction
 
-import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.moneymate.R
@@ -11,6 +10,7 @@ import com.example.moneymate.model.Category
 import com.example.moneymate.model.DefaultCategories
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
+import com.example.moneymate.ui.common.UiEvents
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,13 +26,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
-sealed interface TransactionEvent {
-    data class Message(@StringRes val text: Int) : TransactionEvent
-
-    /** Transaksi yang baru dihapus, agar bisa dikembalikan. */
-    data class Deleted(val transaction: Transaction) : TransactionEvent
-}
-
 /** Transaksi dan kategori, dipakai bersama oleh Beranda, Transaksi, dan formulirnya. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class TransactionViewModel : ViewModel() {
@@ -40,8 +33,7 @@ class TransactionViewModel : ViewModel() {
     private val repository = TransactionRepository()
     private val categoryRepository = CategoryRepository()
 
-    private val _event = MutableStateFlow<TransactionEvent?>(null)
-    val event: StateFlow<TransactionEvent?> = _event.asStateFlow()
+    val events = UiEvents()
 
     private val _filter = MutableStateFlow(TransactionFilter())
     val filter: StateFlow<TransactionFilter> = _filter.asStateFlow()
@@ -50,7 +42,7 @@ class TransactionViewModel : ViewModel() {
     val transactions: StateFlow<List<Transaction>?> = repository.observeAll()
         .map<List<Transaction>, List<Transaction>?> { it }
         // Data terakhir tetap tampil jika pembaruan gagal.
-        .catch { _event.value = TransactionEvent.Message(R.string.error_load_transactions) }
+        .catch { events.show(R.string.error_load_transactions) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val categories: StateFlow<List<Category>> = AuthRepository().observeProfile()
@@ -76,26 +68,18 @@ class TransactionViewModel : ViewModel() {
     fun find(id: String): Transaction? = transactions.value?.firstOrNull { it.id == id }
 
     fun save(transaction: Transaction) {
-        repository.save(transaction).addOnFailureListener {
-            _event.value = TransactionEvent.Message(R.string.error_save_transaction)
-        }
-        _event.value = TransactionEvent.Message(R.string.transaction_saved)
+        write(transaction)
+        events.show(R.string.transaction_saved)
     }
 
     fun delete(transaction: Transaction) {
-        repository.delete(transaction.id).addOnFailureListener {
-            _event.value = TransactionEvent.Message(R.string.error_delete_transaction)
-        }
-        _event.value = TransactionEvent.Deleted(transaction)
+        repository.delete(transaction.id)
+            .addOnFailureListener { events.show(R.string.error_delete_transaction) }
+        events.show(R.string.transaction_deleted, undo = { write(transaction) })
     }
 
-    fun undoDelete(transaction: Transaction) {
-        repository.save(transaction).addOnFailureListener {
-            _event.value = TransactionEvent.Message(R.string.error_save_transaction)
-        }
-    }
-
-    fun eventShown() {
-        _event.value = null
+    private fun write(transaction: Transaction) {
+        repository.save(transaction)
+            .addOnFailureListener { events.show(R.string.error_save_transaction) }
     }
 }

@@ -4,14 +4,27 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.moneymate.databinding.FragmentSavingsBinding
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class SavingsFragment : Fragment() {
 
     private var _binding: FragmentSavingsBinding? = null
     private val binding get() = _binding!!
+    private val viewModel: SavingsViewModel by activityViewModels()
+
+    private val adapter = SavingsAdapter(
+        onEdit = { GoalFormSheet.show(parentFragmentManager, it.id) },
+        onChangeMoney = { SavingsMoneySheet.show(parentFragmentManager, it.id) }
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -25,17 +38,23 @@ class SavingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.fabAddGoal.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "Fitur tabungan akan diaktifkan pada Tahap 6",
-                Toast.LENGTH_SHORT
-            ).show()
+        binding.rvSavingsGoals.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvSavingsGoals.adapter = adapter
+        binding.fabAddGoal.setOnClickListener { GoalFormSheet.show(parentFragmentManager) }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.goals.filterNotNull().collect { goals ->
+                    adapter.submitList(goals)
+                    binding.tvEmptySavings.isVisible = goals.isEmpty()
+                }
+            }
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        binding.rvSavingsGoals.adapter = null
         _binding = null
     }
 }

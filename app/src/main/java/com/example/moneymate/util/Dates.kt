@@ -31,6 +31,13 @@ object Dates {
     fun dayBefore(date: Date): Date =
         Calendar.getInstance().apply { time = date; add(Calendar.DAY_OF_YEAR, -1) }.time
 
+    /** Selisih bulan kalender, tanpa melihat tanggalnya. Contoh: 31 Des ke 1 Feb adalah 2. */
+    fun monthsBetween(from: Date, to: Date): Int {
+        val (fromYear, fromMonth) = dayFields(from)
+        val (toYear, toMonth) = dayFields(to)
+        return (toYear - fromYear) * 12 + (toMonth - fromMonth)
+    }
+
     /** MaterialDatePicker membaca tanggal sebagai tengah malam UTC, bukan waktu setempat. */
     fun toPickerMillis(date: Date): Long {
         val (year, month, day) = dayFields(date)

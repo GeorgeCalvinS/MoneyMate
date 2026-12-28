@@ -17,12 +17,13 @@ import com.example.moneymate.model.Category
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.resolve
+import com.example.moneymate.ui.common.amountError
+import com.example.moneymate.ui.common.clearErrorOnInput
+import com.example.moneymate.ui.common.showAsForm
+import com.example.moneymate.ui.common.showOnce
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
 import com.example.moneymate.util.MoneyInputWatcher
-import com.example.moneymate.util.padForKeyboard
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
@@ -64,11 +65,7 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.root.padForKeyboard()
-        (dialog as? BottomSheetDialog)?.behavior?.apply {
-            skipCollapsed = true
-            state = BottomSheetBehavior.STATE_EXPANDED
-        }
+        showAsForm(binding.root)
 
         val isEditing = transactionId != null
         binding.tvFormTitle.setText(
@@ -95,6 +92,7 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
 
     private fun setupListeners() {
         binding.etAmount.addTextChangedListener(MoneyInputWatcher(binding.etAmount))
+        binding.tilAmount.clearErrorOnInput()
         binding.toggleType.addOnButtonCheckedListener { _, _, isChecked ->
             if (isChecked) showCategories()
         }
@@ -162,7 +160,6 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
     }
 
     private fun pickDate() {
-        if (childFragmentManager.findFragmentByTag(TAG_DATE) != null) return
         val today = Dates.toPickerMillis(Date())
         val picker = MaterialDatePicker.Builder.datePicker()
             .setTitleText(R.string.pick_date)
@@ -175,7 +172,7 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
             )
             .build()
         listenToPicker(picker)
-        picker.show(childFragmentManager, TAG_DATE)
+        picker.showOnce(childFragmentManager, TAG_DATE)
     }
 
     private fun listenToPicker(picker: MaterialDatePicker<Long>) {
@@ -192,13 +189,10 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
             .takeIf { it != View.NO_ID }
             ?.let { binding.chipsCategory.findViewById<View>(it).tag as String }
 
-        binding.tilAmount.error = when {
-            amount <= 0 -> getString(R.string.error_amount_empty)
-            amount > Money.MAX -> getString(R.string.error_amount_too_big)
-            else -> null
-        }
+        val amountError = amountError(amount)
+        binding.tilAmount.error = amountError?.let(::getString)
         binding.tvCategoryError.isVisible = category == null
-        if (binding.tilAmount.error != null || category == null) return
+        if (amountError != null || category == null) return
 
         val id = transactionId
         val note = binding.etNote.text.toString().trim()
@@ -236,11 +230,9 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
 
         /** Isi [transactionId] untuk mengubah transaksi yang sudah ada. */
         fun show(fragmentManager: FragmentManager, transactionId: String? = null) {
-            // Dua ketukan cepat tidak membuka dua formulir.
-            if (fragmentManager.findFragmentByTag(TAG) != null) return
             TransactionFormSheet().apply {
                 arguments = Bundle().apply { putString(ARG_ID, transactionId) }
-            }.show(fragmentManager, TAG)
+            }.showOnce(fragmentManager, TAG)
         }
     }
 }

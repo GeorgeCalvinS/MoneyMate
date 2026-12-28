@@ -77,6 +77,38 @@
     <string name="error_save_transaction">Transaksi gagal disimpan. Coba lagi.</string>
     <string name="error_delete_transaction">Transaksi gagal dihapus. Coba lagi.</string>
 
+    <!-- Savings -->
+    <string name="savings_title">Target Tabungan</string>
+    <string name="savings_subtitle">Pantau progres pencapaian target tabungan Anda</string>
+    <string name="empty_savings">Belum ada target tabungan. Tekan + untuk menambah.</string>
+    <string name="add_goal">Tambah Target Tabungan</string>
+    <string name="edit_goal">Ubah Target Tabungan</string>
+    <string name="hint_goal_name">Nama target, misalnya Laptop</string>
+    <string name="hint_goal_target">Target uang</string>
+    <string name="hint_goal_date">Tanggal target (opsional)</string>
+    <string name="clear_date">Hapus tanggal</string>
+    <string name="save_goal">Simpan target</string>
+    <string name="delete_goal">Hapus target</string>
+    <string name="percent">%1$d%%</string>
+    <string name="saved_of_target">%1$s dari %2$s</string>
+    <string name="goal_reached">Target tercapai 🎉</string>
+    <string name="goal_overdue">Lewat dari tanggal target %1$s</string>
+    <string name="goal_plan">Target %1$s · sisihkan %2$s per bulan</string>
+    <string name="change_savings">Tambah / ambil uang</string>
+    <string name="savings_add">Tambah</string>
+    <string name="savings_take">Ambil</string>
+    <string name="savings_separate_note">Tabungan dicatat terpisah, jadi saldo di Beranda tidak berubah.</string>
+    <string name="save">Simpan</string>
+    <string name="goal_saved">Target disimpan</string>
+    <string name="goal_deleted">Target dihapus</string>
+    <string name="goal_reached_message">Selamat, target tabungan tercapai! 🎉</string>
+    <string name="savings_added">Tabungan bertambah</string>
+    <string name="savings_taken">Uang diambil dari tabungan</string>
+    <string name="error_goal_name_empty">Nama target wajib diisi</string>
+    <string name="error_not_enough_savings">Uang yang terkumpul tidak cukup</string>
+    <string name="error_load_savings">Tabungan gagal dimuat. Buka ulang aplikasi.</string>
+    <string name="error_save_savings">Perubahan tabungan gagal disimpan. Coba lagi.</string>
+
     <!-- Dashboard -->
     <string name="month_summary">Ringkasan %1$s</string>
     <string name="empty_chart">Belum ada data grafik</string>

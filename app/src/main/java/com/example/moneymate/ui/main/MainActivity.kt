@@ -14,12 +14,14 @@ import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
 import com.example.moneymate.ui.auth.openHome
 import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.ui.common.UiEvent
+import com.example.moneymate.ui.common.UiEvents
 import com.example.moneymate.ui.dashboard.DashboardFragment
 import com.example.moneymate.ui.profile.ProfileFragment
 import com.example.moneymate.ui.report.ReportFragment
 import com.example.moneymate.ui.savings.SavingsFragment
+import com.example.moneymate.ui.savings.SavingsViewModel
 import com.example.moneymate.ui.splitbill.SplitBillFragment
-import com.example.moneymate.ui.transaction.TransactionEvent
 import com.example.moneymate.ui.transaction.TransactionFragment
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.enableLightEdgeToEdge
@@ -33,6 +35,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val profileViewModel: ProfileViewModel by viewModels()
     private val transactionViewModel: TransactionViewModel by viewModels()
+    private val savingsViewModel: SavingsViewModel by viewModels()
 
     private var menuRes = R.menu.bottom_nav_user
     private var selectedTab = R.id.nav_dashboard
@@ -55,7 +58,8 @@ class MainActivity : AppCompatActivity() {
         }
         listenToTabs()
         observeProfile()
-        observeTransactionEvents()
+        showEventsFrom(transactionViewModel.events)
+        showEventsFrom(savingsViewModel.events)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -71,29 +75,26 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun observeTransactionEvents() {
+    private fun showEventsFrom(events: UiEvents) {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                transactionViewModel.event.filterNotNull().collect {
-                    showTransactionEvent(it)
-                    transactionViewModel.eventShown()
+                events.current.filterNotNull().collect {
+                    show(it)
+                    events.shown(it)
                 }
             }
         }
     }
 
-    private fun showTransactionEvent(event: TransactionEvent) {
-        val snackbar = when (event) {
-            is TransactionEvent.Message ->
-                Snackbar.make(binding.root, event.text, Snackbar.LENGTH_SHORT)
-            is TransactionEvent.Deleted ->
-                Snackbar.make(binding.root, R.string.transaction_deleted, Snackbar.LENGTH_LONG)
-                    .setAction(R.string.undo) {
-                        transactionViewModel.undoDelete(event.transaction)
-                    }
-        }
+    private fun show(event: UiEvent) {
+        val undo = event.undo
+        val length = if (undo == null) Snackbar.LENGTH_SHORT else Snackbar.LENGTH_LONG
+        val snackbar = Snackbar.make(binding.root, event.text, length)
+        if (undo != null) snackbar.setAction(R.string.undo) { undo() }
+
         // Tombol + tidak boleh tertutup oleh pesan ini.
-        val addButton = binding.root.findViewById<View>(R.id.fabAddTransaction)
+        val addButton = listOf(R.id.fabAddTransaction, R.id.fabAddGoal)
+            .firstNotNullOfOrNull { binding.root.findViewById<View?>(it) }
         snackbar.setAnchorView(addButton ?: binding.bottomNavigation).show()
     }
 

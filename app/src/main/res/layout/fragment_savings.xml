@@ -9,12 +9,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Target Tabungan"
+            android:text="@string/savings_title"
             android:textColor="@color/navy_dark"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -23,26 +24,34 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Pantau progres pencapaian target tabungan Anda"
+            android:text="@string/savings_subtitle"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvSavingsGoals"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="16dp"
-            android:layout_weight="1" />
+            android:layout_weight="1">
 
-        <TextView
-            android:id="@+id/tvEmptySavings"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_surface"
-            android:gravity="center"
-            android:padding="24dp"
-            android:text="Belum ada target tabungan"
-            android:textColor="@color/text_secondary" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSavingsGoals"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="88dp" />
+
+            <TextView
+                android:id="@+id/tvEmptySavings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_surface"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="@string/empty_savings"
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -51,7 +60,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="20dp"
-        android:contentDescription="Tambah Target Tabungan"
+        android:contentDescription="@string/add_goal"
         android:src="@drawable/ic_add"
         app:backgroundTint="@color/blue_accent"
         app:tint="@color/surface_white" />
