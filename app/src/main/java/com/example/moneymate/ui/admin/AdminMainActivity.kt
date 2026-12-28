@@ -13,13 +13,14 @@ import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
 import com.example.moneymate.ui.auth.openHome
 import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.util.enableLightEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
-class AdminMainActivity : AppCompatActivity() {
+class AdminMainActivity : AppCompatActivity(), LockedScreen {
 
     private lateinit var binding: ActivityAdminMainBinding
     private val profileViewModel: ProfileViewModel by viewModels()

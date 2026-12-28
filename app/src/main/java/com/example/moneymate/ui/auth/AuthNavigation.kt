@@ -5,6 +5,7 @@ import android.content.Intent
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
 import com.example.moneymate.ui.admin.AdminMainActivity
+import com.example.moneymate.ui.lock.AppLock
 import com.example.moneymate.ui.main.MainActivity
 
 /** Membuka area sesuai role dan menghapus layar sebelumnya dari riwayat. */
@@ -15,6 +16,12 @@ fun Activity.openHome(profile: UserProfile) {
         MainActivity::class.java
     }
     startFresh(Intent(this, target))
+}
+
+/** Password baru saja dimasukkan, jadi kunci aplikasi tidak perlu ditanyakan lagi. */
+fun Activity.openHomeAfterSignIn(profile: UserProfile) {
+    AppLock.unlock()
+    openHome(profile)
 }
 
 fun Activity.openLogin(messageRes: Int? = null) {

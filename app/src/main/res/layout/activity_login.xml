@@ -82,20 +82,6 @@
             android:textSize="15sp"
             app:cornerRadius="8dp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBiometricLogin"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="10dp"
-            android:text="@string/btn_biometric"
-            android:textAllCaps="false"
-            android:textColor="@color/navy_primary"
-            app:cornerRadius="8dp"
-            app:icon="@drawable/ic_fingerprint"
-            app:iconTint="@color/navy_primary"
-            app:strokeColor="@color/divider_color" />
-
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"

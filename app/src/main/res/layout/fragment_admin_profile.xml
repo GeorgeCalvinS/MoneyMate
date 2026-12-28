@@ -46,6 +46,13 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
+        <include
+            android:id="@+id/appLock"
+            layout="@layout/view_app_lock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAdminLogout"
             android:layout_width="match_parent"

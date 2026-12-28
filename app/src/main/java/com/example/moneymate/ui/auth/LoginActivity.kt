@@ -2,14 +2,12 @@ package com.example.moneymate.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.moneymate.R
 import com.example.moneymate.databinding.ActivityLoginBinding
 import com.example.moneymate.util.enableLightEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
@@ -43,10 +41,6 @@ class LoginActivity : AppCompatActivity() {
             )
         }
 
-        binding.btnBiometricLogin.setOnClickListener {
-            Toast.makeText(this, R.string.biometric_coming_soon, Toast.LENGTH_SHORT).show()
-        }
-
         binding.tvForgotPassword.setOnClickListener {
             viewModel.resetPassword(binding.etEmail.text.toString())
         }
@@ -76,7 +70,7 @@ class LoginActivity : AppCompatActivity() {
             showMessage(it)
             viewModel.messageShown()
         }
-        state.profile?.let(::openHome)
+        state.profile?.let(::openHomeAfterSignIn)
     }
 
     private fun showMessage(messageRes: Int) {

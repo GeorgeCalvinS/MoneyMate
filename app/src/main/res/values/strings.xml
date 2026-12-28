@@ -14,7 +14,6 @@
     <string name="hint_confirm_password">Konfirmasi Password</string>
     <string name="btn_login">Masuk</string>
     <string name="btn_register">Daftar</string>
-    <string name="btn_biometric">Masuk dengan Biometrik</string>
     <string name="forgot_password">Lupa Password?</string>
     <string name="no_account">Belum punya akun? Daftar di sini</string>
     <string name="have_account">Sudah punya akun? Masuk di sini</string>
@@ -36,7 +35,20 @@
     <string name="error_too_many_requests">Terlalu banyak percobaan. Coba lagi beberapa menit lagi.</string>
     <string name="error_unknown">Terjadi kesalahan. Coba lagi.</string>
     <string name="reset_email_sent">Jika email terdaftar, tautan reset password sudah dikirim. Cek juga folder spam.</string>
-    <string name="biometric_coming_soon">Masuk dengan biometrik akan diaktifkan pada Tahap 7</string>
+
+    <!-- App lock -->
+    <string name="app_lock_title">Kunci dengan sidik jari atau wajah</string>
+    <string name="app_lock_info">Diminta saat membuka aplikasi, atau setelah Anda meninggalkannya selama 1 menit.</string>
+    <string name="app_lock_not_enrolled">Daftarkan sidik jari atau wajah di Pengaturan HP dulu.</string>
+    <string name="app_lock_unsupported">HP ini tidak mendukung sidik jari atau wajah.</string>
+    <string name="app_lock_confirm">Konfirmasi untuk mengaktifkan kunci aplikasi</string>
+    <string name="cancel">Batal</string>
+    <string name="app_locked">MoneyMate terkunci</string>
+    <string name="unlock_title">Buka MoneyMate</string>
+    <string name="unlock_subtitle">Gunakan sidik jari, wajah, atau PIN HP Anda</string>
+    <string name="lock_unavailable">Sidik jari, wajah, dan PIN tidak aktif di HP ini. Masuk dengan password untuk melanjutkan.</string>
+    <string name="unlock">Buka kunci</string>
+    <string name="use_password">Masuk dengan password</string>
 
     <!-- Profile -->
     <string name="greeting">Halo, %1$s</string>

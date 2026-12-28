@@ -12,6 +12,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.databinding.FragmentAdminProfileBinding
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.ui.lock.setUpAppLockSwitch
 import com.example.moneymate.ui.main.ProfileViewModel
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -33,6 +34,7 @@ class AdminProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setUpAppLockSwitch(binding.appLock)
 
         binding.btnAdminLogout.setOnClickListener {
             profileViewModel.logout()

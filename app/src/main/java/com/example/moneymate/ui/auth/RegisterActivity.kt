@@ -71,6 +71,6 @@ class RegisterActivity : AppCompatActivity() {
             Snackbar.make(binding.root, it, Snackbar.LENGTH_LONG).show()
             viewModel.messageShown()
         }
-        state.profile?.let(::openHome)
+        state.profile?.let(::openHomeAfterSignIn)
     }
 }

@@ -13,6 +13,7 @@ import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentProfileBinding
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.ui.lock.setUpAppLockSwitch
 import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.util.labelRes
 import kotlinx.coroutines.flow.filterNotNull
@@ -35,6 +36,7 @@ class ProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setUpAppLockSwitch(binding.appLock)
 
         binding.btnLogout.setOnClickListener {
             profileViewModel.logout()

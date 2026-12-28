@@ -17,6 +17,7 @@ import com.example.moneymate.ui.auth.openLogin
 import com.example.moneymate.ui.common.UiEvent
 import com.example.moneymate.ui.common.UiEvents
 import com.example.moneymate.ui.dashboard.DashboardFragment
+import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.ui.profile.ProfileFragment
 import com.example.moneymate.ui.report.ReportFragment
 import com.example.moneymate.ui.savings.SavingsFragment
@@ -30,7 +31,7 @@ import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), LockedScreen {
 
     private lateinit var binding: ActivityMainBinding
     private val profileViewModel: ProfileViewModel by viewModels()
