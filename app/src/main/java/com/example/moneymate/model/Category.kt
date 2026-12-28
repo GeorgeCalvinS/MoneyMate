@@ -1,12 +1,16 @@
 package com.example.moneymate.model
 
-/** Kategori hanya untuk pemasukan atau pengeluaran. [icon] berupa satu emoji. */
+/**
+ * Kategori hanya untuk pemasukan atau pengeluaran. [icon] berupa satu emoji, dan [order] adalah
+ * urutannya di daftar.
+ */
 data class Category(
     val id: String,
     val name: String,
     val icon: String,
     val kind: TransactionType,
-    val profileType: ProfileType
+    val profileType: ProfileType,
+    val order: Int = 0
 )
 
 /** Kategori bawaan, dipakai selama admin belum mengatur kategori sendiri di Firestore. */
@@ -70,6 +74,25 @@ fun List<Category>.categoryOf(transaction: Transaction): Category =
     } else {
         resolve(transaction.categoryId)
     }
+
+enum class CategoryProblem { NO_NAME, NAME_USED, BAD_ICON }
+
+/** Null jika [category] boleh disimpan ke daftar ini. */
+fun List<Category>.problemWith(category: Category): CategoryProblem? = when {
+    category.name.isBlank() -> CategoryProblem.NO_NAME
+    any {
+        it.id != category.id && it.kind == category.kind &&
+            it.name.equals(category.name, ignoreCase = true)
+    } -> CategoryProblem.NAME_USED
+    // Emoji tidak pernah berisi huruf, angka, atau spasi.
+    category.icon.isEmpty() || category.icon.any { it.isLetterOrDigit() || it.isWhitespace() } ->
+        CategoryProblem.BAD_ICON
+    else -> null
+}
+
+/** Pengguna harus selalu punya pilihan, jadi kategori terakhir tidak boleh dihapus. */
+fun List<Category>.canDelete(category: Category): Boolean =
+    count { it.kind == category.kind } > 1
 
 /** Kategori bawaan tetap dikenali walau admin sudah mengganti daftarnya. */
 fun List<Category>.resolve(id: String): Category =

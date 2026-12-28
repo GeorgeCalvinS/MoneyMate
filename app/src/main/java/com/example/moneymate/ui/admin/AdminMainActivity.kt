@@ -26,6 +26,7 @@ class AdminMainActivity : AppCompatActivity(), LockedScreen {
     private lateinit var binding: ActivityAdminMainBinding
     private val profileViewModel: ProfileViewModel by viewModels()
     private val usersViewModel: ManageUsersViewModel by viewModels()
+    private val categoriesViewModel: ManageCategoriesViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +42,9 @@ class AdminMainActivity : AppCompatActivity(), LockedScreen {
         setupBottomNavigation()
         observeProfile()
         showEventsFrom(usersViewModel.events, binding.root) { binding.adminBottomNavigation }
+        showEventsFrom(categoriesViewModel.events, binding.root) {
+            binding.root.findViewById(R.id.fabAddCategory) ?: binding.adminBottomNavigation
+        }
 
         if (savedInstanceState == null) {
             loadFragment(AdminDashboardFragment())

@@ -50,4 +50,36 @@ class CategoryTest {
         assertNull(CategoryRepository.parse("x", data - "kind"))
         assertNull(CategoryRepository.parse("x", data + ("kind" to "settlement")))
     }
+
+    private fun expense(id: String, name: String, icon: String = "🍩") =
+        Category(id, name, icon, TransactionType.EXPENSE, ProfileType.STUDENT, order = 3)
+
+    @Test
+    fun savedCategoryReadsBackTheSame() {
+        val category = expense("x", "Jajan")
+
+        assertEquals(category, CategoryRepository.parse("x", CategoryRepository.toMap(category)))
+    }
+
+    @Test
+    fun wrongCategoriesAreRefused() {
+        val list = listOf(expense("a", "Jajan"), expense("b", "Kopi"))
+
+        assertNull(list.problemWith(expense("", "Bensin", "⛽")))
+        assertNull(list.problemWith(expense("a", "jajan", "👨‍🍳")))
+        assertNull(list.problemWith(expense("", "Jajan").copy(kind = TransactionType.INCOME)))
+        assertEquals(CategoryProblem.NO_NAME, list.problemWith(expense("", " ")))
+        assertEquals(CategoryProblem.NAME_USED, list.problemWith(expense("b", "JAJAN")))
+        assertEquals(CategoryProblem.BAD_ICON, list.problemWith(expense("", "Bensin", "")))
+        assertEquals(CategoryProblem.BAD_ICON, list.problemWith(expense("", "Bensin", "ab")))
+    }
+
+    @Test
+    fun lastCategoryOfAKindStays() {
+        val food = expense("a", "Jajan")
+        val salary = expense("b", "Gaji").copy(kind = TransactionType.INCOME)
+
+        assertEquals(false, listOf(food, salary).canDelete(food))
+        assertTrue(listOf(food, salary, expense("c", "Kopi")).canDelete(food))
+    }
 }

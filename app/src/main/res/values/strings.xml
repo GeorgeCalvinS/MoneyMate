@@ -316,4 +316,21 @@
     <string name="user_unblocked">Blokir dibuka</string>
     <string name="error_load_users">Daftar pengguna gagal dimuat. Periksa internet Anda.</string>
     <string name="error_update_user">Perubahan akun gagal disimpan. Coba lagi.</string>
+    <string name="manage_categories">Kelola Kategori</string>
+    <string name="manage_categories_info">Tekan kategori untuk mengubah atau menghapusnya</string>
+    <string name="add_category">Tambah kategori</string>
+    <string name="edit_category">Ubah kategori</string>
+    <string name="delete_category">Hapus kategori</string>
+    <string name="hint_category_name">Nama kategori</string>
+    <string name="hint_category_icon">Emoji</string>
+    <string name="category_saved">Kategori disimpan</string>
+    <string name="category_deleted">Kategori dihapus</string>
+    <string name="delete_category_title">Hapus %1$s?</string>
+    <string name="delete_category_message">Pengguna tidak bisa memilih kategori ini lagi. Transaksi lama tidak ikut terhapus.</string>
+    <string name="error_category_name_empty">Nama kategori wajib diisi</string>
+    <string name="error_category_name_used">Nama ini sudah dipakai</string>
+    <string name="error_category_icon">Isi dengan satu emoji, atau pilih di bawah</string>
+    <string name="error_last_category">Harus ada minimal satu kategori untuk jenis ini</string>
+    <string name="error_load_categories">Kategori gagal dimuat. Periksa internet Anda.</string>
+    <string name="error_save_category">Kategori gagal disimpan. Periksa internet Anda.</string>
 </resources>
