@@ -133,9 +133,12 @@
                         android:id="@+id/btnOpenScan"
                         style="@style/Widget.MoneyMate.Button.White"
                         android:layout_width="0dp"
-                        android:layout_height="56dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="1"
+                        android:maxLines="1"
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="8dp"
                         android:text="@string/scan_receipt"
                         app:icon="@drawable/ic_receipt"
                         app:iconGravity="textStart" />
@@ -144,8 +147,11 @@
                         android:id="@+id/btnOpenReport"
                         style="@style/Widget.MoneyMate.Button.White"
                         android:layout_width="0dp"
-                        android:layout_height="56dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:maxLines="1"
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="8dp"
                         android:text="@string/nav_reports"
                         app:icon="@drawable/ic_report"
                         app:iconGravity="textStart" />
@@ -155,6 +161,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView

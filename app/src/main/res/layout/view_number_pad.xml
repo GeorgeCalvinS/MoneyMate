@@ -9,17 +9,17 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key1"
             style="@style/Widget.MoneyMate.Key"
             android:text="1" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key2"
             style="@style/Widget.MoneyMate.Key"
             android:text="2" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key3"
             style="@style/Widget.MoneyMate.Key"
             android:text="3" />
@@ -30,17 +30,17 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key4"
             style="@style/Widget.MoneyMate.Key"
             android:text="4" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key5"
             style="@style/Widget.MoneyMate.Key"
             android:text="5" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key6"
             style="@style/Widget.MoneyMate.Key"
             android:text="6" />
@@ -51,17 +51,17 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key7"
             style="@style/Widget.MoneyMate.Key"
             android:text="7" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key8"
             style="@style/Widget.MoneyMate.Key"
             android:text="8" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key9"
             style="@style/Widget.MoneyMate.Key"
             android:text="9" />
@@ -72,12 +72,12 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/keyThousand"
             style="@style/Widget.MoneyMate.Key"
             android:text="000" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/key0"
             style="@style/Widget.MoneyMate.Key"
             android:text="0" />

@@ -62,10 +62,10 @@ Admin tidak bisa dibuat dari aplikasi. Daftar seperti biasa, lalu ubah `role` me
 
 Siapkan tiga akun: satu user biasa, satu VIP, dan satu admin. Isi akun VIP dengan beberapa transaksi dari dua bulan berbeda supaya grafiknya terlihat.
 
-1. **Transaksi.** Login sebagai VIP, tambah pengeluaran, lalu tunjukkan saldo dan grafik di Beranda berubah.
+1. **Transaksi.** Login sebagai VIP, tambah pengeluaran, lalu tunjukkan saldo dan ringkasan bulan ini di Beranda berubah.
 2. **Offline.** Nyalakan mode pesawat, tambah transaksi, lalu matikan lagi. Datanya tersinkron sendiri.
 3. **Tabungan dan laporan.** Setor ke satu target, lalu buka Laporan dan ganti bulannya.
-4. **Scan struk.** Tekan +, pilih Scan struk, foto satu struk, lalu periksa hasilnya di layar Cek struk.
+4. **Scan struk.** Di Beranda, tekan Scan struk, foto satu struk, lalu periksa hasilnya di layar Cek struk.
 5. **Split bill.** Dari hasil scan, tekan Bagi dengan teman. Tambah nama teman, pilih siapa memakan apa, lalu simpan.
 6. **Undang teman.** Tekan Undang teman, lalu pindai kode QR-nya dari HP kedua dengan akun user biasa.
 7. **Kunci aplikasi.** Aktifkan di Profil, tutup aplikasi lebih dari satu menit, lalu buka lagi.

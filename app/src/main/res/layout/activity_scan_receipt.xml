@@ -105,7 +105,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPickPhoto"
-                    style="@style/Widget.MoneyMate.Button.Toggle"
+                    style="@style/Widget.MoneyMate.Button.White"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="8dp"

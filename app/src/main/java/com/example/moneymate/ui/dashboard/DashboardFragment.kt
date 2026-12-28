@@ -102,7 +102,9 @@ class DashboardFragment : Fragment() {
         } else {
             getString(R.string.spent_share, spentPercent)
         }
-        binding.progressSpent.progress = spentPercent ?: if (summary.expense > 0) 100 else 0
+        // Sedikit pun pengeluarannya tetap terlihat di batangnya.
+        binding.progressSpent.progress =
+            if (summary.expense > 0) (spentPercent ?: 100).coerceAtLeast(5) else 0
         binding.tvTotalIncome.text = Money.format(summary.income)
         binding.tvTotalExpense.text = Money.format(summary.expense)
 

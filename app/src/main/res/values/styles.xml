@@ -125,7 +125,7 @@
 
     <style name="Widget.MoneyMate.Key" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_height">@dimen/number_key_height</item>
         <item name="android:layout_weight">1</item>
         <item name="android:layout_margin">3dp</item>
         <item name="android:minHeight">0dp</item>

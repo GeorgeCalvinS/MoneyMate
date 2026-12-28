@@ -30,7 +30,6 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
 
         <item name="android:fontFamily">@font/jakarta</item>
-        <item name="fontFamily">@font/jakarta</item>
         <item name="textAppearanceHeadlineLarge">@style/TextAppearance.MoneyMate.HeadlineLarge</item>
         <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MoneyMate.HeadlineSmall</item>
         <item name="textAppearanceTitleMedium">@style/TextAppearance.MoneyMate.TitleMedium</item>

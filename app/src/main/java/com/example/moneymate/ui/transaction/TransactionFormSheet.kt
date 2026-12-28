@@ -145,12 +145,15 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
                 else -> 28f
             }
         }
-        binding.numberPad.attachTo(input)
+        // Di layar pendek, misalnya HP yang diputar, papan angka menutupi seluruh formulir.
+        val hasNumberPad = resources.configuration.screenHeightDp >= MIN_HEIGHT_FOR_PAD_DP
+        binding.numberPad.isVisible = hasNumberPad
+        if (hasNumberPad) binding.numberPad.attachTo(input)
         binding.groupAmount.setOnClickListener { input.requestFocus() }
         // Papan angka memberi tempat untuk keyboard HP saat catatan diisi.
         binding.etNote.setOnFocusChangeListener { note, hasFocus ->
-            binding.numberPad.isVisible = !hasFocus
-            if (!hasFocus) hideKeyboard(note)
+            binding.numberPad.isVisible = hasNumberPad && !hasFocus
+            if (hasNumberPad && !hasFocus) hideKeyboard(note)
         }
         binding.etNote.setOnEditorActionListener { _, _, _ -> input.requestFocus() }
         input.requestFocus()
@@ -173,6 +176,7 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
             if (transaction.type == TransactionType.INCOME) R.id.btnIncome else R.id.btnExpense
         )
         binding.etAmount.setText(Money.group(transaction.amount))
+        binding.etAmount.setSelection(binding.etAmount.length())
         binding.etNote.setText(transaction.note)
         showDate()
     }
@@ -270,6 +274,7 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
     companion object {
         private const val TAG = "transaction_form"
         private const val TAG_DATE = "transaction_date"
+        private const val MIN_HEIGHT_FOR_PAD_DP = 480
         private const val ARG_ID = "transaction_id"
         private const val KEY_DATE = "date"
         private const val KEY_CATEGORY = "category"
