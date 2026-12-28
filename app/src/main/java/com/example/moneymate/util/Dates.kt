@@ -1,0 +1,63 @@
+package com.example.moneymate.util
+
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+/** Memakai Calendar karena java.time baru tersedia mulai Android 8, sedangkan minSdk kita 24. */
+object Dates {
+
+    private val indonesian: Locale = Locale.forLanguageTag("id-ID")
+    private val utc: TimeZone = TimeZone.getTimeZone("UTC")
+
+    /** Contoh: 2026-12. Dipakai untuk mengelompokkan transaksi per bulan. */
+    fun monthKey(date: Date): String = SimpleDateFormat("yyyy-MM", Locale.ROOT).format(date)
+
+    /** Contoh: Desember 2026. */
+    fun monthLabel(date: Date): String = SimpleDateFormat("MMMM yyyy", indonesian).format(date)
+
+    /** Contoh: 28 Desember 2026. */
+    fun dayLabel(date: Date): String = SimpleDateFormat("d MMMM yyyy", indonesian).format(date)
+
+    /** Contoh: Senin, 28 Desember 2026. */
+    fun fullDayLabel(date: Date): String =
+        SimpleDateFormat("EEEE, d MMMM yyyy", indonesian).format(date)
+
+    fun isSameDay(first: Date, second: Date): Boolean = dayFields(first) == dayFields(second)
+
+    fun dayBefore(date: Date): Date =
+        Calendar.getInstance().apply { time = date; add(Calendar.DAY_OF_YEAR, -1) }.time
+
+    /** MaterialDatePicker membaca tanggal sebagai tengah malam UTC, bukan waktu setempat. */
+    fun toPickerMillis(date: Date): Long {
+        val (year, month, day) = dayFields(date)
+        return Calendar.getInstance(utc).apply {
+            clear()
+            set(year, month, day)
+        }.timeInMillis
+    }
+
+    /** Kebalikan dari [toPickerMillis], dengan jam yang diambil dari [timeOfDay]. */
+    fun fromPickerMillis(millis: Long, timeOfDay: Date): Date {
+        val picked = Calendar.getInstance(utc).apply { timeInMillis = millis }
+        return Calendar.getInstance().apply {
+            time = timeOfDay
+            set(
+                picked.get(Calendar.YEAR),
+                picked.get(Calendar.MONTH),
+                picked.get(Calendar.DAY_OF_MONTH)
+            )
+        }.time
+    }
+
+    private fun dayFields(date: Date): Triple<Int, Int, Int> {
+        val calendar = Calendar.getInstance().apply { time = date }
+        return Triple(
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+        )
+    }
+}
