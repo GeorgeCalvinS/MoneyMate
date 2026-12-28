@@ -29,6 +29,7 @@ data class UserProfile(
 ) {
     companion object {
         const val STATUS_ACTIVE = "active"
+        const val STATUS_BLOCKED = "blocked"
 
         /** Status selain "active" dianggap diblokir, sama seperti di firestore.rules. */
         fun fromMap(uid: String, data: Map<String, Any?>): UserProfile = UserProfile(

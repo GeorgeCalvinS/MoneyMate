@@ -15,8 +15,7 @@ import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
 import com.example.moneymate.ui.auth.openHome
 import com.example.moneymate.ui.auth.openLogin
-import com.example.moneymate.ui.common.UiEvent
-import com.example.moneymate.ui.common.UiEvents
+import com.example.moneymate.ui.common.showEventsFrom
 import com.example.moneymate.ui.dashboard.DashboardFragment
 import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.ui.profile.ProfileFragment
@@ -29,7 +28,6 @@ import com.example.moneymate.ui.transaction.TransactionFragment
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.enableLightEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -62,9 +60,9 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         }
         listenToTabs()
         observeProfile()
-        showEventsFrom(transactionViewModel.events)
-        showEventsFrom(savingsViewModel.events)
-        showEventsFrom(splitBillViewModel.events)
+        showEventsFrom(transactionViewModel.events, binding.root, ::messageAnchor)
+        showEventsFrom(savingsViewModel.events, binding.root, ::messageAnchor)
+        showEventsFrom(splitBillViewModel.events, binding.root, ::messageAnchor)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -80,29 +78,12 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         }
     }
 
-    private fun showEventsFrom(events: UiEvents) {
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                events.current.filterNotNull().collect {
-                    show(it)
-                    events.shown(it)
-                }
-            }
-        }
-    }
-
-    private fun show(event: UiEvent) {
-        val undo = event.undo
-        val length = if (undo == null) Snackbar.LENGTH_SHORT else Snackbar.LENGTH_LONG
-        val snackbar = Snackbar.make(binding.root, event.text, length)
-        if (undo != null) snackbar.setAction(R.string.undo) { undo() }
-
-        // Tombol + tidak boleh tertutup oleh pesan ini.
-        val addButton = listOf(R.id.fabAddTransaction, R.id.fabAddGoal, R.id.fabCreateSplitBill)
+    /** Tombol + tidak boleh tertutup oleh pesan. */
+    private fun messageAnchor(): View =
+        listOf(R.id.fabAddTransaction, R.id.fabAddGoal, R.id.fabCreateSplitBill)
             .firstNotNullOfOrNull { binding.root.findViewById<View?>(it) }
             ?.takeIf { it.isVisible }
-        snackbar.setAnchorView(addButton ?: binding.bottomNavigation).show()
-    }
+            ?: binding.bottomNavigation
 
     private fun onProfileChanged(profile: UserProfile) {
         when {

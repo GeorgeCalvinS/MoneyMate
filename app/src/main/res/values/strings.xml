@@ -289,4 +289,31 @@
     <string name="error_scan_limit">Jatah scan gratis sedang habis. Coba lagi nanti, atau isi transaksinya sendiri.</string>
     <string name="error_scan_busy">Gemini sedang sibuk. Coba lagi sebentar lagi.</string>
     <string name="error_scan_rejected">Scan struk belum aktif untuk aplikasi atau HP ini. Isi transaksinya sendiri dulu.</string>
+
+    <!-- Admin -->
+    <string name="admin_dashboard">Dashboard Admin</string>
+    <string name="admin_dashboard_info">Statistik penggunaan aplikasi MoneyMate</string>
+    <string name="total_users">Total Pengguna Terdaftar</string>
+    <string name="user_count">%1$d Pengguna</string>
+    <string name="blocked">Diblokir</string>
+    <string name="admin_panel">Panel Kontrol Admin</string>
+    <string name="admin_panel_info">Gunakan tab Pengguna dan Kategori di bawah untuk mengelola akun, status VIP, pemblokiran, dan kategori transaksi.</string>
+    <string name="manage_users">Kelola Pengguna</string>
+    <string name="manage_users_info">Tekan pengguna untuk memberi VIP atau memblokir akunnya</string>
+    <string name="search_users">Cari nama atau email</string>
+    <string name="no_matching_users">Tidak ada pengguna yang cocok</string>
+    <string name="make_vip">Jadikan VIP</string>
+    <string name="make_vip_info">VIP bisa membuat split bill.</string>
+    <string name="block_account">Blokir akun</string>
+    <string name="block_account_info">Akun yang diblokir langsung dikeluarkan dan tidak bisa masuk lagi.</string>
+    <string name="admin_locked">Akun admin hanya bisa diubah lewat Firebase console.</string>
+    <string name="block_user_title">Blokir %1$s?</string>
+    <string name="block_user_message">Akun ini langsung dikeluarkan dari MoneyMate. Datanya tidak dihapus, dan Anda bisa membuka blokirnya kapan saja.</string>
+    <string name="block">Blokir</string>
+    <string name="user_is_vip">Pengguna sekarang VIP</string>
+    <string name="user_not_vip">Pengguna bukan VIP lagi</string>
+    <string name="user_blocked">Akun diblokir</string>
+    <string name="user_unblocked">Blokir dibuka</string>
+    <string name="error_load_users">Daftar pengguna gagal dimuat. Periksa internet Anda.</string>
+    <string name="error_update_user">Perubahan akun gagal disimpan. Coba lagi.</string>
 </resources>
