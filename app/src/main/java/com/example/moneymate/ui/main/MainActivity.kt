@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -23,6 +24,7 @@ import com.example.moneymate.ui.report.ReportFragment
 import com.example.moneymate.ui.savings.SavingsFragment
 import com.example.moneymate.ui.savings.SavingsViewModel
 import com.example.moneymate.ui.splitbill.SplitBillFragment
+import com.example.moneymate.ui.splitbill.SplitBillViewModel
 import com.example.moneymate.ui.transaction.TransactionFragment
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.enableLightEdgeToEdge
@@ -37,6 +39,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
     private val profileViewModel: ProfileViewModel by viewModels()
     private val transactionViewModel: TransactionViewModel by viewModels()
     private val savingsViewModel: SavingsViewModel by viewModels()
+    private val splitBillViewModel: SplitBillViewModel by viewModels()
 
     private var menuRes = R.menu.bottom_nav_user
     private var selectedTab = R.id.nav_dashboard
@@ -61,6 +64,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         observeProfile()
         showEventsFrom(transactionViewModel.events)
         showEventsFrom(savingsViewModel.events)
+        showEventsFrom(splitBillViewModel.events)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -94,8 +98,9 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         if (undo != null) snackbar.setAction(R.string.undo) { undo() }
 
         // Tombol + tidak boleh tertutup oleh pesan ini.
-        val addButton = listOf(R.id.fabAddTransaction, R.id.fabAddGoal)
+        val addButton = listOf(R.id.fabAddTransaction, R.id.fabAddGoal, R.id.fabCreateSplitBill)
             .firstNotNullOfOrNull { binding.root.findViewById<View?>(it) }
+            ?.takeIf { it.isVisible }
         snackbar.setAnchorView(addButton ?: binding.bottomNavigation).show()
     }
 
@@ -145,9 +150,14 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         }
     }
 
-    fun openReportFragment() {
+    fun openReportFragment() = openOnTop(ReportFragment())
+
+    /** Pengguna biasa membuka split bill dari Profil, karena menunya hanya untuk VIP. */
+    fun openSplitBillFragment() = openOnTop(SplitBillFragment())
+
+    private fun openOnTop(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, ReportFragment())
+            .replace(R.id.fragmentContainer, fragment)
             .addToBackStack(null)
             .commit()
     }

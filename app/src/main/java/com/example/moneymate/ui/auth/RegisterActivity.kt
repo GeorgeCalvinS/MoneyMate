@@ -71,6 +71,7 @@ class RegisterActivity : AppCompatActivity() {
             Snackbar.make(binding.root, it, Snackbar.LENGTH_LONG).show()
             viewModel.messageShown()
         }
-        state.profile?.let(::openHomeAfterSignIn)
+        // Tunggu sampai selesai, agar halaman utama tidak dibuka dua kali.
+        if (!state.isLoading) state.profile?.let(::openHomeAfterSignIn)
     }
 }

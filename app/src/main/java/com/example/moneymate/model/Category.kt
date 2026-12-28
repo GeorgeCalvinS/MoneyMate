@@ -15,6 +15,9 @@ object DefaultCategories {
     /** Untuk transaksi yang kategorinya sudah dihapus. */
     val unknown = Category("", "Lainnya", "🏷️", TransactionType.EXPENSE, ProfileType.GENERAL)
 
+    val settlement =
+        Category("", "Bayar split bill", "🤝", TransactionType.SETTLEMENT, ProfileType.GENERAL)
+
     private val student = listOf(
         expense(ProfileType.STUDENT, "makan", "Makan", "🍜"),
         expense(ProfileType.STUDENT, "transportasi", "Transportasi", "🛵"),
@@ -59,6 +62,14 @@ object DefaultCategories {
     private fun income(profileType: ProfileType, key: String, name: String, icon: String) =
         Category("${profileType.key}_$key", name, icon, TransactionType.INCOME, profileType)
 }
+
+/** Uang split bill yang dikembalikan tidak punya kategori sendiri. */
+fun List<Category>.categoryOf(transaction: Transaction): Category =
+    if (transaction.type == TransactionType.SETTLEMENT) {
+        DefaultCategories.settlement
+    } else {
+        resolve(transaction.categoryId)
+    }
 
 /** Kategori bawaan tetap dikenali walau admin sudah mengganti daftarnya. */
 fun List<Category>.resolve(id: String): Category =

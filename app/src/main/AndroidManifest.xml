@@ -45,6 +45,15 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ui.splitbill.BillFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.splitbill.BillDetailActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.admin.AdminMainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

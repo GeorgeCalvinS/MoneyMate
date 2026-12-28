@@ -70,7 +70,8 @@ class LoginActivity : AppCompatActivity() {
             showMessage(it)
             viewModel.messageShown()
         }
-        state.profile?.let(::openHomeAfterSignIn)
+        // Tunggu sampai selesai, agar halaman utama tidak dibuka dua kali.
+        if (!state.isLoading) state.profile?.let(::openHomeAfterSignIn)
     }
 
     private fun showMessage(messageRes: Int) {

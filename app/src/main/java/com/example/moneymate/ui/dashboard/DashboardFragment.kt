@@ -16,15 +16,16 @@ import com.example.moneymate.databinding.FragmentDashboardBinding
 import com.example.moneymate.model.Category
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionSummary
+import com.example.moneymate.model.categoryOf
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.monthTotals
-import com.example.moneymate.model.resolve
 import com.example.moneymate.ui.main.MainActivity
 import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.ui.transaction.TransactionAdapter
 import com.example.moneymate.ui.transaction.TransactionFormSheet
 import com.example.moneymate.ui.transaction.TransactionListItem
 import com.example.moneymate.ui.transaction.TransactionViewModel
+import com.example.moneymate.ui.transaction.openTransaction
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
 import com.example.moneymate.util.labelRes
@@ -40,9 +41,7 @@ class DashboardFragment : Fragment() {
     private val profileViewModel: ProfileViewModel by activityViewModels()
     private val transactionViewModel: TransactionViewModel by activityViewModels()
 
-    private val adapter = TransactionAdapter {
-        TransactionFormSheet.show(parentFragmentManager, it.id)
-    }
+    private val adapter = TransactionAdapter(::openTransaction)
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -97,7 +96,7 @@ class DashboardFragment : Fragment() {
 
         adapter.submitList(
             transactions.take(RECENT_COUNT).map {
-                TransactionListItem.Row(it, categories.resolve(it.categoryId), showDate = true)
+                TransactionListItem.Row(it, categories.categoryOf(it), showDate = true)
             }
         )
         binding.tvEmptyRecent.isVisible = transactions.isEmpty()

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -12,8 +13,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentProfileBinding
 import com.example.moneymate.model.UserProfile
+import com.example.moneymate.model.UserRole
 import com.example.moneymate.ui.auth.openLogin
 import com.example.moneymate.ui.lock.setUpAppLockSwitch
+import com.example.moneymate.ui.main.MainActivity
 import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.util.labelRes
 import kotlinx.coroutines.flow.filterNotNull
@@ -38,6 +41,9 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setUpAppLockSwitch(binding.appLock)
 
+        binding.btnSplitBill.setOnClickListener {
+            (requireActivity() as MainActivity).openSplitBillFragment()
+        }
         binding.btnLogout.setOnClickListener {
             profileViewModel.logout()
             requireActivity().openLogin()
@@ -51,6 +57,8 @@ class ProfileFragment : Fragment() {
     }
 
     private fun render(profile: UserProfile) {
+        // VIP sudah punya tab Split Bill sendiri.
+        binding.btnSplitBill.isVisible = profile.role == UserRole.USER
         binding.tvProfileName.text = profile.name
         binding.tvProfileEmail.text = profile.email
         binding.tvProfileRole.text = getString(

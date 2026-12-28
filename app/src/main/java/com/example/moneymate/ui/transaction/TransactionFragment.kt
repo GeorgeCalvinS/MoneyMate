@@ -24,9 +24,7 @@ class TransactionFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: TransactionViewModel by activityViewModels()
 
-    private val adapter = TransactionAdapter {
-        TransactionFormSheet.show(parentFragmentManager, it.id)
-    }
+    private val adapter = TransactionAdapter(::openTransaction)
 
     override fun onCreateView(
         inflater: LayoutInflater,

@@ -11,6 +11,7 @@ import com.example.moneymate.R
 import com.example.moneymate.databinding.ItemDayHeaderBinding
 import com.example.moneymate.databinding.ItemTransactionBinding
 import com.example.moneymate.model.Transaction
+import com.example.moneymate.model.TransactionType
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
 import java.util.Date
@@ -68,7 +69,8 @@ class TransactionAdapter(
             val details = listOfNotNull(
                 Dates.shortDayLabel(transaction.date).takeIf { item.showDate },
                 transaction.shop.ifEmpty { null },
-                transaction.note.ifEmpty { null }
+                transaction.note.ifEmpty { null },
+                ownShare(transaction)
             ).joinToString(" · ")
 
             binding.tvIcon.text = item.category.icon
@@ -79,10 +81,24 @@ class TransactionAdapter(
             binding.tvAmount.setTextColor(
                 ContextCompat.getColor(
                     itemView.context,
-                    if (transaction.balanceChange > 0) R.color.income_text else R.color.expense_text
+                    when {
+                        transaction.balanceChange > 0 -> R.color.income_text
+                        transaction.balanceChange < 0 -> R.color.expense_text
+                        else -> R.color.text_secondary
+                    }
                 )
             )
             itemView.setOnClickListener { onClick(transaction) }
+        }
+
+        /** Untuk split bill, uang yang keluar berbeda dari yang dihitung sebagai pengeluaran. */
+        private fun ownShare(transaction: Transaction): String? {
+            val isShared = transaction.type == TransactionType.EXPENSE &&
+                transaction.spendAmount != transaction.amount
+            if (!isShared) return null
+            return itemView.context.getString(
+                R.string.your_share, Money.format(transaction.spendAmount)
+            )
         }
     }
 

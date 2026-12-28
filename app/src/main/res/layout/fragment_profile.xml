@@ -64,6 +64,17 @@
             android:layout_marginTop="12dp" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSplitBill"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/open_split_bill"
+            android:visibility="gone"
+            app:icon="@drawable/ic_split_bill"
+            app:iconGravity="textStart" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             android:layout_width="match_parent"
             android:layout_height="52dp"

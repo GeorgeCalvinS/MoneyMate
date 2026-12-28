@@ -3,7 +3,7 @@ package com.example.moneymate.ui.transaction
 import com.example.moneymate.model.Category
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
-import com.example.moneymate.model.resolve
+import com.example.moneymate.model.categoryOf
 import com.example.moneymate.util.Dates
 import java.util.Date
 
@@ -35,7 +35,7 @@ fun List<Transaction>.groupedByDay(categories: List<Category>): List<Transaction
             previous = transaction.date
             add(
                 TransactionListItem.Row(
-                    transaction, categories.resolve(transaction.categoryId), showDate = false
+                    transaction, categories.categoryOf(transaction), showDate = false
                 )
             )
         }
@@ -50,7 +50,7 @@ fun List<Transaction>.matching(
     return filter { transaction ->
         val isTypeMatch = filter.type == null || transaction.type == filter.type
         isTypeMatch && listOf(
-            categories.resolve(transaction.categoryId).name,
+            categories.categoryOf(transaction).name,
             transaction.note,
             transaction.shop
         ).any { it.contains(query, ignoreCase = true) }

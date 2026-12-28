@@ -29,7 +29,8 @@ fun DialogFragment.showOnce(fragmentManager: FragmentManager, tag: String) {
 
 /** Pesan kesalahan hilang begitu isinya diperbaiki. */
 fun TextInputLayout.clearErrorOnInput() {
-    editText?.doAfterTextChanged { error = null }
+    // Ruang kosong untuk pesannya juga ikut dihapus.
+    editText?.doAfterTextChanged { isErrorEnabled = false }
 }
 
 /** Null jika [amount] boleh disimpan. */
