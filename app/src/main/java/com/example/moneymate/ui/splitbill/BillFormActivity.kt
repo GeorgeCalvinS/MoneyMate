@@ -70,7 +70,7 @@ class BillFormActivity : AppCompatActivity(), LockedScreen {
         binding.root.padForSystemBars()
 
         showsProblem = savedInstanceState?.getBoolean(KEY_SHOWS_PROBLEM) ?: false
-        if (viewModel.bill.value.id.isNotEmpty()) {
+        if (!viewModel.isNew) {
             binding.tvScreenTitle.setText(R.string.edit_bill)
         }
         binding.chipServiceAuto.text = getString(R.string.percent, SERVICE_PERCENT)
@@ -276,14 +276,18 @@ class BillFormActivity : AppCompatActivity(), LockedScreen {
     }
 
     private fun save() {
-        val problem = viewModel.save()
+        val problem = viewModel.bill.value.problem()
         if (problem != null) {
             showsProblem = true
             binding.tvProblem.setText(problem.messageRes)
             binding.tvProblem.isVisible = true
             return
         }
+        val isNew = viewModel.isNew
+        val billId = viewModel.save()
         Toast.makeText(this, R.string.bill_saved, Toast.LENGTH_SHORT).show()
+        // Tagihan baru langsung dibuka, karena undangan untuk teman ada di sana.
+        if (isNew) BillDetailActivity.start(this, billId)
         finish()
     }
 

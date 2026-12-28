@@ -56,7 +56,7 @@ class BillDetailViewModel(
 
     fun setPaid(personId: String, isPaid: Boolean) {
         val bill = state.value?.bill ?: return
-        repository.save(bill.withPaid(personId, if (isPaid) Date() else null))
+        repository.update(bill.withPaid(personId, if (isPaid) Date() else null))
             .reportFailure(R.string.error_save_bill)
     }
 

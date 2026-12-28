@@ -8,11 +8,9 @@ import com.example.moneymate.R
 import com.example.moneymate.data.SplitBillRepository
 import com.example.moneymate.model.BillItem
 import com.example.moneymate.model.BillPerson
-import com.example.moneymate.model.BillProblem
 import com.example.moneymate.model.SplitBill
 import com.example.moneymate.model.SplitMethod
 import com.example.moneymate.model.calculated
-import com.example.moneymate.model.problem
 import kotlinx.coroutines.flow.StateFlow
 import java.util.Date
 import java.util.UUID
@@ -68,11 +66,12 @@ class BillFormViewModel(
 
     fun removeItem(index: Int) = update { copy(items = items.filterIndexed { i, _ -> i != index }) }
 
-    /** Null jika tagihan sudah disimpan. */
-    fun save(): BillProblem? {
-        val current = bill.value
-        current.problem()?.let { return it }
+    val isNew: Boolean
+        get() = bill.value.id.isEmpty()
 
+    /** Mengembalikan id tagihan yang disimpan. Isinya harus sudah lolos dari [com.example.moneymate.model.problem]. */
+    fun save(): String {
+        val current = bill.value
         val result = if (current.method == SplitMethod.ITEMS) {
             current
         } else {
@@ -82,11 +81,14 @@ class BillFormViewModel(
                 isServiceAuto = false, isTaxAuto = false
             )
         }
-        repository.save(result).addOnFailureListener {
+        val id = if (isNew) repository.newId() else result.id
+        val task =
+            if (isNew) repository.create(result.copy(id = id)) else repository.update(result)
+        task.addOnFailureListener {
             // Penolakan bisa datang setelah layar ini ditutup, jadi memakai Toast.
             Toast.makeText(getApplication(), R.string.error_save_bill, Toast.LENGTH_LONG).show()
         }
-        return null
+        return id
     }
 
     companion object {

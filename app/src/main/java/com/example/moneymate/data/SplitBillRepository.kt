@@ -42,13 +42,17 @@ class SplitBillRepository(
             .map { bills -> bills.sortedByDescending { it.date } }
     }
 
-    /** Membuat tagihan baru, atau mengubah isinya. Daftar anggotanya tidak ikut berubah. */
-    fun save(bill: SplitBill): Task<Void> {
-        if (bill.id.isNotEmpty()) return bills.document(bill.id).update(details(bill))
+    /** Id untuk tagihan baru, agar tagihannya bisa langsung dibuka walau sedang offline. */
+    fun newId(): String = bills.document().id
+
+    fun create(bill: SplitBill): Task<Void> {
         val uid = requireUid()
         val access = mapOf(FIELD_OWNER to uid, FIELD_MEMBERS to listOf(uid))
-        return bills.document().set(details(bill) + access)
+        return bills.document(bill.id).set(details(bill) + access)
     }
+
+    /** Mengubah isi tagihan. Daftar anggotanya tidak ikut berubah. */
+    fun update(bill: SplitBill): Task<Void> = bills.document(bill.id).update(details(bill))
 
     /**
      * Menambahkan pengguna sebagai anggota. Ini membutuhkan internet, karena tagihan orang lain
