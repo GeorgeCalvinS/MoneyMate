@@ -1,12 +1,25 @@
 package com.example.moneymate
 
 import android.app.Application
+import com.example.moneymate.data.GeminiReceiptScanner
+import com.example.moneymate.data.ReceiptScanner
 import com.example.moneymate.ui.lock.AppLock
+import com.google.firebase.Firebase
+import com.google.firebase.appcheck.appCheck
+import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
+import com.google.firebase.initialize
 
 class MoneyMateApp : Application() {
 
+    val receiptScanner: ReceiptScanner by lazy { GeminiReceiptScanner() }
+
     override fun onCreate() {
         super.onCreate()
+        // Harus sebelum Firebase lain dipakai. Tanpa ini, Gemini menolak membaca struk.
+        Firebase.initialize(this)
+        Firebase.appCheck.installAppCheckProviderFactory(
+            PlayIntegrityAppCheckProviderFactory.getInstance()
+        )
         AppLock.start(this)
     }
 }

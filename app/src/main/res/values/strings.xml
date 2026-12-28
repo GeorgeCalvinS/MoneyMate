@@ -250,4 +250,43 @@
     <string name="nav_profile">Profil</string>
     <string name="nav_admin_users">Pengguna</string>
     <string name="nav_admin_categories">Kategori</string>
+
+    <!-- Scan struk -->
+    <string name="scan_receipt">Scan struk</string>
+    <string name="fill_from_receipt">Isi dari foto struk</string>
+    <string name="scan_hint">Foto struk belanja atau makan. MoneyMate mengisi toko, tanggal, daftar barang, dan totalnya untuk Anda.</string>
+    <string name="photograph_receipt">Foto struk</string>
+    <string name="pick_photo">Pilih foto dari galeri</string>
+    <string name="reading_receipt">Membaca struk…</string>
+    <string name="try_again">Coba lagi</string>
+    <string name="agree">Setuju</string>
+    <string name="close">Tutup</string>
+    <string name="scan_consent_title">Kirim foto ke Google?</string>
+    <string name="scan_consent_message">Foto struk dikirim ke Gemini, layanan AI dari Google, untuk dibaca. Google dapat memakai foto itu untuk mengembangkan layanannya, dan bisa dilihat petugasnya.\n\nJangan foto struk yang memuat data pribadi, misalnya nama lengkap atau nomor kartu. MoneyMate sendiri tidak menyimpan fotonya.</string>
+    <string name="check_receipt">Cek struk</string>
+    <string name="check_receipt_hint">AI bisa salah baca. Cocokkan dulu dengan struk Anda. Tekan barang untuk mengubahnya.</string>
+    <string name="hint_shop">Nama toko (opsional)</string>
+    <string name="receipt_items">Barang</string>
+    <string name="no_receipt_items">Daftar barang tidak terbaca. Anda tetap bisa menyimpan totalnya.</string>
+    <string name="add_receipt_item">Tambah barang</string>
+    <string name="edit_receipt_item">Ubah barang</string>
+    <string name="delete_receipt_item">Hapus barang</string>
+    <string name="hint_receipt_item_name">Nama barang</string>
+    <string name="error_receipt_item_name_empty">Nama barang wajib diisi</string>
+    <string name="hint_receipt_total">Total dibayar</string>
+    <string name="receipt_difference">Jumlah barang %1$s, tetapi total struk %2$s. Periksa lagi harganya.</string>
+    <string name="use_items_total">Pakai jumlah barang sebagai total</string>
+    <string name="save_as_expense">Simpan pengeluaran</string>
+    <string name="split_with_friends">Bagi dengan teman</string>
+    <string name="use_for_bill">Pakai untuk split bill</string>
+    <string name="scan_again">Scan ulang</string>
+    <string name="discard_receipt_title">Tutup hasil scan?</string>
+    <string name="discard_receipt_message">Hasil scan ini belum disimpan.</string>
+    <string name="error_camera_unavailable">Kamera struk tidak tersedia di HP ini. Foto struknya dengan aplikasi kamera, lalu pilih dari galeri.</string>
+    <string name="error_scan_bad_photo">Foto tidak bisa dibuka. Pilih foto lain.</string>
+    <string name="error_scan_not_receipt">Struk tidak terbaca. Pastikan seluruh struk terlihat, terang, dan tidak buram.</string>
+    <string name="error_scan_offline">Tidak ada internet. Scan struk membutuhkan internet.</string>
+    <string name="error_scan_limit">Jatah scan gratis sedang habis. Coba lagi nanti, atau isi transaksinya sendiri.</string>
+    <string name="error_scan_busy">Gemini sedang sibuk. Coba lagi sebentar lagi.</string>
+    <string name="error_scan_rejected">Scan struk belum aktif untuk aplikasi atau HP ini. Isi transaksinya sendiri dulu.</string>
 </resources>

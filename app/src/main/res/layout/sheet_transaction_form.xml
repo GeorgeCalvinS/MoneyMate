@@ -20,6 +20,16 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScan"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/scan_receipt"
+            app:icon="@drawable/ic_receipt"
+            app:iconGravity="textStart" />
+
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggleType"
             android:layout_width="match_parent"

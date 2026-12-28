@@ -65,6 +65,16 @@
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnScanReceipt"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/fill_from_receipt"
+                    app:icon="@drawable/ic_receipt"
+                    app:iconGravity="textStart" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilShop"
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox"

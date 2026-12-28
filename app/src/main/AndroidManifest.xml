@@ -59,6 +59,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.receipt.ScanReceiptActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.admin.AdminMainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

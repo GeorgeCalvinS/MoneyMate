@@ -12,16 +12,21 @@ import com.example.moneymate.util.Money
 fun Context.displayName(person: BillPerson, myPersonId: String?): String =
     if (person.id == myPersonId) getString(R.string.person_you, person.name) else person.name
 
-fun ItemBillMenuBinding.show(item: BillItem, people: List<BillPerson>) {
-    val context = root.context
+/** Nama dan harga saja, tanpa siapa yang memakannya. */
+fun ItemBillMenuBinding.showPrice(item: BillItem) {
     tvItemName.text = item.name
     tvItemTotal.text = if (item.quantity == 1) {
         Money.format(item.price)
     } else {
-        context.getString(
+        root.context.getString(
             R.string.item_price_and_quantity, item.quantity, Money.format(item.price)
         )
     }
+}
+
+fun ItemBillMenuBinding.show(item: BillItem, people: List<BillPerson>) {
+    val context = root.context
+    showPrice(item)
     tvItemEaters.text = people
         .mapNotNull { person ->
             when (val count = item.portions[person.id] ?: 0) {

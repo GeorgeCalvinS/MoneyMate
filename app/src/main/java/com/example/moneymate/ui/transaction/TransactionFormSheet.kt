@@ -21,6 +21,7 @@ import com.example.moneymate.ui.common.amountError
 import com.example.moneymate.ui.common.clearErrorOnInput
 import com.example.moneymate.ui.common.showAsForm
 import com.example.moneymate.ui.common.showOnce
+import com.example.moneymate.ui.receipt.ScanReceiptActivity
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
 import com.example.moneymate.util.MoneyInputWatcher
@@ -72,6 +73,7 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
             if (isEditing) R.string.edit_transaction else R.string.add_transaction
         )
         binding.btnDelete.isVisible = isEditing
+        binding.btnScan.isVisible = !isEditing
         savedInstanceState?.let {
             date = Date(it.getLong(KEY_DATE))
             categoryId = it.getString(KEY_CATEGORY)
@@ -101,6 +103,10 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
                 categoryId = group.findViewById<View>(it).tag as String
                 binding.tvCategoryError.isVisible = false
             }
+        }
+        binding.btnScan.setOnClickListener {
+            ScanReceiptActivity.start(requireContext())
+            dismiss()
         }
         binding.etDate.setOnClickListener { pickDate() }
         binding.btnSave.setOnClickListener { save() }

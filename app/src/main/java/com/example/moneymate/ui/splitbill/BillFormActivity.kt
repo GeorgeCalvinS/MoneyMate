@@ -3,7 +3,6 @@ package com.example.moneymate.ui.splitbill
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.viewModels
@@ -31,13 +30,16 @@ import com.example.moneymate.model.TAX_PERCENT
 import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.problem
 import com.example.moneymate.model.resolve
+import com.example.moneymate.model.withReceipt
 import com.example.moneymate.ui.common.clearErrorOnInput
+import com.example.moneymate.ui.common.onMoneyChanged
+import com.example.moneymate.ui.common.showMoney
 import com.example.moneymate.ui.common.showOnce
 import com.example.moneymate.ui.lock.LockedScreen
+import com.example.moneymate.ui.receipt.ScanForBill
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
-import com.example.moneymate.util.MoneyInputWatcher
 import com.example.moneymate.util.enableLightEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
 import com.google.android.material.chip.Chip
@@ -52,6 +54,10 @@ class BillFormActivity : AppCompatActivity(), LockedScreen {
     private lateinit var binding: ActivityBillFormBinding
     private val viewModel: BillFormViewModel by viewModels()
     private val transactionViewModel: TransactionViewModel by viewModels()
+
+    private val scanReceipt = registerForActivityResult(ScanForBill()) { receipt ->
+        if (receipt != null) viewModel.update { withReceipt(receipt) }
+    }
 
     private var categories: List<Category> = emptyList()
 
@@ -89,6 +95,7 @@ class BillFormActivity : AppCompatActivity(), LockedScreen {
 
     private fun setupListeners() {
         binding.btnBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        binding.btnScanReceipt.setOnClickListener { scanReceipt.launch(Unit) }
         onBackPressedDispatcher.addCallback(this) { confirmDiscard() }
 
         binding.etShop.doAfterTextChanged {
@@ -332,16 +339,6 @@ class BillFormActivity : AppCompatActivity(), LockedScreen {
             BillProblem.NO_TOTAL -> R.string.error_no_total
             BillProblem.TOTAL_TOO_BIG -> R.string.error_amount_too_big
         }
-
-    private fun EditText.onMoneyChanged(onChange: (Long) -> Unit) {
-        addTextChangedListener(MoneyInputWatcher(this))
-        doAfterTextChanged { onChange(Money.parse(it.toString())) }
-    }
-
-    private fun EditText.showMoney(amount: Long) {
-        if (Money.parse(text.toString()) == amount) return
-        setText(if (amount > 0) Money.group(amount) else "")
-    }
 
     companion object {
         private const val TAG_DATE = "bill_date"
