@@ -41,7 +41,9 @@ data class Transaction(
     val date: Date,
     val note: String = "",
     val shop: String = "",
-    val billId: String? = null
+    val billId: String? = null,
+    /** Orang di split bill yang mewakili pemilik transaksi ini. */
+    val billPersonId: String? = null
 ) {
     /** Pengaruh ke saldo: positif jika uang masuk, negatif jika uang keluar. */
     val balanceChange: Long

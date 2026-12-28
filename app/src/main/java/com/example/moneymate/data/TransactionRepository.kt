@@ -63,7 +63,8 @@ class TransactionRepository(
             "monthKey" to Dates.monthKey(transaction.date),
             "shop" to transaction.shop,
             "note" to transaction.note,
-            "billId" to transaction.billId
+            "billId" to transaction.billId,
+            "billPersonId" to transaction.billPersonId
         )
 
         /** Null jika data wajibnya tidak lengkap. */
@@ -78,7 +79,8 @@ class TransactionRepository(
                 date = (data[FIELD_DATE] as? Timestamp)?.toDate() ?: return null,
                 note = data["note"] as? String ?: "",
                 shop = data["shop"] as? String ?: "",
-                billId = data["billId"] as? String
+                billId = data["billId"] as? String,
+                billPersonId = data["billPersonId"] as? String
             )
         }
     }
