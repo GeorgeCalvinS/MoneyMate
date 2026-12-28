@@ -1,12 +1,17 @@
 package com.example.moneymate.ui.splash
 
-import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.moneymate.data.AuthRepository
 import com.example.moneymate.databinding.ActivitySplashBinding
-import com.example.moneymate.ui.auth.LoginActivity
+import com.example.moneymate.ui.auth.messageFor
+import com.example.moneymate.ui.auth.openHome
+import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.util.enableLightEdgeToEdge
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class SplashActivity : AppCompatActivity() {
 
@@ -14,13 +19,28 @@ class SplashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableLightEdgeToEdge()
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Tampilkan splash screen selama 1.5 detik lalu arahkan ke LoginActivity (Guest)
-        Handler(Looper.getMainLooper()).postDelayed({
-            startActivity(Intent(this, LoginActivity::class.java))
-            finish()
-        }, 1500)
+        lifecycleScope.launch {
+            delay(SPLASH_DELAY_MS)
+            openNextScreen()
+        }
+    }
+
+    private suspend fun openNextScreen() {
+        try {
+            val profile = AuthRepository().currentProfile()
+            if (profile != null) openHome(profile) else openLogin()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            openLogin(messageFor(e))
+        }
+    }
+
+    private companion object {
+        const val SPLASH_DELAY_MS = 1000L
     }
 }

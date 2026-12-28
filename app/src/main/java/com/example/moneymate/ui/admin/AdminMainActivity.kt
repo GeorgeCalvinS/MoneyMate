@@ -1,24 +1,63 @@
 package com.example.moneymate.ui.admin
 
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.R
 import com.example.moneymate.databinding.ActivityAdminMainBinding
+import com.example.moneymate.model.UserProfile
+import com.example.moneymate.model.UserRole
+import com.example.moneymate.ui.auth.openHome
+import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.ui.main.ProfileViewModel
+import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.padForSystemBars
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class AdminMainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAdminMainBinding
+    private val profileViewModel: ProfileViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!profileViewModel.isLoggedIn) {
+            openLogin()
+            return
+        }
+        enableLightEdgeToEdge()
         binding = ActivityAdminMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.padForSystemBars(includeBottom = false)
 
         setupBottomNavigation()
+        observeProfile()
 
         if (savedInstanceState == null) {
             loadFragment(AdminDashboardFragment())
+        }
+    }
+
+    private fun observeProfile() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                profileViewModel.profile.filterNotNull().collect(::onProfileChanged)
+            }
+        }
+    }
+
+    private fun onProfileChanged(profile: UserProfile) {
+        when {
+            profile.isBlocked -> {
+                profileViewModel.logout()
+                openLogin(R.string.error_account_blocked)
+            }
+            profile.role != UserRole.ADMIN -> openHome(profile)
         }
     }
 

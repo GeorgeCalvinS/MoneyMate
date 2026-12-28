@@ -22,6 +22,29 @@
     <string name="profile_general">Umum</string>
     <string name="profile_student">Mahasiswa</string>
 
+    <!-- Auth messages -->
+    <string name="error_name_empty">Nama wajib diisi</string>
+    <string name="error_email_invalid">Masukkan email yang benar</string>
+    <string name="error_password_empty">Password wajib diisi</string>
+    <string name="error_password_short">Password minimal 8 karakter</string>
+    <string name="error_password_mismatch">Konfirmasi password tidak sama</string>
+    <string name="error_wrong_credentials">Email atau password salah</string>
+    <string name="error_email_used">Email ini sudah terdaftar. Silakan masuk.</string>
+    <string name="error_password_weak">Password terlalu lemah. Coba yang lebih panjang.</string>
+    <string name="error_account_blocked">Akun ini diblokir. Hubungi admin.</string>
+    <string name="error_network">Tidak ada koneksi internet. Coba lagi.</string>
+    <string name="error_too_many_requests">Terlalu banyak percobaan. Coba lagi beberapa menit lagi.</string>
+    <string name="error_unknown">Terjadi kesalahan. Coba lagi.</string>
+    <string name="reset_email_sent">Jika email terdaftar, tautan reset password sudah dikirim. Cek juga folder spam.</string>
+    <string name="biometric_coming_soon">Masuk dengan biometrik akan diaktifkan pada Tahap 7</string>
+
+    <!-- Profile -->
+    <string name="greeting">Halo, %1$s</string>
+    <string name="profile_role_and_type">Role: %1$s | Profil: %2$s</string>
+    <string name="role_user">User</string>
+    <string name="role_vip">VIP</string>
+    <string name="role_admin">Admin</string>
+
     <!-- Navigation -->
     <string name="nav_dashboard">Beranda</string>
     <string name="nav_transactions">Transaksi</string>

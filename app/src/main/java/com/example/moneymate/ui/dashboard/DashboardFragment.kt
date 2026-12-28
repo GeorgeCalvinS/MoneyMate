@@ -6,13 +6,24 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentDashboardBinding
+import com.example.moneymate.model.UserProfile
 import com.example.moneymate.ui.main.MainActivity
+import com.example.moneymate.ui.main.ProfileViewModel
+import com.example.moneymate.util.labelRes
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class DashboardFragment : Fragment() {
 
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
+    private val profileViewModel: ProfileViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -37,6 +48,17 @@ class DashboardFragment : Fragment() {
                 Toast.LENGTH_SHORT
             ).show()
         }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                profileViewModel.profile.filterNotNull().collect(::render)
+            }
+        }
+    }
+
+    private fun render(profile: UserProfile) {
+        binding.tvGreeting.text = getString(R.string.greeting, profile.name)
+        binding.tvRoleBadge.setText(profile.role.labelRes)
     }
 
     override fun onDestroyView() {

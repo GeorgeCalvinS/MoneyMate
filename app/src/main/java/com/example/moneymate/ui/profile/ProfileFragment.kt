@@ -1,18 +1,28 @@
 package com.example.moneymate.ui.profile
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentProfileBinding
-import com.example.moneymate.ui.auth.LoginActivity
+import com.example.moneymate.model.UserProfile
+import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.ui.main.ProfileViewModel
+import com.example.moneymate.util.labelRes
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
+    private val profileViewModel: ProfileViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,11 +37,25 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnLogout.setOnClickListener {
-            val intent = Intent(requireContext(), LoginActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-            startActivity(intent)
+            profileViewModel.logout()
+            requireActivity().openLogin()
         }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                profileViewModel.profile.filterNotNull().collect(::render)
+            }
+        }
+    }
+
+    private fun render(profile: UserProfile) {
+        binding.tvProfileName.text = profile.name
+        binding.tvProfileEmail.text = profile.email
+        binding.tvProfileRole.text = getString(
+            R.string.profile_role_and_type,
+            getString(profile.role.labelRes),
+            getString(profile.profileType.labelRes)
+        )
     }
 
     override fun onDestroyView() {

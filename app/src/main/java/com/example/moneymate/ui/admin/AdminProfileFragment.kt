@@ -1,18 +1,26 @@
 package com.example.moneymate.ui.admin
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.databinding.FragmentAdminProfileBinding
-import com.example.moneymate.ui.auth.LoginActivity
+import com.example.moneymate.model.UserProfile
+import com.example.moneymate.ui.auth.openLogin
+import com.example.moneymate.ui.main.ProfileViewModel
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class AdminProfileFragment : Fragment() {
 
     private var _binding: FragmentAdminProfileBinding? = null
     private val binding get() = _binding!!
+    private val profileViewModel: ProfileViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,11 +35,20 @@ class AdminProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnAdminLogout.setOnClickListener {
-            val intent = Intent(requireContext(), LoginActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-            startActivity(intent)
+            profileViewModel.logout()
+            requireActivity().openLogin()
         }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                profileViewModel.profile.filterNotNull().collect(::render)
+            }
+        }
+    }
+
+    private fun render(profile: UserProfile) {
+        binding.tvAdminName.text = profile.name
+        binding.tvAdminEmail.text = profile.email
     }
 
     override fun onDestroyView() {
