@@ -17,6 +17,7 @@ import com.example.moneymate.model.Category
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionSummary
 import com.example.moneymate.model.UserProfile
+import com.example.moneymate.model.monthTotals
 import com.example.moneymate.model.resolve
 import com.example.moneymate.ui.main.MainActivity
 import com.example.moneymate.ui.main.ProfileViewModel
@@ -90,9 +91,9 @@ class DashboardFragment : Fragment() {
         binding.tvTotalBalance.text = Money.format(summary.balance)
         binding.tvTotalIncome.text = Money.format(summary.income)
         binding.tvTotalExpense.text = Money.format(summary.expense)
-        binding.tvChartPlaceholder.setText(
-            if (transactions.isEmpty()) R.string.empty_chart else R.string.chart_coming_soon
-        )
+        binding.tvChartPlaceholder.isVisible = transactions.isEmpty()
+        binding.chart.root.isVisible = transactions.isNotEmpty()
+        binding.chart.monthChart.show(transactions.monthTotals(lastMonth = now))
 
         adapter.submitList(
             transactions.take(RECENT_COUNT).map {

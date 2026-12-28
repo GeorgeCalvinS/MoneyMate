@@ -18,6 +18,9 @@ object Dates {
     /** Contoh: Desember 2026. */
     fun monthLabel(date: Date): String = SimpleDateFormat("MMMM yyyy", indonesian).format(date)
 
+    /** Contoh: Des. */
+    fun shortMonthLabel(date: Date): String = SimpleDateFormat("MMM", indonesian).format(date)
+
     /** Contoh: 28 Des 2026. */
     fun shortDayLabel(date: Date): String =
         SimpleDateFormat("d MMM yyyy", indonesian).format(date)
@@ -30,6 +33,10 @@ object Dates {
 
     fun dayBefore(date: Date): Date =
         Calendar.getInstance().apply { time = date; add(Calendar.DAY_OF_YEAR, -1) }.time
+
+    /** Tanggalnya disesuaikan jika tidak ada di bulan itu, misalnya 31 menjadi 30. */
+    fun plusMonths(date: Date, months: Int): Date =
+        Calendar.getInstance().apply { time = date; add(Calendar.MONTH, months) }.time
 
     /** Selisih bulan kalender, tanpa melihat tanggalnya. Contoh: 31 Des ke 1 Feb adalah 2. */
     fun monthsBetween(from: Date, to: Date): Int {

@@ -46,4 +46,8 @@ data class Transaction(
     /** Pengaruh ke saldo: positif jika uang masuk, negatif jika uang keluar. */
     val balanceChange: Long
         get() = if (direction == MoneyDirection.IN) amount else -amount
+
+    /** Dihitung sebagai pemasukan. Uang split bill yang dibayar kembali tidak termasuk. */
+    val income: Long
+        get() = if (type == TransactionType.INCOME) amount else 0
 }

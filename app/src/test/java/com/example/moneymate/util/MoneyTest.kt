@@ -22,6 +22,15 @@ class MoneyTest {
     }
 
     @Test
+    fun compactIsShortEnoughForAnAxis() {
+        assertEquals("0", Money.compact(0))
+        assertEquals("500", Money.compact(500))
+        assertEquals("25 rb", Money.compact(25_000))
+        assertEquals("1,5 jt", Money.compact(1_500_000))
+        assertEquals("100 M", Money.compact(Money.MAX))
+    }
+
+    @Test
     fun readsWhatItFormats() {
         assertEquals(25_000, Money.parse("Rp 25.000"))
         assertEquals(25_000, Money.parse("025000"))

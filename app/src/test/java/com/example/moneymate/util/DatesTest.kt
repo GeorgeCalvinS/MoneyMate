@@ -52,6 +52,15 @@ class DatesTest {
         assertTrue(Dates.isSameDay(Dates.dayBefore(morning), date(2026, 12, 31, 5)))
     }
 
+    @Test
+    fun plusMonthsNeverSkipsAMonth() {
+        val lastDay = date(2027, 3, 31, 9)
+
+        assertEquals("2027-02", Dates.monthKey(Dates.plusMonths(lastDay, -1)))
+        assertEquals("2026-12", Dates.monthKey(Dates.plusMonths(lastDay, -3)))
+        assertEquals(-3, Dates.monthsBetween(lastDay, date(2026, 12, 1, 9)))
+    }
+
     private fun date(year: Int, month: Int, day: Int, hour: Int): Date =
         Calendar.getInstance().apply {
             clear()

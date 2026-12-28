@@ -15,7 +15,7 @@ data class TransactionSummary(
             val inMonth = transactions.filter { Dates.monthKey(it.date) == monthKey }
             return TransactionSummary(
                 balance = transactions.sumOf { it.balanceChange },
-                income = inMonth.filter { it.type == TransactionType.INCOME }.sumOf { it.amount },
+                income = inMonth.sumOf { it.income },
                 expense = inMonth.sumOf { it.spendAmount }
             )
         }

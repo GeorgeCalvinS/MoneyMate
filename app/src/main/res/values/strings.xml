@@ -112,7 +112,19 @@
     <!-- Dashboard -->
     <string name="month_summary">Ringkasan %1$s</string>
     <string name="empty_chart">Belum ada data grafik</string>
-    <string name="chart_coming_soon">Grafik akan diaktifkan pada Tahap 6</string>
+
+    <!-- Report -->
+    <string name="report_title">Laporan Keuangan</string>
+    <string name="report_subtitle">Ringkasan bulanan dan statistik kategori</string>
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan berikutnya</string>
+    <string name="difference">Selisih</string>
+    <string name="chart_title">Pemasukan dan pengeluaran per bulan</string>
+    <string name="chart_month_description">%1$s: pemasukan %2$s, pengeluaran %3$s</string>
+    <string name="by_category">Per kategori</string>
+    <string name="less_than_one_percent">&lt;1%</string>
+    <string name="no_income_this_month">Tidak ada pemasukan di bulan ini</string>
+    <string name="no_expense_this_month">Tidak ada pengeluaran di bulan ini</string>
 
     <!-- Navigation -->
     <string name="nav_dashboard">Beranda</string>
