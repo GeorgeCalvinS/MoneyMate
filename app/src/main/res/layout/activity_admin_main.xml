@@ -19,7 +19,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@color/navy_dark"
-        app:itemIconTint="@color/text_on_navy"
+        app:itemIconTint="@color/admin_nav_icon"
         app:itemTextColor="@color/text_on_navy"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"

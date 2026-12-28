@@ -42,10 +42,10 @@ class AdminDashboardFragment : Fragment() {
 
     private fun render(stats: UserStats) {
         binding.tvTotalUsersCount.text = getString(R.string.user_count, stats.total)
-        binding.tvStudentCount.text = stats.students.toString()
-        binding.tvGeneralCount.text = stats.general.toString()
-        binding.tvVipCount.text = stats.vip.toString()
-        binding.tvBlockedCount.text = stats.blocked.toString()
+        binding.tvStudentCount.text = getString(R.string.number, stats.students)
+        binding.tvGeneralCount.text = getString(R.string.number, stats.general)
+        binding.tvVipCount.text = getString(R.string.number, stats.vip)
+        binding.tvBlockedCount.text = getString(R.string.number, stats.blocked)
     }
 
     override fun onDestroyView() {

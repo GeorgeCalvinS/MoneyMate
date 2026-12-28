@@ -21,7 +21,8 @@ service cloud.firestore {
           .diff(resource.data).affectedKeys().hasAny(['role', 'status']))
         || (isAdmin() && request.resource.data
           .diff(resource.data).affectedKeys().hasOnly(['role', 'status']));
-      allow delete: if isOwner();
+      // Tanpa isActive, akun yang diblokir bisa menghapus lalu membuat ulang profilnya.
+      allow delete: if isOwner() && isActive();
 
       match /transactions/{id} {
         allow read, delete: if isOwner() && isActive();

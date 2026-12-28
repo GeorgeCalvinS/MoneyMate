@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Tab yang dipilih punya latar biru muda, jadi ikonnya harus gelap -->
+    <item android:color="@color/navy_dark" android:state_checked="true" />
+    <item android:color="@color/text_on_navy" />
+</selector>
