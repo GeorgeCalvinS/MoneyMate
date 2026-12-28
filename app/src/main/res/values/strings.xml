@@ -205,7 +205,23 @@
     <string name="delete">Hapus</string>
     <string name="bill_gone">Split bill ini sudah dihapus oleh pembuatnya. Catatannya masih ada di transaksi Anda.</string>
     <string name="remove_my_transactions">Hapus dari transaksi saya</string>
-    <string name="settlement">Bayar split bill</string>
+    <string name="invite_friends">Undang teman</string>
+    <string name="invite_info">Teman memindai kode ini dari Split Bill di MoneyMate.</string>
+    <string name="bill_qr">Kode QR split bill</string>
+    <string name="bill_code">Kode split bill</string>
+    <string name="share_invite">Bagikan lewat chat</string>
+    <string name="copy_code">Salin kode</string>
+    <string name="code_copied">Kode disalin</string>
+    <string name="invite_person">- %1$s: %2$s (%3$s)</string>
+    <string name="invite_message">Split Bill %1$s, %2$s\nTotal %3$s\n\n%4$s\n\nIkut di MoneyMate dengan kode ini:\n%5$s</string>
+    <string name="join_bill">Ikut split bill teman</string>
+    <string name="join_info">Pindai kode QR dari HP teman, atau tempel kode dari pesannya.</string>
+    <string name="scan_qr">Pindai kode QR</string>
+    <string name="hint_bill_code">Kode split bill</string>
+    <string name="join_with_code">Ikut dengan kode</string>
+    <string name="error_code_invalid">Ini bukan kode split bill MoneyMate</string>
+    <string name="error_bill_not_found">Split bill tidak ditemukan. Mungkin sudah dihapus.</string>
+    <string name="error_scanner_unavailable">Pemindai belum siap di HP ini. Coba lagi nanti, atau tempel kodenya.</string>
     <string name="your_share">Bagian Anda %1$s</string>
 
     <!-- Dashboard -->

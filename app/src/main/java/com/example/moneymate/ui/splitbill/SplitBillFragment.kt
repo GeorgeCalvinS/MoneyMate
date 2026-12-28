@@ -45,6 +45,7 @@ class SplitBillFragment : Fragment() {
 
         binding.rvSplitBills.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSplitBills.adapter = adapter
+        binding.btnJoinBill.setOnClickListener { JoinBillSheet.show(parentFragmentManager) }
         binding.fabCreateSplitBill.setOnClickListener { createBill() }
 
         viewLifecycleOwner.lifecycleScope.launch {

@@ -30,6 +30,16 @@
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnJoinBill"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/join_bill"
+            app:icon="@drawable/ic_qr"
+            app:iconGravity="textStart" />
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"

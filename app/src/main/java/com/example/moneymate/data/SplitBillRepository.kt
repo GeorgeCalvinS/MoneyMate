@@ -7,11 +7,17 @@ import com.example.moneymate.model.SplitMethod
 import com.google.android.gms.tasks.Task
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Source
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeout
 import java.util.Date
+
+class BillNotFoundException : Exception()
 
 /**
  * Split bill di splitBills/{id}, yang bisa dibaca oleh semua anggotanya.
@@ -44,6 +50,21 @@ class SplitBillRepository(
         return bills.document().set(details(bill) + access)
     }
 
+    /**
+     * Menambahkan pengguna sebagai anggota. Ini membutuhkan internet, karena tagihan orang lain
+     * belum ada di HP ini.
+     */
+    suspend fun join(id: String) {
+        val uid = requireUid()
+        val document = bills.document(id)
+        withTimeout(JOIN_TIMEOUT_MILLIS) {
+            val bill = document.get(Source.SERVER).await()
+            if (!bill.exists()) throw BillNotFoundException()
+            val isMember = (bill.get(FIELD_MEMBERS) as? List<*>).orEmpty().contains(uid)
+            if (!isMember) document.update(FIELD_MEMBERS, FieldValue.arrayUnion(uid)).await()
+        }
+    }
+
     /** Menghapus tagihan bersama transaksi pembuatnya, agar saldonya kembali seperti semula. */
     fun delete(id: String, transactionIds: List<String>): Task<Void> {
         val transactions =
@@ -57,6 +78,7 @@ class SplitBillRepository(
     private fun requireUid(): String = checkNotNull(uid) { "Belum login" }
 
     companion object {
+        private const val JOIN_TIMEOUT_MILLIS = 15_000L
         private const val FIELD_OWNER = "ownerId"
         private const val FIELD_MEMBERS = "memberIds"
 

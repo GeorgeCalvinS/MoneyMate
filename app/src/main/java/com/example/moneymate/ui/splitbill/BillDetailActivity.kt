@@ -45,6 +45,7 @@ class BillDetailActivity : AppCompatActivity(), LockedScreen {
         binding.root.padForSystemBars()
 
         binding.btnBack.setOnClickListener { finish() }
+        binding.btnInvite.setOnClickListener { InviteSheet.show(supportFragmentManager) }
         binding.btnEdit.setOnClickListener { edit() }
         binding.btnDelete.setOnClickListener { confirmDelete() }
         binding.btnChangeMe.setOnClickListener {
@@ -120,6 +121,8 @@ class BillDetailActivity : AppCompatActivity(), LockedScreen {
             val isSettled = bill.isSettled(person)
             row.cbPaid.isVisible = canMark
             row.cbPaid.isChecked = isSettled
+            // Barisnya baru dibuat, jadi centangnya tidak perlu dianimasikan lagi.
+            row.cbPaid.jumpDrawablesToCurrentState()
             row.cbPaid.setOnClickListener { viewModel.setPaid(person.id, row.cbPaid.isChecked) }
             row.tvPaidStatus.isVisible = !canMark
             row.tvPaidStatus.setText(

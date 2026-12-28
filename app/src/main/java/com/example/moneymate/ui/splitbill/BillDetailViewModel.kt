@@ -37,7 +37,7 @@ class BillDetailViewModel(
 
     private val repository = SplitBillRepository()
     private val transactionRepository = TransactionRepository()
-    private val billId: String = checkNotNull(savedState[KEY_BILL_ID])
+    val billId: String = checkNotNull(savedState[KEY_BILL_ID])
 
     /** Null selama data pertama belum datang. */
     val state: StateFlow<BillDetailState?> =
