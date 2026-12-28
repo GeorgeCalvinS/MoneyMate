@@ -12,9 +12,10 @@ import com.example.moneymate.databinding.ItemDayHeaderBinding
 import com.example.moneymate.databinding.ItemTransactionBinding
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
+import com.example.moneymate.ui.common.showIcon
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
-import java.util.Date
+import com.example.moneymate.util.dayLabel
 
 class TransactionAdapter(
     private val onClick: (Transaction) -> Unit
@@ -40,7 +41,7 @@ class TransactionAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val item: TransactionListItem = getItem(position)
         when (item) {
-            is TransactionListItem.DayHeader -> (holder as HeaderHolder).bind(item.date)
+            is TransactionListItem.DayHeader -> (holder as HeaderHolder).bind(item)
             is TransactionListItem.Row -> (holder as RowHolder).bind(item)
         }
     }
@@ -49,14 +50,9 @@ class TransactionAdapter(
         private val binding: ItemDayHeaderBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(date: Date) {
-            val now = Date()
-            binding.tvDay.text = when {
-                Dates.isSameDay(date, now) -> itemView.context.getString(R.string.today)
-                Dates.isSameDay(date, Dates.dayBefore(now)) ->
-                    itemView.context.getString(R.string.yesterday)
-                else -> Dates.fullDayLabel(date)
-            }
+        fun bind(item: TransactionListItem.DayHeader) {
+            binding.tvDay.text = itemView.context.dayLabel(item.date, Dates::fullDayLabel)
+            binding.tvDayTotal.text = Money.formatSigned(item.total)
         }
     }
 
@@ -66,26 +62,26 @@ class TransactionAdapter(
 
         fun bind(item: TransactionListItem.Row) {
             val transaction = item.transaction
-            val details = listOfNotNull(
-                Dates.shortDayLabel(transaction.date).takeIf { item.showDate },
-                transaction.shop.ifEmpty { null },
-                transaction.note.ifEmpty { null },
-                ownShare(transaction)
-            ).joinToString(" · ")
+            // Yang paling jelas menjadi judul, dan sisanya ditulis di bawahnya.
+            val names = listOf(transaction.shop, transaction.note, item.category.name)
+                .filter(String::isNotEmpty)
+            val date = if (item.showDate) {
+                itemView.context.dayLabel(transaction.date, Dates::shortDayLabel)
+            } else {
+                null
+            }
+            val details = (names.drop(1).reversed() + listOfNotNull(date, ownShare(transaction)))
+                .joinToString(" · ")
 
-            binding.tvIcon.text = item.category.icon
-            binding.tvCategory.text = item.category.name
+            binding.tvIcon.showIcon(item.category)
+            binding.tvTitle.text = names.first()
             binding.tvDetails.text = details
             binding.tvDetails.isVisible = details.isNotEmpty()
             binding.tvAmount.text = Money.formatSigned(transaction.balanceChange)
             binding.tvAmount.setTextColor(
                 ContextCompat.getColor(
                     itemView.context,
-                    when {
-                        transaction.balanceChange > 0 -> R.color.income_text
-                        transaction.balanceChange < 0 -> R.color.expense_text
-                        else -> R.color.text_secondary
-                    }
+                    if (transaction.balanceChange > 0) R.color.income_text else R.color.text_primary
                 )
             )
             itemView.setOnClickListener { onClick(transaction) }

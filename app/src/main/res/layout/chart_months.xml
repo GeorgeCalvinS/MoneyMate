@@ -11,8 +11,8 @@
         android:orientation="horizontal">
 
         <View
-            android:layout_width="10dp"
-            android:layout_height="10dp"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
             android:background="@drawable/bg_legend_dot"
             android:backgroundTint="@color/chart_income" />
 
@@ -21,12 +21,12 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:text="@string/income"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
 
         <View
-            android:layout_width="10dp"
-            android:layout_height="10dp"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
             android:layout_marginStart="16dp"
             android:background="@drawable/bg_legend_dot"
             android:backgroundTint="@color/chart_expense" />
@@ -36,13 +36,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:text="@string/expense"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
     </LinearLayout>
 
     <com.example.moneymate.ui.report.MonthChartView
         android:id="@+id/monthChart"
         android:layout_width="match_parent"
-        android:layout_height="160dp"
+        android:layout_height="170dp"
         android:layout_marginTop="12dp" />
 </LinearLayout>

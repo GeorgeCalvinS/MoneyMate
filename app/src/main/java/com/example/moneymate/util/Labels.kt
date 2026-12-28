@@ -1,9 +1,11 @@
 package com.example.moneymate.util
 
+import android.content.Context
 import androidx.annotation.StringRes
 import com.example.moneymate.R
 import com.example.moneymate.model.ProfileType
 import com.example.moneymate.model.UserRole
+import java.util.Date
 
 @get:StringRes
 val UserRole.labelRes: Int
@@ -19,3 +21,13 @@ val ProfileType.labelRes: Int
         ProfileType.GENERAL -> R.string.profile_general
         ProfileType.STUDENT -> R.string.profile_student
     }
+
+/** Hari ini, Kemarin, atau tanggal yang ditulis oleh [other]. */
+fun Context.dayLabel(date: Date, other: (Date) -> String): String {
+    val now = Date()
+    return when {
+        Dates.isSameDay(date, now) -> getString(R.string.today)
+        Dates.isSameDay(date, Dates.dayBefore(now)) -> getString(R.string.yesterday)
+        else -> other(date)
+    }
+}

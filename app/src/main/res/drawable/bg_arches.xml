@@ -1,0 +1,10 @@
+<!-- Lengkungan dari logo sebagai latar bagian atas layar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp"
+    android:height="120dp"
+    android:viewportWidth="390"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="@color/blue_dark"
+        android:pathData="M0,120V78a49,49 0,0 1,98 0v42zM98,120V60a49,49 0,0 1,98 0v60zM196,120V88a49,49 0,0 1,98 0v32zM294,120V49a49,49 0,0 1,98 0v71z" />
+</vector>

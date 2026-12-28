@@ -8,7 +8,7 @@ import com.example.moneymate.databinding.ActivitySplashBinding
 import com.example.moneymate.ui.auth.messageFor
 import com.example.moneymate.ui.auth.openHome
 import com.example.moneymate.ui.auth.openLogin
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableBlueEdgeToEdge
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -19,7 +19,7 @@ class SplashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableBlueEdgeToEdge(isBlueToBottom = true)
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

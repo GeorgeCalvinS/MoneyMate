@@ -1,0 +1,22 @@
+<!-- Logo "Dua teman": huruf m sebagai dua orang, satu kepalanya koin emas -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="74"
+    android:viewportHeight="74">
+    <group
+        android:translateX="-11"
+        android:translateY="-9.5">
+        <path
+            android:pathData="M18,75V54a15,15 0,0 1,30 0v21M48,54a15,15 0,0 1,30 0v21"
+            android:strokeWidth="12"
+            android:strokeColor="@color/surface_white"
+            android:strokeLineCap="round" />
+        <path
+            android:fillColor="@color/surface_white"
+            android:pathData="M33,21m-8.5,0a8.5,8.5 0,1 1,17 0a8.5,8.5 0,1 1,-17 0" />
+        <path
+            android:fillColor="@color/gold"
+            android:pathData="M63,21m-8.5,0a8.5,8.5 0,1 1,17 0a8.5,8.5 0,1 1,-17 0" />
+    </group>
+</vector>

@@ -1,6 +1,7 @@
 package com.example.moneymate.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import java.util.Calendar
 import java.util.Date
@@ -41,6 +42,22 @@ class TransactionSummaryTest {
     @Test
     fun noTransactionsMeansZero() {
         assertEquals(TransactionSummary(0, 0, 0), TransactionSummary.of(emptyList(), Date()))
+    }
+
+    @Test
+    fun spentPercentNeedsIncome() {
+        assertEquals(79, TransactionSummary(0, income = 2_150_000, expense = 1_700_000).spentPercent)
+        assertEquals(150, TransactionSummary(0, income = 100_000, expense = 150_000).spentPercent)
+        assertNull(TransactionSummary(0, income = 0, expense = 150_000).spentPercent)
+    }
+
+    @Test
+    fun dailyAllowanceSpreadsBalanceUntilEndOfMonth() {
+        assertEquals(160_000L, dailyAllowance(640_000, day(2026, 12, 28)))
+        assertEquals(640_000L, dailyAllowance(640_000, day(2026, 12, 31)))
+        // 1.000.000 / 28 = 35.714, dibulatkan ke bawah.
+        assertEquals(35_700L, dailyAllowance(1_000_000, day(2027, 2, 1)))
+        assertEquals(0L, dailyAllowance(-50_000, day(2026, 12, 28)))
     }
 
     private fun transaction(type: TransactionType, amount: Long, date: Date) =

@@ -21,7 +21,8 @@
 
         <activity
             android:name=".ui.splash.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.MoneyMate.Blue">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -41,7 +42,8 @@
         <activity
             android:name=".ui.lock.LockActivity"
             android:exported="false"
-            android:launchMode="singleTop" />
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MoneyMate.Blue" />
 
         <activity
             android:name=".ui.main.MainActivity"

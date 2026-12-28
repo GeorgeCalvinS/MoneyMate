@@ -1,30 +1,38 @@
 package com.example.moneymate.ui.transaction
 
+import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
+import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
+import androidx.core.view.children
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.R
-import com.example.moneymate.databinding.ItemCategoryChipBinding
+import com.example.moneymate.databinding.ItemCategoryTileBinding
 import com.example.moneymate.databinding.SheetTransactionFormBinding
 import com.example.moneymate.model.Category
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.resolve
 import com.example.moneymate.ui.common.amountError
-import com.example.moneymate.ui.common.clearErrorOnInput
 import com.example.moneymate.ui.common.showAsForm
+import com.example.moneymate.ui.common.showIcon
 import com.example.moneymate.ui.common.showOnce
 import com.example.moneymate.ui.receipt.ScanReceiptActivity
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
 import com.example.moneymate.util.MoneyInputWatcher
+import com.example.moneymate.util.dayLabel
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
@@ -48,6 +56,9 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
     private var date = Date()
     private var categoryId: String? = null
 
+    /** Kategori yang sedang ditampilkan untuk [type]. */
+    private var choices: List<Category> = emptyList()
+
     private val type: TransactionType
         get() = if (binding.toggleType.checkedButtonId == R.id.btnIncome) {
             TransactionType.INCOME
@@ -67,6 +78,7 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         showAsForm(binding.root)
+        fillScreen()
 
         val isEditing = transactionId != null
         binding.tvFormTitle.setText(
@@ -92,23 +104,24 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
         }
     }
 
+    private fun fillScreen() {
+        val sheet = binding.root.parent as View
+        sheet.updateLayoutParams { height = ViewGroup.LayoutParams.MATCH_PARENT }
+        sheet.backgroundTintList =
+            ContextCompat.getColorStateList(requireContext(), R.color.bg_light)
+    }
+
     private fun setupListeners() {
-        binding.etAmount.addTextChangedListener(MoneyInputWatcher(binding.etAmount))
-        binding.tilAmount.clearErrorOnInput()
+        setupAmount()
         binding.toggleType.addOnButtonCheckedListener { _, _, isChecked ->
             if (isChecked) showCategories()
         }
-        binding.chipsCategory.setOnCheckedStateChangeListener { group, checkedIds ->
-            checkedIds.firstOrNull()?.let {
-                categoryId = group.findViewById<View>(it).tag as String
-                binding.tvCategoryError.isVisible = false
-            }
-        }
+        binding.btnClose.setOnClickListener { dismiss() }
         binding.btnScan.setOnClickListener {
             ScanReceiptActivity.start(requireContext())
             dismiss()
         }
-        binding.etDate.setOnClickListener { pickDate() }
+        binding.btnDate.setOnClickListener { pickDate() }
         binding.btnSave.setOnClickListener { save() }
         binding.btnDelete.setOnClickListener {
             transactionId?.let(viewModel::find)?.let(viewModel::delete)
@@ -118,6 +131,34 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
         @Suppress("UNCHECKED_CAST")
         (childFragmentManager.findFragmentByTag(TAG_DATE) as? MaterialDatePicker<Long>)
             ?.let(::listenToPicker)
+    }
+
+    private fun setupAmount() {
+        val input = binding.etAmount
+        input.addTextChangedListener(MoneyInputWatcher(input))
+        input.doAfterTextChanged {
+            binding.tvAmountError.isVisible = false
+            // Nominal yang panjang tetap muat di satu baris.
+            input.textSize = when (input.length()) {
+                in 0..9 -> 44f
+                in 10..11 -> 36f
+                else -> 28f
+            }
+        }
+        binding.numberPad.attachTo(input)
+        binding.groupAmount.setOnClickListener { input.requestFocus() }
+        // Papan angka memberi tempat untuk keyboard HP saat catatan diisi.
+        binding.etNote.setOnFocusChangeListener { note, hasFocus ->
+            binding.numberPad.isVisible = !hasFocus
+            if (!hasFocus) hideKeyboard(note)
+        }
+        binding.etNote.setOnEditorActionListener { _, _, _ -> input.requestFocus() }
+        input.requestFocus()
+    }
+
+    private fun hideKeyboard(view: View) {
+        requireContext().getSystemService<InputMethodManager>()
+            ?.hideSoftInputFromWindow(view.windowToken, 0)
     }
 
     private fun fillForm() {
@@ -138,31 +179,31 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
 
     private fun showCategories() {
         val all = viewModel.categories.value
-        val choices = all.filter { it.kind == type }.toMutableList()
+        val current = categoryId?.let(all::resolve)?.takeIf { it.id.isNotEmpty() }
         // Kategori lama tetap bisa dipilih walau sudah dihapus dari daftar.
-        val current = categoryId?.let(all::resolve)
-        if (current != null && current.id.isNotEmpty() && current.kind == type &&
-            choices.none { it.id == current.id }
-        ) {
-            choices.add(current)
-        }
+        choices = (all + listOfNotNull(current)).distinctBy { it.id }.filter { it.kind == type }
 
-        binding.chipsCategory.removeAllViews()
-        choices.forEach(::addCategoryChip)
+        binding.gridCategory.removeAllViews()
+        choices.forEach(::addCategoryTile)
     }
 
-    private fun addCategoryChip(category: Category) {
-        val chip = ItemCategoryChipBinding
-            .inflate(layoutInflater, binding.chipsCategory, false).root
-        chip.id = View.generateViewId()
-        chip.tag = category.id
-        chip.text = getString(R.string.category_with_icon, category.icon, category.name)
-        binding.chipsCategory.addView(chip)
-        chip.isChecked = category.id == categoryId
+    private fun addCategoryTile(category: Category) {
+        val tile = ItemCategoryTileBinding.inflate(layoutInflater, binding.gridCategory, true)
+        val tint = tile.tvIcon.showIcon(category)
+        (tile.root.background.mutate() as LayerDrawable)
+            .findDrawableByLayerId(R.id.tileFill).setTint(tint)
+        tile.tvName.text = category.name
+        tile.root.tag = category.id
+        tile.root.isSelected = category.id == categoryId
+        tile.root.setOnClickListener {
+            categoryId = category.id
+            binding.gridCategory.children.forEach { it.isSelected = it.tag == category.id }
+            binding.tvCategoryError.isVisible = false
+        }
     }
 
     private fun showDate() {
-        binding.etDate.setText(Dates.fullDayLabel(date))
+        binding.btnDate.text = requireContext().dayLabel(date, Dates::shortDayLabel)
     }
 
     private fun pickDate() {
@@ -191,12 +232,11 @@ class TransactionFormSheet : BottomSheetDialogFragment() {
     private fun save() {
         val amount = Money.parse(binding.etAmount.text.toString())
         // Kategori dari jenis lain tidak ikut tersimpan setelah jenisnya diganti.
-        val category = binding.chipsCategory.checkedChipId
-            .takeIf { it != View.NO_ID }
-            ?.let { binding.chipsCategory.findViewById<View>(it).tag as String }
+        val category = categoryId?.takeIf { id -> choices.any { it.id == id } }
 
         val amountError = amountError(amount)
-        binding.tilAmount.error = amountError?.let(::getString)
+        binding.tvAmountError.isVisible = amountError != null
+        amountError?.let(binding.tvAmountError::setText)
         binding.tvCategoryError.isVisible = category == null
         if (amountError != null || category == null) return
 

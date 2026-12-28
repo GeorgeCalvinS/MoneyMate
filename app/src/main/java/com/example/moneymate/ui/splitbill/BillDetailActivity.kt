@@ -22,6 +22,7 @@ import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
 import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.padForStatusBar
 import com.example.moneymate.util.padForSystemBars
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
@@ -42,7 +43,8 @@ class BillDetailActivity : AppCompatActivity(), LockedScreen {
         enableLightEdgeToEdge()
         binding = ActivityBillDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.root.padForSystemBars()
+        binding.root.padForSystemBars(includeTop = false)
+        binding.toolbar.padForStatusBar()
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnInvite.setOnClickListener { InviteSheet.show(supportFragmentManager) }
@@ -79,6 +81,8 @@ class BillDetailActivity : AppCompatActivity(), LockedScreen {
         binding.tvMyStatus.text = statusFor(bill, state.personId)
         binding.tvPaidHint.isVisible = state.isOwner
 
+        binding.mates.show(bill.people)
+
         renderChoices(state, bill)
         renderPeople(state, bill)
         renderItems(bill)
@@ -112,6 +116,7 @@ class BillDetailActivity : AppCompatActivity(), LockedScreen {
             val row = ItemBillPersonBinding.inflate(layoutInflater, binding.listPeople, true)
             val order = bill.items.filter { (it.portions[person.id] ?: 0) > 0 }
                 .joinToString(", ") { it.name }
+            row.mate.show(bill.people, only = person)
             row.tvName.text = displayName(person, state.personId)
             row.tvOrder.text = order
             row.tvOrder.isVisible = order.isNotEmpty()

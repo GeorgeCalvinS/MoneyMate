@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -21,9 +22,11 @@ import com.example.moneymate.model.TransactionSummary
 import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.categoryTotals
 import com.example.moneymate.model.monthTotals
+import com.example.moneymate.ui.common.showIcon
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
+import com.example.moneymate.util.padForStatusBar
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -49,6 +52,8 @@ class ReportFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.root.padForStatusBar()
+        binding.btnBack.setOnClickListener { parentFragmentManager.popBackStack() }
         binding.btnPreviousMonth.setOnClickListener { viewModel.moveMonth(-1) }
         binding.btnNextMonth.setOnClickListener { viewModel.moveMonth(1) }
         binding.toggleReportType.addOnButtonCheckedListener { _, checkedId, isChecked ->
@@ -92,7 +97,7 @@ class ReportFragment : Fragment() {
         val summary = TransactionSummary.of(transactions, month)
         binding.tvReportIncome.text = Money.format(summary.income)
         binding.tvReportExpense.text = Money.format(summary.expense)
-        binding.tvReportDifference.text = Money.formatSigned(summary.income - summary.expense)
+        binding.tvReportDifference.text = Money.format(summary.income - summary.expense)
 
         // Grafik tetap di tempat saat memilih bulan yang sudah terlihat.
         val isInLatestMonths = Dates.monthsBetween(month, now) < CHART_MONTHS
@@ -118,7 +123,7 @@ class ReportFragment : Fragment() {
     private fun addCategoryRow(total: CategoryTotal) {
         val row = ItemCategoryTotalBinding.inflate(layoutInflater, binding.categoryTotals, true)
         val percent = (total.share * 100).roundToInt()
-        row.tvIcon.text = total.category.icon
+        row.tvIcon.showIcon(total.category)
         row.tvCategory.text = total.category.name
         row.tvAmount.text = Money.format(total.amount)
         row.tvPercent.text = if (percent == 0) {
@@ -126,6 +131,16 @@ class ReportFragment : Fragment() {
         } else {
             getString(R.string.percent, percent)
         }
+        row.progressShare.setIndicatorColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (total.category.kind == TransactionType.INCOME) {
+                    R.color.chart_income
+                } else {
+                    R.color.chart_expense
+                }
+            )
+        )
         row.progressShare.progress = (total.share * row.progressShare.max).roundToInt()
     }
 

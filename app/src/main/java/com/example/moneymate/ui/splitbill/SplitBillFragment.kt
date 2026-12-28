@@ -17,6 +17,7 @@ import com.example.moneymate.model.BillPerson
 import com.example.moneymate.model.SplitBill
 import com.example.moneymate.model.UserRole
 import com.example.moneymate.ui.main.ProfileViewModel
+import com.example.moneymate.util.padForStatusBar
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import java.util.Date
@@ -42,6 +43,7 @@ class SplitBillFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.padForStatusBar()
 
         binding.rvSplitBills.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSplitBills.adapter = adapter

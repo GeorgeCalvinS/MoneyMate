@@ -25,6 +25,9 @@ object Dates {
     fun shortDayLabel(date: Date): String =
         SimpleDateFormat("d MMM yyyy", indonesian).format(date)
 
+    /** Contoh: 31 Des. */
+    fun dayAndMonthLabel(date: Date): String = SimpleDateFormat("d MMM", indonesian).format(date)
+
     /** Contoh: Senin, 28 Desember 2026. */
     fun fullDayLabel(date: Date): String =
         SimpleDateFormat("EEEE, d MMMM yyyy", indonesian).format(date)
@@ -33,6 +36,15 @@ object Dates {
 
     fun dayBefore(date: Date): Date =
         Calendar.getInstance().apply { time = date; add(Calendar.DAY_OF_YEAR, -1) }.time
+
+    fun endOfMonth(date: Date): Date = Calendar.getInstance().apply {
+        time = date
+        set(Calendar.DAY_OF_MONTH, getActualMaximum(Calendar.DAY_OF_MONTH))
+    }.time
+
+    /** Termasuk hari ini, jadi hasilnya 1 di hari terakhir. */
+    fun daysLeftInMonth(date: Date): Int =
+        dayFields(endOfMonth(date)).third - dayFields(date).third + 1
 
     /** Tanggalnya disesuaikan jika tidak ada di bulan itu, misalnya 31 menjadi 30. */
     fun plusMonths(date: Date, months: Int): Date =

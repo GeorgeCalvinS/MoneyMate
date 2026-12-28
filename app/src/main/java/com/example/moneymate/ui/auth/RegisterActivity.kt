@@ -9,7 +9,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.databinding.ActivityRegisterBinding
 import com.example.moneymate.model.ProfileType
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableBlueEdgeToEdge
+import com.example.moneymate.util.padForStatusBar
 import com.example.moneymate.util.padForSystemBars
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -21,10 +22,11 @@ class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableBlueEdgeToEdge()
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.root.padForSystemBars()
+        binding.root.padForSystemBars(includeTop = false)
+        binding.header.padForStatusBar()
 
         setupListeners()
         observeState()

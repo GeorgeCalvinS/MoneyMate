@@ -17,13 +17,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/add_receipt_item"
-            android:textColor="@color/navy_dark"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilItemName"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.MoneyMate.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -40,7 +40,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPrice"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.MoneyMate.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -78,7 +78,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/less"
                 android:src="@drawable/ic_remove"
-                app:tint="@color/navy_dark" />
+                app:tint="@color/text_primary" />
 
             <TextView
                 android:id="@+id/tvQuantityCount"
@@ -97,12 +97,12 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/more"
                 android:src="@drawable/ic_add"
-                app:tint="@color/navy_dark" />
+                app:tint="@color/text_primary" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveItem"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.MoneyMate.Button"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="16dp"
@@ -110,11 +110,11 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDeleteItem"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.MoneyMate.Button.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/delete_receipt_item"
-            android:textColor="@color/expense_text"
+            android:textColor="@color/danger_text"
             android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

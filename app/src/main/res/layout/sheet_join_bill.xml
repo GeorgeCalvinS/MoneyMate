@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/join_bill"
-            android:textColor="@color/navy_dark"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -30,7 +30,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnScan"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.MoneyMate.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -39,7 +39,7 @@
             app:iconGravity="textStart" />
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.MoneyMate.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -61,7 +61,7 @@
             android:accessibilityLiveRegion="polite"
             android:visibility="gone"
             tools:text="@string/error_code_invalid"
-            android:textColor="@color/expense_text"
+            android:textColor="@color/danger_text"
             android:textSize="14sp" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -74,7 +74,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnJoin"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.MoneyMate.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"

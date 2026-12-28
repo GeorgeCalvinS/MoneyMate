@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:minHeight="48dp"
         android:text="@string/app_lock_title"
-        android:textColor="@color/navy_dark"
+        android:textColor="@color/text_primary"
         android:textSize="15sp"
         android:textStyle="bold" />
 

@@ -1,0 +1,10 @@
+<!-- Tepi bawah struk yang tersobek -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="350dp"
+    android:height="14dp"
+    android:viewportWidth="350"
+    android:viewportHeight="14">
+    <path
+        android:fillColor="@color/surface_white"
+        android:pathData="M0,0H350L332.5,14L315,0L297.5,14L280,0L262.5,14L245,0L227.5,14L210,0L192.5,14L175,0L157.5,14L140,0L122.5,14L105,0L87.5,14L70,0L52.5,14L35,0L17.5,14L0,0z" />
+</vector>

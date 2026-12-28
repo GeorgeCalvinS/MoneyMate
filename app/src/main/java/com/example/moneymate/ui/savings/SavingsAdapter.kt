@@ -32,11 +32,10 @@ class SavingsAdapter(
         fun bind(goal: SavingsGoal) {
             val context = itemView.context
             binding.tvGoalName.text = goal.name
-            binding.tvGoalPercent.text = context.getString(R.string.percent, goal.percent)
+            binding.archGoal.show(goal.percent)
             binding.tvGoalAmount.text = context.getString(
                 R.string.saved_of_target, Money.format(goal.saved), Money.format(goal.target)
             )
-            binding.progressGoal.progress = goal.percent
 
             val status = statusOf(goal)
             binding.tvGoalStatus.text = status

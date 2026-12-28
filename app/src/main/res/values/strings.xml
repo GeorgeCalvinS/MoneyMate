@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MoneyMate</string>
-    <string name="tagline">Kelola Keuangan Pribadi Lebih Cerdas</string>
+    <string name="tagline">Teman atur uang anak kuliah</string>
 
     <!-- Auth -->
-    <string name="login_subtitle">Masuk untuk mengelola keuangan Anda</string>
+    <string name="login_title">Teman atur uang anak kuliah.</string>
+    <string name="login_subtitle">Catat, nabung, dan bagi tagihan di satu tempat.</string>
     <string name="register_title">Buat Akun Baru</string>
     <string name="register_subtitle">Mulai atur pemasukan, pengeluaran, dan tabungan</string>
     <string name="hint_name">Nama Lengkap</string>
@@ -54,18 +55,20 @@
     <string name="admin_profile_title">Profil Admin</string>
     <string name="logout">Keluar (Logout)</string>
     <string name="total_balance">Total Saldo</string>
-    <string name="dashboard_chart_title">Grafik Pemasukan &amp; Pengeluaran</string>
-    <string name="open_report">Lihat Laporan</string>
     <string name="recent_transactions">Transaksi Terbaru</string>
     <string name="greeting">Halo, %1$s</string>
+    <string name="open_profile">Buka profil</string>
+    <string name="allowance">%1$s per hari cukup sampai %2$s</string>
+    <string name="spent_share">%1$d%% pemasukan terpakai</string>
+    <string name="no_income_yet">Belum ada pemasukan</string>
+    <string name="see_all">Lihat semua</string>
     <string name="profile_role_and_type">Role: %1$s | Profil: %2$s</string>
     <string name="role_user">User</string>
     <string name="role_vip">VIP</string>
     <string name="role_admin">Admin</string>
 
     <!-- Transactions -->
-    <string name="transactions_title">Riwayat Transaksi</string>
-    <string name="transactions_subtitle">Kelola pemasukan dan pengeluaran Anda</string>
+    <string name="transactions_title">Transaksi</string>
     <string name="search_transactions">Cari kategori atau catatan</string>
     <string name="filter_all">Semua</string>
     <string name="income">Pemasukan</string>
@@ -85,6 +88,7 @@
     <string name="category_with_icon" translatable="false">%1$s %2$s</string>
     <string name="save_transaction">Simpan transaksi</string>
     <string name="delete_transaction">Hapus transaksi</string>
+    <string name="delete_digit">Hapus angka terakhir</string>
     <string name="transaction_saved">Transaksi disimpan</string>
     <string name="transaction_deleted">Transaksi dihapus</string>
     <string name="undo">Urungkan</string>
@@ -96,10 +100,12 @@
     <string name="error_delete_transaction">Transaksi gagal dihapus. Coba lagi.</string>
 
     <!-- Savings -->
-    <string name="savings_title">Target Tabungan</string>
-    <string name="savings_subtitle">Pantau progres pencapaian target tabungan Anda</string>
-    <string name="empty_savings">Belum ada target tabungan. Tekan + untuk menambah.</string>
+    <string name="savings_title">Tabungan</string>
+    <string name="savings_subtitle">Pantau target tabungan Anda</string>
+    <string name="savings_summary">Terkumpul %1$s di %2$d target</string>
+    <string name="empty_savings">Belum ada target tabungan. Tekan Target untuk menambah.</string>
     <string name="add_goal">Tambah Target Tabungan</string>
+    <string name="add_goal_short">Target</string>
     <string name="edit_goal">Ubah Target Tabungan</string>
     <string name="hint_goal_name">Nama target, misalnya Laptop</string>
     <string name="hint_goal_target">Target uang</string>
@@ -112,7 +118,7 @@
     <string name="saved_of_target">%1$s dari %2$s</string>
     <string name="goal_reached">Target tercapai 🎉</string>
     <string name="goal_overdue">Lewat dari tanggal target %1$s</string>
-    <string name="goal_plan">Target %1$s · sisihkan %2$s per bulan</string>
+    <string name="goal_plan">Sisihkan %2$s per bulan sampai %1$s</string>
     <string name="change_savings">Tambah / ambil uang</string>
     <string name="savings_add">Tambah</string>
     <string name="savings_take">Ambil</string>
@@ -131,14 +137,14 @@
     <!-- Split bill -->
     <string name="split_bill_title">Split Bill</string>
     <string name="split_bill_subtitle">Bagi tagihan bersama teman</string>
-    <string name="open_split_bill">Split Bill saya</string>
-    <string name="empty_bills_vip">Belum ada split bill. Tekan + untuk membuat.</string>
+    <string name="empty_bills_vip">Belum ada split bill. Tekan Buat untuk memulai.</string>
     <string name="empty_bills_user">Belum ada split bill. Membuat split bill hanya untuk VIP, tetapi Anda bisa ikut tagihan teman.</string>
     <string name="back">Kembali</string>
     <string name="add">Tambah</string>
     <string name="less">Kurangi</string>
     <string name="more">Tambah satu</string>
     <string name="create_bill">Buat Split Bill</string>
+    <string name="create_bill_short">Buat</string>
     <string name="edit_bill">Ubah split bill</string>
     <string name="bill_info">Tagihan</string>
     <string name="hint_bill_name">Nama tempat atau acara</string>
@@ -231,16 +237,10 @@
     <string name="error_scanner_unavailable">Pemindai belum siap di HP ini. Coba lagi nanti, atau tempel kodenya.</string>
     <string name="your_share">Bagian Anda %1$s</string>
 
-    <!-- Dashboard -->
-    <string name="month_summary">Ringkasan %1$s</string>
-    <string name="empty_chart">Belum ada data grafik</string>
-
     <!-- Report -->
-    <string name="report_title">Laporan Keuangan</string>
-    <string name="report_subtitle">Ringkasan bulanan dan statistik kategori</string>
     <string name="previous_month">Bulan sebelumnya</string>
     <string name="next_month">Bulan berikutnya</string>
-    <string name="difference">Selisih</string>
+    <string name="difference">Sisa bulan ini</string>
     <string name="chart_title">Pemasukan dan pengeluaran per bulan</string>
     <string name="chart_month_description">%1$s: pemasukan %2$s, pengeluaran %3$s</string>
     <string name="by_category">Per kategori</string>

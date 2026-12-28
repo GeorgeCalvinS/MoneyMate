@@ -1,19 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MoneyMate" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/navy_primary</item>
+    <style name="Base.Theme.MoneyMate" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/blue_accent</item>
         <item name="colorOnPrimary">@color/surface_white</item>
+        <item name="colorPrimaryContainer">@color/blue_soft</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
         <item name="colorSecondary">@color/blue_accent</item>
         <item name="colorOnSecondary">@color/surface_white</item>
         <item name="colorSecondaryContainer">@color/blue_soft</item>
-        <item name="colorOnSecondaryContainer">@color/navy_primary</item>
+        <item name="colorOnSecondaryContainer">@color/text_primary</item>
+        <item name="colorTertiary">@color/gold</item>
+        <item name="colorOnTertiary">@color/text_primary</item>
+        <item name="colorError">@color/danger_text</item>
+        <item name="colorErrorContainer">@color/danger_bg</item>
         <!-- Tanpa ini, permukaan putih yang terangkat menjadi abu-abu -->
         <item name="elevationOverlayEnabled">false</item>
         <item name="colorSurface">@color/surface_white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/divider_color</item>
         <item name="colorSurfaceContainerLow">@color/surface_white</item>
         <item name="colorSurfaceContainer">@color/surface_white</item>
         <item name="colorSurfaceContainerHigh">@color/surface_white</item>
+        <item name="colorSurfaceContainerHighest">@color/blue_soft</item>
+        <item name="colorSurfaceInverse">@color/text_primary</item>
+        <item name="colorPrimaryInverse">@color/gold</item>
         <item name="android:windowBackground">@color/bg_light</item>
-        <item name="android:statusBarColor">@color/navy_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+
+        <item name="android:fontFamily">@font/jakarta</item>
+        <item name="fontFamily">@font/jakarta</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.MoneyMate.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MoneyMate.HeadlineSmall</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.MoneyMate.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.MoneyMate.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.MoneyMate.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MoneyMate.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.MoneyMate.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.MoneyMate.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.MoneyMate.LabelMedium</item>
+
+        <item name="materialButtonStyle">@style/Widget.MoneyMate.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.MoneyMate.Card</item>
+        <item name="chipStyle">@style/Widget.MoneyMate.Chip</item>
+        <item name="bottomNavigationStyle">@style/Widget.MoneyMate.BottomNavigation</item>
+        <item name="floatingActionButtonStyle">@style/Widget.MoneyMate.Fab</item>
+    </style>
+
+    <style name="Theme.MoneyMate" parent="Base.Theme.MoneyMate" />
+
+    <!-- Layar pembuka langsung biru, tanpa kilatan putih -->
+    <style name="Theme.MoneyMate.Blue">
+        <item name="android:windowBackground">@color/blue_accent</item>
     </style>
 </resources>

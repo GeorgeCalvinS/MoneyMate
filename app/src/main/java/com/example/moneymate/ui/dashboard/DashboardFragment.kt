@@ -17,18 +17,18 @@ import com.example.moneymate.model.Category
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionSummary
 import com.example.moneymate.model.categoryOf
+import com.example.moneymate.model.dailyAllowance
 import com.example.moneymate.model.UserProfile
-import com.example.moneymate.model.monthTotals
 import com.example.moneymate.ui.main.MainActivity
 import com.example.moneymate.ui.main.ProfileViewModel
+import com.example.moneymate.ui.receipt.ScanReceiptActivity
 import com.example.moneymate.ui.transaction.TransactionAdapter
-import com.example.moneymate.ui.transaction.TransactionFormSheet
 import com.example.moneymate.ui.transaction.TransactionListItem
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.ui.transaction.openTransaction
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
-import com.example.moneymate.util.labelRes
+import com.example.moneymate.util.padForStatusBar
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -54,15 +54,15 @@ class DashboardFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.padForStatusBar()
 
         binding.rvRecentTransactions.layoutManager = LinearLayoutManager(requireContext())
         binding.rvRecentTransactions.adapter = adapter
-        binding.tvOpenReport.setOnClickListener {
-            (activity as? MainActivity)?.openReportFragment()
-        }
-        binding.fabAddTransaction.setOnClickListener {
-            TransactionFormSheet.show(parentFragmentManager)
-        }
+        val main = requireActivity() as MainActivity
+        binding.btnProfile.setOnClickListener { main.openProfile() }
+        binding.btnOpenScan.setOnClickListener { ScanReceiptActivity.start(requireContext()) }
+        binding.btnOpenReport.setOnClickListener { main.openReport() }
+        binding.btnSeeAll.setOnClickListener { main.openTransactions() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -80,19 +80,31 @@ class DashboardFragment : Fragment() {
 
     private fun renderProfile(profile: UserProfile) {
         binding.tvGreeting.text = getString(R.string.greeting, profile.name)
-        binding.tvRoleBadge.setText(profile.role.labelRes)
+        binding.btnProfile.text = profile.name.take(1).uppercase()
     }
 
     private fun renderTransactions(transactions: List<Transaction>, categories: List<Category>) {
         val now = Date()
         val summary = TransactionSummary.of(transactions, month = now)
-        binding.tvMonthSummary.text = getString(R.string.month_summary, Dates.monthLabel(now))
         binding.tvTotalBalance.text = Money.format(summary.balance)
+
+        val allowance = dailyAllowance(summary.balance, today = now)
+        binding.tvAllowance.isVisible = allowance > 0
+        binding.tvAllowance.text = getString(
+            R.string.allowance,
+            Money.format(allowance), Dates.dayAndMonthLabel(Dates.endOfMonth(now))
+        )
+
+        val spentPercent = summary.spentPercent
+        binding.tvMonth.text = Dates.monthLabel(now)
+        binding.tvSpentShare.text = if (spentPercent == null) {
+            getString(R.string.no_income_yet)
+        } else {
+            getString(R.string.spent_share, spentPercent)
+        }
+        binding.progressSpent.progress = spentPercent ?: if (summary.expense > 0) 100 else 0
         binding.tvTotalIncome.text = Money.format(summary.income)
         binding.tvTotalExpense.text = Money.format(summary.expense)
-        binding.tvChartPlaceholder.isVisible = transactions.isEmpty()
-        binding.chart.root.isVisible = transactions.isNotEmpty()
-        binding.chart.monthChart.show(transactions.monthTotals(lastMonth = now))
 
         adapter.submitList(
             transactions.take(RECENT_COUNT).map {

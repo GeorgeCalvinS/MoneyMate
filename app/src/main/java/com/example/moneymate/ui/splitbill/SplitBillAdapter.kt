@@ -34,6 +34,7 @@ class SplitBillAdapter(
             binding.tvBillInfo.text = context.getString(
                 R.string.date_and_people, Dates.shortDayLabel(bill.date), bill.people.size
             )
+            binding.mates.show(bill.people)
             binding.tvBillStatus.text = context.statusFor(bill, row.personId)
             itemView.setOnClickListener { onClick(bill) }
         }

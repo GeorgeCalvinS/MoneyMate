@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_white"
+    android:background="@color/blue_accent"
     android:gravity="center"
     android:orientation="vertical">
 
@@ -15,20 +15,20 @@
         android:padding="24dp">
 
         <ImageView
-            android:layout_width="120dp"
-            android:layout_height="120dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
             android:importantForAccessibility="no"
             android:scaleType="fitCenter"
-            android:src="@drawable/logo_moneymate" />
+            android:src="@drawable/ic_logo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/app_locked"
-            android:textColor="@color/navy_dark"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:textColor="@color/surface_white"
+            android:fontFamily="@font/jakarta_extrabold"
+            android:textSize="26sp" />
 
         <TextView
             android:id="@+id/tvLockMessage"
@@ -38,11 +38,12 @@
             android:accessibilityLiveRegion="polite"
             android:gravity="center"
             android:text="@string/unlock_subtitle"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/text_on_blue_muted"
             android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnUnlock"
+            style="@style/Widget.MoneyMate.Button.Gold"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="24dp"
@@ -52,10 +53,11 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnUsePassword"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.MoneyMate.Button.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="@string/use_password" />
+            android:text="@string/use_password"
+            android:textColor="@color/surface_white" />
     </LinearLayout>
 </LinearLayout>

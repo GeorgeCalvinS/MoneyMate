@@ -11,7 +11,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentSavingsBinding
+import com.example.moneymate.util.Money
+import com.example.moneymate.util.padForStatusBar
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -37,6 +40,7 @@ class SavingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.padForStatusBar()
 
         binding.rvSavingsGoals.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSavingsGoals.adapter = adapter
@@ -47,6 +51,14 @@ class SavingsFragment : Fragment() {
                 viewModel.goals.filterNotNull().collect { goals ->
                     adapter.submitList(goals)
                     binding.tvEmptySavings.isVisible = goals.isEmpty()
+                    binding.tvSavingsSummary.text = if (goals.isEmpty()) {
+                        getString(R.string.savings_subtitle)
+                    } else {
+                        getString(
+                            R.string.savings_summary,
+                            Money.format(goals.sumOf { it.saved }), goals.size
+                        )
+                    }
                 }
             }
         }

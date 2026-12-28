@@ -41,6 +41,15 @@ class TransactionListItemTest {
     }
 
     @Test
+    fun headerShowsMoneyInMinusMoneyOutOfThatDay() {
+        val totals = all.groupedByDay(categories)
+            .filterIsInstance<TransactionListItem.DayHeader>()
+            .map { it.total }
+
+        assertEquals(listOf(-20_000L, 490_000L), totals)
+    }
+
+    @Test
     fun searchLooksAtCategoryNoteAndShop() {
         assertEquals(listOf(dinner), search("GEPREK"))
         assertEquals(listOf(bus), search("transport"))

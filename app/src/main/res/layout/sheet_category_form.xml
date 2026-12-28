@@ -16,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/add_category"
-            android:textColor="@color/navy_dark"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -31,7 +31,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnExpense"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.MoneyMate.Button.Toggle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -39,7 +39,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnIncome"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.MoneyMate.Button.Toggle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -48,7 +48,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilName"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.MoneyMate.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -65,7 +65,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilIcon"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/Widget.MoneyMate.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -89,7 +89,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSave"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.MoneyMate.Button"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="16dp"
@@ -97,11 +97,11 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDelete"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.MoneyMate.Button.Text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/delete_category"
-            android:textColor="@color/expense_text"
+            android:textColor="@color/danger_text"
             android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

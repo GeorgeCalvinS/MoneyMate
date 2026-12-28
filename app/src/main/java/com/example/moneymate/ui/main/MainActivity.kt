@@ -4,8 +4,9 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.isVisible
+import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -24,6 +25,7 @@ import com.example.moneymate.ui.savings.SavingsFragment
 import com.example.moneymate.ui.savings.SavingsViewModel
 import com.example.moneymate.ui.splitbill.SplitBillFragment
 import com.example.moneymate.ui.splitbill.SplitBillViewModel
+import com.example.moneymate.ui.transaction.TransactionFormSheet
 import com.example.moneymate.ui.transaction.TransactionFragment
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.enableLightEdgeToEdge
@@ -39,9 +41,6 @@ class MainActivity : AppCompatActivity(), LockedScreen {
     private val savingsViewModel: SavingsViewModel by viewModels()
     private val splitBillViewModel: SplitBillViewModel by viewModels()
 
-    private var menuRes = R.menu.bottom_nav_user
-    private var selectedTab = R.id.nav_dashboard
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!profileViewModel.isLoggedIn) {
@@ -51,23 +50,27 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         enableLightEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.root.padForSystemBars(includeBottom = false)
+        binding.root.padForSystemBars(includeTop = false, includeBottom = false)
 
-        if (savedInstanceState == null) {
-            loadFragment(DashboardFragment())
-        } else {
-            selectedTab = savedInstanceState.getInt(KEY_SELECTED_TAB, selectedTab)
-        }
-        listenToTabs()
+        matchStatusBarToScreen()
+        if (savedInstanceState == null) loadFragment(DashboardFragment())
+        setUpNavigation()
         observeProfile()
         showEventsFrom(transactionViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(savingsViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(splitBillViewModel.events, binding.root, ::messageAnchor)
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putInt(KEY_SELECTED_TAB, selectedTab)
+    /** Bagian atas Beranda berwarna biru, jadi ikon status bar di sana putih. */
+    private fun matchStatusBarToScreen() {
+        val callbacks = object : FragmentManager.FragmentLifecycleCallbacks() {
+            override fun onFragmentResumed(manager: FragmentManager, fragment: Fragment) {
+                if (fragment.id != R.id.fragmentContainer) return
+                WindowCompat.getInsetsController(window, binding.root)
+                    .isAppearanceLightStatusBars = fragment !is DashboardFragment
+            }
+        }
+        supportFragmentManager.registerFragmentLifecycleCallbacks(callbacks, false)
     }
 
     private fun observeProfile() {
@@ -79,11 +82,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
     }
 
     /** Tombol + tidak boleh tertutup oleh pesan. */
-    private fun messageAnchor(): View =
-        listOf(R.id.fabAddTransaction, R.id.fabAddGoal, R.id.fabCreateSplitBill)
-            .firstNotNullOfOrNull { binding.root.findViewById<View?>(it) }
-            ?.takeIf { it.isVisible }
-            ?: binding.bottomNavigation
+    private fun messageAnchor(): View = binding.fabAddTransaction
 
     private fun onProfileChanged(profile: UserProfile) {
         when {
@@ -92,65 +91,51 @@ class MainActivity : AppCompatActivity(), LockedScreen {
                 openLogin(R.string.error_account_blocked)
             }
             profile.role == UserRole.ADMIN -> openHome(profile)
-            else -> showMenuFor(profile.role)
         }
     }
 
-    /** Menu VIP punya tab Split Bill. Tab yang sedang dibuka dipertahankan jika masih ada. */
-    private fun showMenuFor(role: UserRole) {
-        val newMenuRes = if (role == UserRole.VIP) R.menu.bottom_nav_vip else R.menu.bottom_nav_user
-        if (newMenuRes == menuRes) return
-        menuRes = newMenuRes
-
-        binding.bottomNavigation.setOnItemSelectedListener(null)
-        binding.bottomNavigation.menu.clear()
-        binding.bottomNavigation.inflateMenu(newMenuRes)
-
-        val isTabGone = binding.bottomNavigation.menu.findItem(selectedTab) == null
-        if (isTabGone) {
-            selectedTab = R.id.nav_dashboard
-            loadFragment(DashboardFragment())
-        }
-        binding.bottomNavigation.selectedItemId = selectedTab
-        listenToTabs()
-    }
-
-    private fun listenToTabs() {
+    private fun setUpNavigation() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
-            val isLoaded = when (item.itemId) {
+            when (item.itemId) {
                 R.id.nav_dashboard -> loadFragment(DashboardFragment())
                 R.id.nav_transactions -> loadFragment(TransactionFragment())
                 R.id.nav_savings -> loadFragment(SavingsFragment())
-                R.id.nav_reports -> loadFragment(ReportFragment())
                 R.id.nav_split_bill -> loadFragment(SplitBillFragment())
-                R.id.nav_profile -> loadFragment(ProfileFragment())
                 else -> false
             }
-            if (isLoaded) selectedTab = item.itemId
-            isLoaded
+        }
+        // Tempat kosong di bawah tombol + tidak perlu dibacakan TalkBack.
+        binding.bottomNavigation.findViewById<View>(R.id.nav_add).importantForAccessibility =
+            View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        binding.fabAddTransaction.setOnClickListener {
+            TransactionFormSheet.show(supportFragmentManager)
         }
     }
 
-    fun openReportFragment() = openOnTop(ReportFragment())
+    fun openTransactions() {
+        binding.bottomNavigation.selectedItemId = R.id.nav_transactions
+    }
 
-    /** Pengguna biasa membuka split bill dari Profil, karena menunya hanya untuk VIP. */
-    fun openSplitBillFragment() = openOnTop(SplitBillFragment())
+    fun openReport() = openOnTop(ReportFragment())
+
+    fun openProfile() = openOnTop(ProfileFragment())
 
     private fun openOnTop(fragment: Fragment) {
+        // Dua ketukan cepat tidak membuka dua layar.
+        if (supportFragmentManager.backStackEntryCount > 0) return
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)
             .addToBackStack(null)
             .commit()
+        supportFragmentManager.executePendingTransactions()
     }
 
     private fun loadFragment(fragment: Fragment): Boolean {
+        // Laporan atau Profil yang sedang terbuka di atas Beranda ikut ditutup.
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)
             .commit()
         return true
-    }
-
-    private companion object {
-        const val KEY_SELECTED_TAB = "selected_tab"
     }
 }

@@ -9,7 +9,8 @@ import java.util.Date
 
 sealed interface TransactionListItem {
 
-    data class DayHeader(val date: Date) : TransactionListItem
+    /** [total] adalah uang masuk dikurangi uang keluar pada hari itu. */
+    data class DayHeader(val date: Date, val total: Long) : TransactionListItem
 
     data class Row(
         val transaction: Transaction,
@@ -26,18 +27,12 @@ data class TransactionFilter(
 
 /** Memberi judul tanggal di atas setiap hari. Daftarnya harus sudah urut menurut tanggal. */
 fun List<Transaction>.groupedByDay(categories: List<Category>): List<TransactionListItem> =
-    buildList {
-        var previous: Date? = null
-        this@groupedByDay.forEach { transaction ->
-            if (previous?.let { Dates.isSameDay(it, transaction.date) } != true) {
-                add(TransactionListItem.DayHeader(transaction.date))
-            }
-            previous = transaction.date
-            add(
-                TransactionListItem.Row(
-                    transaction, categories.categoryOf(transaction), showDate = false
-                )
-            )
+    groupBy { Dates.toPickerMillis(it.date) }.values.flatMap { ofDay ->
+        val header = TransactionListItem.DayHeader(
+            ofDay.first().date, total = ofDay.sumOf { it.balanceChange }
+        )
+        listOf(header) + ofDay.map {
+            TransactionListItem.Row(it, categories.categoryOf(it), showDate = false)
         }
     }
 

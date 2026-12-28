@@ -21,7 +21,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
             android:src="@drawable/ic_chevron_left"
-            app:tint="@color/navy_dark" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="match_parent"
@@ -30,7 +30,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/scan_receipt"
-            android:textColor="@color/navy_dark"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -79,14 +79,14 @@
                     android:layout_marginTop="16dp"
                     android:accessibilityLiveRegion="polite"
                     android:gravity="center"
-                    android:textColor="@color/expense_text"
+                    android:textColor="@color/danger_text"
                     android:textSize="14sp"
                     android:visibility="gone"
                     tools:text="@string/error_scan_offline" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRetry"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.MoneyMate.Button.Tonal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -95,7 +95,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCamera"
-                    style="@style/Widget.Material3.Button"
+                    style="@style/Widget.MoneyMate.Button"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="24dp"
@@ -105,7 +105,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPickPhoto"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.MoneyMate.Button.Toggle"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="8dp"
@@ -155,7 +155,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/check_receipt"
-                        android:textColor="@color/navy_dark"
+                        android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -169,7 +169,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilShop"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.MoneyMate.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -187,7 +187,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilDate"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.MoneyMate.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -205,7 +205,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilCategory"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        style="@style/Widget.MoneyMate.TextInput.Dropdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -224,7 +224,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_surface"
+                    android:background="@drawable/bg_sheet"
                     android:orientation="vertical"
                     android:padding="16dp">
 
@@ -232,7 +232,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/receipt_items"
-                        android:textColor="@color/navy_dark"
+                        android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -253,7 +253,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAddItem"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.MoneyMate.Button.Tonal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -263,7 +263,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilDiscount"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.MoneyMate.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -282,7 +282,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilService"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.MoneyMate.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -301,7 +301,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilTax"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.MoneyMate.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -319,6 +319,13 @@
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
 
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="14dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/receipt_edge" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -329,7 +336,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilTotal"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.MoneyMate.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_receipt_total"
@@ -359,13 +366,13 @@
                             android:id="@+id/tvDifference"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textColor="@color/expense_text"
+                            android:textColor="@color/danger_text"
                             android:textSize="13sp"
                             tools:text="@string/receipt_difference" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnUseItemsTotal"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/Widget.MoneyMate.Button.Text"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="0dp"
@@ -375,7 +382,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSaveExpense"
-                    style="@style/Widget.Material3.Button"
+                    style="@style/Widget.MoneyMate.Button"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="16dp"
@@ -383,7 +390,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSplit"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.MoneyMate.Button.Gold"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="8dp"
@@ -394,7 +401,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnUseForBill"
-                    style="@style/Widget.Material3.Button"
+                    style="@style/Widget.MoneyMate.Button"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="16dp"

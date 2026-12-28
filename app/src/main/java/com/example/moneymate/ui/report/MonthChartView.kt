@@ -6,13 +6,13 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
-import android.graphics.Typeface
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.example.moneymate.R
 import com.example.moneymate.model.MonthTotal
 import com.example.moneymate.util.Dates
@@ -33,16 +33,17 @@ class MonthChartView @JvmOverloads constructor(
     private val expensePaint = fill(R.color.chart_expense)
     private val highlightPaint = fill(R.color.bg_light)
     private val gridPaint = fill(R.color.divider_color).apply { strokeWidth = dp(1f) }
-    private val labelPaint = fill(R.color.text_secondary).apply { textSize = sp(12f) }
+    private val labelPaint = fill(R.color.text_secondary).apply {
+        textSize = sp(12f)
+        typeface = ResourcesCompat.getFont(context, R.font.jakarta_regular)
+    }
     private val selectedLabelPaint = fill(R.color.text_primary).apply {
         textSize = sp(12f)
-        typeface = Typeface.DEFAULT_BOLD
+        typeface = ResourcesCompat.getFont(context, R.font.jakarta_bold)
     }
 
     private val bar = RectF()
     private val barPath = Path()
-    private val radius = dp(4f)
-    private val topCorners = floatArrayOf(radius, radius, radius, radius, 0f, 0f, 0f, 0f)
 
     /** Bulan bisa diketuk jika [onMonthClick] diisi, dan [selected] diberi latar. */
     fun show(
@@ -116,6 +117,9 @@ class MonthChartView @JvmOverloads constructor(
         if (barHeight <= 0) return
         // Nominal kecil tetap terlihat sebagai garis tipis.
         bar.set(left, bottom - barHeight.coerceAtLeast(dp(2f)), left + barWidth, bottom)
+        // Ujungnya melengkung penuh seperti logo.
+        val radius = minOf(barWidth / 2, bar.height())
+        val topCorners = floatArrayOf(radius, radius, radius, radius, 0f, 0f, 0f, 0f)
         barPath.rewind()
         barPath.addRoundRect(bar, topCorners, Path.Direction.CW)
         canvas.drawPath(barPath, paint)

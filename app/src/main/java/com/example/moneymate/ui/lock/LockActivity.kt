@@ -13,7 +13,7 @@ import com.example.moneymate.R
 import com.example.moneymate.data.AuthRepository
 import com.example.moneymate.databinding.ActivityLockBinding
 import com.example.moneymate.ui.auth.openLogin
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableBlueEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
 
 /** Menutupi aplikasi sampai pengguna membukanya dengan sidik jari, wajah, atau PIN HP. */
@@ -24,7 +24,7 @@ class LockActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableBlueEdgeToEdge(isBlueToBottom = true)
         binding = ActivityLockBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBars()

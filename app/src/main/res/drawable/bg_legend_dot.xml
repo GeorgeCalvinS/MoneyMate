@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="@android:color/white" />
-    <size
-        android:width="10dp"
-        android:height="10dp" />
+    android:shape="rectangle">
+    <solid android:color="@color/surface_white" />
+    <corners
+        android:bottomLeftRadius="3dp"
+        android:bottomRightRadius="3dp"
+        android:topLeftRadius="6dp"
+        android:topRightRadius="6dp" />
 </shape>

@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentTransactionBinding
 import com.example.moneymate.model.TransactionType
+import com.example.moneymate.util.padForStatusBar
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -37,12 +38,10 @@ class TransactionFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.root.padForStatusBar()
 
         binding.rvTransactions.layoutManager = LinearLayoutManager(requireContext())
         binding.rvTransactions.adapter = adapter
-        binding.fabAddTransaction.setOnClickListener {
-            TransactionFormSheet.show(parentFragmentManager)
-        }
         setupFilter()
 
         viewLifecycleOwner.lifecycleScope.launch {

@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/manage_users"
-        android:textColor="@color/navy_dark"
+        android:textColor="@color/text_primary"
         android:textSize="22sp"
         android:textStyle="bold" />
 
@@ -25,7 +25,7 @@
         android:textSize="13sp" />
 
     <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+        style="@style/Widget.MoneyMate.TextInput.Search"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -52,7 +52,7 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipAll"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.MoneyMate.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:saveEnabled="false"
@@ -60,7 +60,7 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipVip"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.MoneyMate.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:saveEnabled="false"
@@ -68,7 +68,7 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipBlocked"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.MoneyMate.Chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:saveEnabled="false"
