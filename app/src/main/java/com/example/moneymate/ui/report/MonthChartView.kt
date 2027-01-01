@@ -14,9 +14,10 @@ import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.example.moneymate.R
+import com.example.moneymate.model.Currency
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.MonthTotal
 import com.example.moneymate.util.Dates
-import com.example.moneymate.util.Money
 import java.util.Date
 
 /** Grafik batang pemasukan dan pengeluaran per bulan. */
@@ -25,6 +26,9 @@ class MonthChartView @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : View(context, attrs) {
 
+    private var currency = Currency.IDR
+
+    /** Sudah dalam satuan terkecil dari [currency]. */
     private var totals: List<MonthTotal> = emptyList()
     private var selectedMonth: Date? = null
     private var onMonthClick: ((Date) -> Unit)? = null
@@ -48,16 +52,23 @@ class MonthChartView @JvmOverloads constructor(
     /** Bulan bisa diketuk jika [onMonthClick] diisi, dan [selected] diberi latar. */
     fun show(
         totals: List<MonthTotal>,
+        currency: HomeCurrency,
         selected: Date? = null,
         onMonthClick: ((Date) -> Unit)? = null
     ) {
-        this.totals = totals
+        this.currency = currency.currency
+        this.totals = totals.map {
+            it.copy(
+                income = currency.fromRupiah(it.income), expense = currency.fromRupiah(it.expense)
+            )
+        }
         this.selectedMonth = selected
         this.onMonthClick = onMonthClick
-        contentDescription = totals.joinToString("; ") {
+        contentDescription = this.totals.joinToString("; ") {
             context.getString(
                 R.string.chart_month_description,
-                Dates.monthLabel(it.month), Money.format(it.income), Money.format(it.expense)
+                Dates.monthLabel(it.month), currency.currency.format(it.income),
+                currency.currency.format(it.expense)
             )
         }
         invalidate()
@@ -106,7 +117,7 @@ class MonthChartView @JvmOverloads constructor(
             val y = chartBottom - (chartBottom - chartTop) * value / top
             canvas.drawLine(left, y, width.toFloat(), y, gridPaint)
             canvas.drawText(
-                Money.compact(value), left - dp(6f), y + labelPaint.textSize / 3, labelPaint
+                currency.compact(value), left - dp(6f), y + labelPaint.textSize / 3, labelPaint
             )
         }
     }
@@ -127,8 +138,8 @@ class MonthChartView @JvmOverloads constructor(
 
     private fun axisWidth(top: Long): Float =
         maxOf(
-            labelPaint.measureText(Money.compact(top)),
-            labelPaint.measureText(Money.compact(top / 2))
+            labelPaint.measureText(currency.compact(top)),
+            labelPaint.measureText(currency.compact(top / 2))
         ) + dp(8f)
 
     private fun isSelected(total: MonthTotal): Boolean =

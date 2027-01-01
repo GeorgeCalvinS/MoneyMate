@@ -17,16 +17,18 @@ import com.example.moneymate.databinding.FragmentReportBinding
 import com.example.moneymate.databinding.ItemCategoryTotalBinding
 import com.example.moneymate.model.Category
 import com.example.moneymate.model.CategoryTotal
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionSummary
 import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.categoryTotals
 import com.example.moneymate.model.monthTotals
 import com.example.moneymate.ui.common.showIcon
+import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.Dates
-import com.example.moneymate.util.Money
 import com.example.moneymate.util.padForStatusBar
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -38,6 +40,7 @@ class ReportFragment : Fragment() {
     private var _binding: FragmentReportBinding? = null
     private val binding get() = _binding!!
     private val transactionViewModel: TransactionViewModel by activityViewModels()
+    private val profileViewModel: ProfileViewModel by activityViewModels()
     private val viewModel: ReportViewModel by viewModels()
 
     override fun onCreateView(
@@ -74,10 +77,9 @@ class ReportFragment : Fragment() {
                     transactionViewModel.transactions.filterNotNull(),
                     transactionViewModel.categories,
                     viewModel.selection,
-                    ::Triple
-                ).collect { (transactions, categories, selection) ->
-                    render(transactions, categories, selection)
-                }
+                    profileViewModel.currency,
+                    ::render
+                ).collect()
             }
         }
     }
@@ -85,7 +87,8 @@ class ReportFragment : Fragment() {
     private fun render(
         transactions: List<Transaction>,
         categories: List<Category>,
-        selection: ReportSelection
+        selection: ReportSelection,
+        currency: HomeCurrency
     ) {
         val month = selection.month
         val now = Date()
@@ -95,21 +98,22 @@ class ReportFragment : Fragment() {
         binding.btnNextMonth.isEnabled = Dates.monthsBetween(month, now) > 0
 
         val summary = TransactionSummary.of(transactions, month)
-        binding.tvReportIncome.text = Money.format(summary.income)
-        binding.tvReportExpense.text = Money.format(summary.expense)
-        binding.tvReportDifference.text = Money.format(summary.income - summary.expense)
+        binding.tvReportIncome.text = currency.format(summary.income)
+        binding.tvReportExpense.text = currency.format(summary.expense)
+        binding.tvReportDifference.text = currency.format(summary.income - summary.expense)
 
         // Grafik tetap di tempat saat memilih bulan yang sudah terlihat.
         val isInLatestMonths = Dates.monthsBetween(month, now) < CHART_MONTHS
         binding.chart.monthChart.show(
             totals = transactions.monthTotals(if (isInLatestMonths) now else month, CHART_MONTHS),
+            currency = currency,
             selected = month,
             onMonthClick = viewModel::showMonth
         )
 
         val totals = transactions.categoryTotals(month, selection.type, categories)
         binding.categoryTotals.removeAllViews()
-        totals.forEach(::addCategoryRow)
+        totals.forEach { addCategoryRow(it, currency) }
         binding.tvEmptyCategories.isVisible = totals.isEmpty()
         binding.tvEmptyCategories.setText(
             if (selection.type == TransactionType.INCOME) {
@@ -120,12 +124,12 @@ class ReportFragment : Fragment() {
         )
     }
 
-    private fun addCategoryRow(total: CategoryTotal) {
+    private fun addCategoryRow(total: CategoryTotal, currency: HomeCurrency) {
         val row = ItemCategoryTotalBinding.inflate(layoutInflater, binding.categoryTotals, true)
         val percent = (total.share * 100).roundToInt()
         row.tvIcon.showIcon(total.category)
         row.tvCategory.text = total.category.name
-        row.tvAmount.text = Money.format(total.amount)
+        row.tvAmount.text = currency.format(total.amount)
         row.tvPercent.text = if (percent == 0) {
             getString(R.string.less_than_one_percent)
         } else {

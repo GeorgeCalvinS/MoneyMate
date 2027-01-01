@@ -8,15 +8,23 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.moneymate.R
 import com.example.moneymate.databinding.ItemSavingsGoalBinding
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.SavingsGoal
 import com.example.moneymate.util.Dates
-import com.example.moneymate.util.Money
 import java.util.Date
 
 class SavingsAdapter(
     private val onEdit: (SavingsGoal) -> Unit,
     private val onChangeMoney: (SavingsGoal) -> Unit
 ) : ListAdapter<SavingsGoal, SavingsAdapter.GoalHolder>(Differ) {
+
+    /** Mata uang utama untuk menampilkan nominalnya. */
+    var currency: HomeCurrency = HomeCurrency.RUPIAH
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyItemRangeChanged(0, itemCount)
+        }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GoalHolder = GoalHolder(
         ItemSavingsGoalBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -34,7 +42,7 @@ class SavingsAdapter(
             binding.tvGoalName.text = goal.name
             binding.archGoal.show(goal.percent)
             binding.tvGoalAmount.text = context.getString(
-                R.string.saved_of_target, Money.format(goal.saved), Money.format(goal.target)
+                R.string.saved_of_target, currency.format(goal.saved), currency.format(goal.target)
             )
 
             val status = statusOf(goal)
@@ -55,7 +63,7 @@ class SavingsAdapter(
                 dueDate == null -> null
                 perMonth == null -> context.getString(R.string.goal_overdue, dueDate)
                 else -> context.getString(
-                    R.string.goal_plan, dueDate, Money.format(perMonth)
+                    R.string.goal_plan, dueDate, currency.format(perMonth)
                 )
             }
         }

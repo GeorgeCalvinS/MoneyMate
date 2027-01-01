@@ -27,6 +27,18 @@ class UserProfileTest {
     }
 
     @Test
+    fun rupiahIsTheCurrencyUntilAnotherIsChosen() {
+        fun currencyOf(value: Any?) = UserProfile.fromMap("uid1", mapOf("currency" to value)).currency
+
+        assertEquals(HomeCurrency.RUPIAH, currencyOf(null))
+        assertEquals(HomeCurrency.RUPIAH, currencyOf(mapOf("code" to "XYZ", "rupiahPerUnit" to 5)))
+        assertEquals(
+            HomeCurrency(Currency.USD, 16_000.0),
+            currencyOf(mapOf("code" to "USD", "rupiahPerUnit" to 16_000L))
+        )
+    }
+
+    @Test
     fun unknownRoleNeverGetsExtraAccess() {
         val profile = UserProfile.fromMap("uid1", mapOf("role" to "superadmin", "status" to "active"))
 

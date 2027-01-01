@@ -13,8 +13,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentSavingsBinding
-import com.example.moneymate.util.Money
+import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.util.padForStatusBar
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -23,6 +24,7 @@ class SavingsFragment : Fragment() {
     private var _binding: FragmentSavingsBinding? = null
     private val binding get() = _binding!!
     private val viewModel: SavingsViewModel by activityViewModels()
+    private val profileViewModel: ProfileViewModel by activityViewModels()
 
     private val adapter = SavingsAdapter(
         onEdit = { GoalFormSheet.show(parentFragmentManager, it.id) },
@@ -48,7 +50,10 @@ class SavingsFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.goals.filterNotNull().collect { goals ->
+                combine(
+                    viewModel.goals.filterNotNull(), profileViewModel.currency, ::Pair
+                ).collect { (goals, currency) ->
+                    adapter.currency = currency
                     adapter.submitList(goals)
                     binding.tvEmptySavings.isVisible = goals.isEmpty()
                     binding.tvSavingsSummary.text = if (goals.isEmpty()) {
@@ -56,7 +61,7 @@ class SavingsFragment : Fragment() {
                     } else {
                         getString(
                             R.string.savings_summary,
-                            Money.format(goals.sumOf { it.saved }), goals.size
+                            currency.format(goals.sumOf { it.saved }), goals.size
                         )
                     }
                 }

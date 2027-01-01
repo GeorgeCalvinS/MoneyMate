@@ -15,12 +15,13 @@ import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentDashboardBinding
 import com.example.moneymate.model.BalanceGoal
 import com.example.moneymate.model.Category
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionSummary
-import com.example.moneymate.model.categoryOf
-import com.example.moneymate.model.dailyAllowance
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.Wallets
+import com.example.moneymate.model.categoryOf
+import com.example.moneymate.model.dailyAllowance
 import com.example.moneymate.model.walletsOf
 import com.example.moneymate.ui.main.MainActivity
 import com.example.moneymate.ui.main.ProfileViewModel
@@ -31,7 +32,6 @@ import com.example.moneymate.ui.transaction.TransactionListItem
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.ui.transaction.openTransaction
 import com.example.moneymate.util.Dates
-import com.example.moneymate.util.Money
 import com.example.moneymate.util.padForStatusBar
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
@@ -79,17 +79,20 @@ class DashboardFragment : Fragment() {
                     combine(
                         transactionViewModel.transactions.filterNotNull(),
                         savingsViewModel.goals.filterNotNull(),
-                        profileViewModel.profile
+                        profileViewModel.profile.filterNotNull()
                     ) { transactions, goals, profile ->
-                        renderBalance(walletsOf(transactions, goals), profile?.balanceGoal)
+                        renderBalance(
+                            walletsOf(transactions, goals), profile.balanceGoal, profile.currency
+                        )
                     }.collect()
                 }
                 combine(
                     transactionViewModel.transactions.filterNotNull(),
                     transactionViewModel.categories,
-                    ::Pair
-                ).collect { (transactions, categories) ->
-                    renderTransactions(transactions, categories)
+                    profileViewModel.currency,
+                    ::Triple
+                ).collect { (transactions, categories, currency) ->
+                    renderTransactions(transactions, categories, currency)
                 }
             }
         }
@@ -100,23 +103,25 @@ class DashboardFragment : Fragment() {
         binding.btnProfile.text = profile.name.take(1).uppercase()
     }
 
-    private fun renderBalance(wallets: Wallets, goal: BalanceGoal?) {
+    private fun renderBalance(wallets: Wallets, goal: BalanceGoal?, currency: HomeCurrency) {
         val now = Date()
-        binding.tvTotalBalance.text = Money.format(wallets.main)
+        binding.tvTotalBalance.text = currency.format(wallets.main)
         binding.groupWallets.isVisible = wallets.savings > 0
-        binding.tvInSavings.text = Money.format(wallets.savings)
-        binding.tvTotalMoney.text = Money.format(wallets.total)
+        binding.tvInSavings.text = currency.format(wallets.savings)
+        binding.tvTotalMoney.text = currency.format(wallets.total)
 
         val allowance = dailyAllowance(wallets.main, today = now, goal = goal)
         binding.tvAllowance.isVisible = allowance.amount > 0
         binding.tvAllowance.text = getString(
             R.string.allowance,
-            Money.format(allowance.amount), Dates.dayAndMonthLabel(allowance.until)
+            currency.format(allowance.amount), Dates.dayAndMonthLabel(allowance.until)
         )
-        renderGoal(wallets.main, goal, now)
+        renderGoal(wallets.main, goal, currency, now)
     }
 
-    private fun renderGoal(balance: Long, goal: BalanceGoal?, today: Date) {
+    private fun renderGoal(
+        balance: Long, goal: BalanceGoal?, currency: HomeCurrency, today: Date
+    ) {
         binding.archBalanceGoal.isVisible = goal != null
         binding.tvBalanceGoalAmount.isVisible = goal != null
         binding.tvBalanceGoalTitle.setText(
@@ -128,10 +133,10 @@ class DashboardFragment : Fragment() {
         }
         binding.archBalanceGoal.show(goal.percent(balance))
         binding.tvBalanceGoalAmount.text = getString(
-            R.string.saved_of_target, Money.format(balance), Money.format(goal.amount)
+            R.string.saved_of_target, currency.format(balance), currency.format(goal.amount)
         )
         val dueDate = Dates.dayAndMonthLabel(goal.dueDate)
-        val missing = Money.format(goal.remaining(balance))
+        val missing = currency.format(goal.remaining(balance))
         binding.tvBalanceGoalStatus.text = when {
             goal.isReached(balance) && goal.daysLeft(today) > 0 ->
                 getString(R.string.balance_goal_reached, dueDate)
@@ -140,12 +145,13 @@ class DashboardFragment : Fragment() {
             goal.daysLeft(today) == 0 -> getString(R.string.balance_goal_last_day, missing)
             else -> getString(
                 R.string.balance_goal_plan,
-                dueDate, Money.format(goal.neededPerDay(balance, today))
+                dueDate, currency.format(goal.neededPerDay(balance, today))
             )
         }
     }
 
-    private fun renderTransactions(transactions: List<Transaction>, categories: List<Category>) {
+    private fun renderTransactions(transactions: List<Transaction>, categories: List<Category>,
+        currency: HomeCurrency) {
         val now = Date()
         val summary = TransactionSummary.of(transactions, month = now)
         val spentPercent = summary.spentPercent
@@ -158,9 +164,10 @@ class DashboardFragment : Fragment() {
         // Sedikit pun pengeluarannya tetap terlihat di batangnya.
         binding.progressSpent.progress =
             if (summary.expense > 0) (spentPercent ?: 100).coerceAtLeast(5) else 0
-        binding.tvTotalIncome.text = Money.format(summary.income)
-        binding.tvTotalExpense.text = Money.format(summary.expense)
+        binding.tvTotalIncome.text = currency.format(summary.income)
+        binding.tvTotalExpense.text = currency.format(summary.expense)
 
+        adapter.currency = currency
         adapter.submitList(
             transactions.take(RECENT_COUNT).map {
                 TransactionListItem.Row(it, categories.categoryOf(it), showDate = true)

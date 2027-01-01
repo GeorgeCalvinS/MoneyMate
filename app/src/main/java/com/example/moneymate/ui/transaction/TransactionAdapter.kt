@@ -10,16 +10,24 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.moneymate.R
 import com.example.moneymate.databinding.ItemDayHeaderBinding
 import com.example.moneymate.databinding.ItemTransactionBinding
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
 import com.example.moneymate.ui.common.showIcon
 import com.example.moneymate.util.Dates
-import com.example.moneymate.util.Money
 import com.example.moneymate.util.dayLabel
 
 class TransactionAdapter(
     private val onClick: (Transaction) -> Unit
 ) : ListAdapter<TransactionListItem, RecyclerView.ViewHolder>(Differ) {
+
+    /** Mata uang utama untuk menampilkan nominalnya. */
+    var currency: HomeCurrency = HomeCurrency.RUPIAH
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyItemRangeChanged(0, itemCount)
+        }
 
     override fun getItemViewType(position: Int): Int {
         val item: TransactionListItem = getItem(position)
@@ -46,13 +54,13 @@ class TransactionAdapter(
         }
     }
 
-    private class HeaderHolder(
+    private inner class HeaderHolder(
         private val binding: ItemDayHeaderBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: TransactionListItem.DayHeader) {
             binding.tvDay.text = itemView.context.dayLabel(item.date, Dates::fullDayLabel)
-            binding.tvDayTotal.text = Money.formatSigned(item.total)
+            binding.tvDayTotal.text = currency.formatSigned(item.total)
         }
     }
 
@@ -77,7 +85,10 @@ class TransactionAdapter(
             binding.tvTitle.text = names.first()
             binding.tvDetails.text = details
             binding.tvDetails.isVisible = details.isNotEmpty()
-            binding.tvAmount.text = Money.formatSigned(transaction.balanceChange)
+            binding.tvAmount.text = currency.formatSigned(transaction)
+            val original = currency.formatOriginal(transaction)
+            binding.tvOriginal.text = original
+            binding.tvOriginal.isVisible = original != null
             binding.tvAmount.setTextColor(
                 ContextCompat.getColor(
                     itemView.context,
@@ -93,7 +104,7 @@ class TransactionAdapter(
                 transaction.spendAmount != transaction.amount
             if (!isShared) return null
             return itemView.context.getString(
-                R.string.your_share, Money.format(transaction.spendAmount)
+                R.string.your_share, currency.format(transaction.spendAmount)
             )
         }
     }

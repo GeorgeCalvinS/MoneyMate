@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.moneymate.R
 import com.example.moneymate.databinding.FragmentTransactionBinding
 import com.example.moneymate.model.TransactionType
+import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.util.padForStatusBar
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -24,6 +25,7 @@ class TransactionFragment : Fragment() {
     private var _binding: FragmentTransactionBinding? = null
     private val binding get() = _binding!!
     private val viewModel: TransactionViewModel by activityViewModels()
+    private val profileViewModel: ProfileViewModel by activityViewModels()
 
     private val adapter = TransactionAdapter(::openTransaction)
 
@@ -46,6 +48,7 @@ class TransactionFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { profileViewModel.currency.collect { adapter.currency = it } }
                 viewModel.listItems.filterNotNull().collect(::render)
             }
         }

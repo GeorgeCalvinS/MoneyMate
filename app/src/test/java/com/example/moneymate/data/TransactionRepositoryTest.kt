@@ -1,5 +1,7 @@
 package com.example.moneymate.data
 
+import com.example.moneymate.model.Currency
+import com.example.moneymate.model.CurrencyAmount
 import com.example.moneymate.model.MoneyDirection
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
@@ -22,8 +24,9 @@ class TransactionRepositoryTest {
     @Test
     fun savedTransactionIsReadBackUnchanged() {
         val bill = lunch.copy(spendAmount = 10_000, shop = "Warung", billId = "b1")
+        val abroad = lunch.copy(original = CurrencyAmount(Currency.USD, 154))
 
-        listOf(lunch, bill).forEach {
+        listOf(lunch, bill, abroad).forEach {
             assertEquals(it, TransactionRepository.parse("a", TransactionRepository.toMap(it)))
         }
     }

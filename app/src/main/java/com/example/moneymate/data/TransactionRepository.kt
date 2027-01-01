@@ -1,5 +1,7 @@
 package com.example.moneymate.data
 
+import com.example.moneymate.model.Currency
+import com.example.moneymate.model.CurrencyAmount
 import com.example.moneymate.model.MoneyDirection
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionType
@@ -64,7 +66,9 @@ class TransactionRepository(
             "shop" to transaction.shop,
             "note" to transaction.note,
             "billId" to transaction.billId,
-            "billPersonId" to transaction.billPersonId
+            "billPersonId" to transaction.billPersonId,
+            "originalCurrency" to transaction.original?.currency?.name,
+            "originalAmount" to transaction.original?.amount
         )
 
         /** Null jika data wajibnya tidak lengkap. */
@@ -80,7 +84,15 @@ class TransactionRepository(
                 note = data["note"] as? String ?: "",
                 shop = data["shop"] as? String ?: "",
                 billId = data["billId"] as? String,
-                billPersonId = data["billPersonId"] as? String
+                billPersonId = data["billPersonId"] as? String,
+                original = parseOriginal(data)
+            )
+        }
+
+        private fun parseOriginal(data: Map<String, Any?>): CurrencyAmount? {
+            return CurrencyAmount(
+                Currency.fromCode(data["originalCurrency"] as? String) ?: return null,
+                data["originalAmount"] as? Long ?: return null
             )
         }
     }

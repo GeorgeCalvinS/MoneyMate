@@ -7,21 +7,23 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
 import com.example.moneymate.R
 import com.example.moneymate.databinding.SheetBalanceGoalBinding
 import com.example.moneymate.model.BalanceGoal
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.ui.common.amountError
-import com.example.moneymate.ui.common.clearErrorOnInput
+import com.example.moneymate.ui.common.setUpMoney
 import com.example.moneymate.ui.common.showAsForm
 import com.example.moneymate.ui.common.showOnce
 import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.util.Dates
-import com.example.moneymate.util.Money
-import com.example.moneymate.util.MoneyInputWatcher
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import java.util.Date
 
 /** Formulir untuk membuat, mengubah, atau menghapus target saldo. */
@@ -52,19 +54,24 @@ class BalanceGoalSheet : BottomSheetDialogFragment() {
         )
         binding.btnDelete.isVisible = goal != null
         dueDate = savedInstanceState?.getLong(KEY_DUE_DATE)?.takeIf { it != 0L }?.let(::Date)
+        if (savedInstanceState == null) dueDate = goal?.dueDate
         setupListeners()
-        if (goal != null && savedInstanceState == null) {
-            dueDate = goal.dueDate
-            binding.etTarget.setText(Money.group(goal.amount))
-        }
         showDueDate()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val currency = viewModel.currency.first()
+            binding.tilTarget.setUpMoney(currency.currency)
+            binding.btnSave.setOnClickListener { save(currency) }
+            if (goal != null && savedInstanceState == null) {
+                binding.etTarget.setText(
+                    currency.currency.group(currency.fromRupiah(goal.amount))
+                )
+            }
+        }
     }
 
     private fun setupListeners() {
-        binding.etTarget.addTextChangedListener(MoneyInputWatcher(binding.etTarget))
-        binding.tilTarget.clearErrorOnInput()
         binding.etDueDate.setOnClickListener { pickDueDate() }
-        binding.btnSave.setOnClickListener { save() }
         binding.btnDelete.setOnClickListener {
             viewModel.setBalanceGoal(null)
             dismiss()
@@ -104,8 +111,10 @@ class BalanceGoalSheet : BottomSheetDialogFragment() {
         }
     }
 
-    private fun save() {
-        val target = Money.parse(binding.etTarget.text.toString())
+    private fun save(currency: HomeCurrency) {
+        val target = currency.toRupiah(
+            currency.currency.parse(binding.etTarget.text.toString())
+        )
         val targetError = amountError(target)
         val dueDate = dueDate
         binding.tilTarget.error = targetError?.let(::getString)

@@ -48,12 +48,29 @@
             tools:text="Makan · Hari ini" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/tvAmount"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:maxLines="1"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        tools:text="-Rp 18.000" />
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="-Rp 162.400" />
+
+        <!-- Nominal asli jika dicatat dalam mata uang lain -->
+        <TextView
+            android:id="@+id/tvOriginal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            tools:text="-US$ 10,00" />
+    </LinearLayout>
 </LinearLayout>

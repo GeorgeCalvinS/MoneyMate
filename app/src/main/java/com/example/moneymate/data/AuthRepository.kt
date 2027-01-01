@@ -1,6 +1,7 @@
 package com.example.moneymate.data
 
 import com.example.moneymate.model.BalanceGoal
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.ProfileType
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
@@ -86,6 +87,12 @@ class AuthRepository(
         val value = goal?.let { mapOf("amount" to it.amount, "dueDate" to Timestamp(it.dueDate)) }
         return requireUserDocument().update(UserProfile.FIELD_BALANCE_GOAL, value)
     }
+
+    /** Lihat catatan offline di [setBalanceGoal]. */
+    fun setCurrency(currency: HomeCurrency): Task<Void> = requireUserDocument().update(
+        UserProfile.FIELD_CURRENCY,
+        mapOf("code" to currency.currency.name, "rupiahPerUnit" to currency.rupiahPerUnit)
+    )
 
     private fun requireUserDocument() =
         userDocument(checkNotNull(auth.currentUser?.uid) { "Belum login" })

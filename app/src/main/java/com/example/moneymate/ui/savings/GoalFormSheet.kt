@@ -10,14 +10,15 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.example.moneymate.R
 import com.example.moneymate.databinding.SheetGoalFormBinding
+import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.SavingsGoal
 import com.example.moneymate.ui.common.amountError
 import com.example.moneymate.ui.common.clearErrorOnInput
+import com.example.moneymate.ui.common.setUpMoney
 import com.example.moneymate.ui.common.showAsForm
 import com.example.moneymate.ui.common.showOnce
+import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.util.Dates
-import com.example.moneymate.util.Money
-import com.example.moneymate.util.MoneyInputWatcher
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
@@ -33,6 +34,7 @@ class GoalFormSheet : BottomSheetDialogFragment() {
     private var _binding: SheetGoalFormBinding? = null
     private val binding get() = _binding!!
     private val viewModel: SavingsViewModel by activityViewModels()
+    private val profileViewModel: ProfileViewModel by activityViewModels()
 
     /** Null saat menambah target baru. */
     private val goalId: String?
@@ -60,24 +62,24 @@ class GoalFormSheet : BottomSheetDialogFragment() {
         showDueDate()
         setupListeners()
 
-        if (isEditing && savedInstanceState == null) {
-            viewLifecycleOwner.lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val currency = profileViewModel.currency.first()
+            binding.tilTarget.setUpMoney(currency.currency)
+            binding.btnSave.setOnClickListener { save(currency) }
+            if (isEditing && savedInstanceState == null) {
                 viewModel.goals.filterNotNull().first()
-                fillForm()
+                fillForm(currency)
             }
         }
     }
 
     private fun setupListeners() {
-        binding.etTarget.addTextChangedListener(MoneyInputWatcher(binding.etTarget))
         binding.tilName.clearErrorOnInput()
-        binding.tilTarget.clearErrorOnInput()
         binding.etDueDate.setOnClickListener { pickDueDate() }
         binding.tilDueDate.setEndIconOnClickListener {
             dueDate = null
             showDueDate()
         }
-        binding.btnSave.setOnClickListener { save() }
         binding.btnDelete.setOnClickListener {
             goalId?.let(viewModel::find)?.let(viewModel::delete)
             dismiss()
@@ -88,7 +90,7 @@ class GoalFormSheet : BottomSheetDialogFragment() {
             ?.let(::listenToPicker)
     }
 
-    private fun fillForm() {
+    private fun fillForm(currency: HomeCurrency) {
         val goal = goalId?.let(viewModel::find)
         if (goal == null) {
             dismiss()
@@ -96,7 +98,7 @@ class GoalFormSheet : BottomSheetDialogFragment() {
         }
         dueDate = goal.dueDate
         binding.etName.setText(goal.name)
-        binding.etTarget.setText(Money.group(goal.target))
+        binding.etTarget.setText(currency.currency.group(currency.fromRupiah(goal.target)))
         showDueDate()
     }
 
@@ -129,9 +131,11 @@ class GoalFormSheet : BottomSheetDialogFragment() {
         }
     }
 
-    private fun save() {
+    private fun save(currency: HomeCurrency) {
         val name = binding.etName.text.toString().trim()
-        val target = Money.parse(binding.etTarget.text.toString())
+        val target = currency.toRupiah(
+            currency.currency.parse(binding.etTarget.text.toString())
+        )
         val targetError = amountError(target)
         binding.tilName.error = getString(R.string.error_goal_name_empty).takeIf { name.isEmpty() }
         binding.tilTarget.error = targetError?.let(::getString)

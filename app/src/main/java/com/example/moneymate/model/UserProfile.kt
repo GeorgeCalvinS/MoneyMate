@@ -28,12 +28,14 @@ data class UserProfile(
     val profileType: ProfileType,
     val role: UserRole,
     val isBlocked: Boolean,
-    val balanceGoal: BalanceGoal? = null
+    val balanceGoal: BalanceGoal? = null,
+    val currency: HomeCurrency = HomeCurrency.RUPIAH
 ) {
     companion object {
         const val STATUS_ACTIVE = "active"
         const val STATUS_BLOCKED = "blocked"
         const val FIELD_BALANCE_GOAL = "balanceGoal"
+        const val FIELD_CURRENCY = "currency"
 
         /** Status selain "active" dianggap diblokir, sama seperti di firestore.rules. */
         fun fromMap(uid: String, data: Map<String, Any?>): UserProfile = UserProfile(
@@ -43,8 +45,18 @@ data class UserProfile(
             profileType = ProfileType.fromKey(data["profileType"] as? String),
             role = UserRole.fromKey(data["role"] as? String),
             isBlocked = data["status"] != STATUS_ACTIVE,
-            balanceGoal = (data[FIELD_BALANCE_GOAL] as? Map<*, *>)?.let(::balanceGoalFrom)
+            balanceGoal = (data[FIELD_BALANCE_GOAL] as? Map<*, *>)?.let(::balanceGoalFrom),
+            currency = (data[FIELD_CURRENCY] as? Map<*, *>)?.let(::currencyFrom)
+                ?: HomeCurrency.RUPIAH
         )
+
+        private fun currencyFrom(data: Map<*, *>): HomeCurrency? {
+            return HomeCurrency(
+                currency = Currency.fromCode(data["code"] as? String) ?: return null,
+                rupiahPerUnit = (data["rupiahPerUnit"] as? Number)?.toDouble()
+                    ?.takeIf { it > 0 } ?: return null
+            )
+        }
 
         /** Null jika datanya tidak lengkap. */
         private fun balanceGoalFrom(data: Map<*, *>): BalanceGoal? {

@@ -99,6 +99,17 @@
     <string name="edit_transaction">Ubah Transaksi</string>
     <string name="hint_amount">Jumlah</string>
     <string name="currency_prefix">Rp</string>
+    <string name="home_currency">Mata uang utama</string>
+    <string name="home_currency_rupiah">%1$s (%2$s)</string>
+    <string name="home_currency_locked">%1$s (%2$s)\nKurs tetap: %2$s 1 = %3$s. Pilih lagi untuk memakai kurs terbaru.</string>
+    <string name="pick_currency">Pilih mata uang</string>
+    <string name="change_currency">Mata uang: %1$s. Ketuk untuk mengganti.</string>
+    <string name="currency_saved">Mata uang utama diganti</string>
+    <string name="converted_amount">≈ %1$s · %2$s</string>
+    <string name="rates_loading">Mengambil kurs…</string>
+    <string name="rates_unavailable">Kurs belum tersedia. Periksa internet, lalu ketuk di sini.</string>
+    <string name="error_no_rates">Kurs belum tersedia. Periksa internet, lalu coba lagi.</string>
+    <string name="rate_source"><![CDATA[Kurs diperbarui setiap hari. <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>]]></string>
     <string name="hint_date">Tanggal</string>
     <string name="pick_date">Pilih tanggal</string>
     <string name="hint_note">Catatan (opsional)</string>
