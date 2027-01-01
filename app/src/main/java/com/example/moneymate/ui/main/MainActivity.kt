@@ -21,6 +21,8 @@ import com.example.moneymate.ui.common.showEventsFrom
 import com.example.moneymate.ui.dashboard.DashboardFragment
 import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.ui.profile.ProfileFragment
+import com.example.moneymate.ui.recurring.RecurringBillViewModel
+import com.example.moneymate.ui.recurring.RecurringBillsFragment
 import com.example.moneymate.ui.report.CategoryFragment
 import com.example.moneymate.ui.report.ReportFragment
 import com.example.moneymate.ui.savings.SavingsFragment
@@ -44,6 +46,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
     private val transactionViewModel: TransactionViewModel by viewModels()
     private val savingsViewModel: SavingsViewModel by viewModels()
     private val splitBillViewModel: SplitBillViewModel by viewModels()
+    private val recurringBillViewModel: RecurringBillViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +67,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         showEventsFrom(transactionViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(savingsViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(splitBillViewModel.events, binding.root, ::messageAnchor)
+        showEventsFrom(recurringBillViewModel.events, binding.root, ::messageAnchor)
     }
 
     /** Bagian atas Beranda berwarna biru di kedua tema, jadi ikon status bar di sana putih. */
@@ -128,6 +132,8 @@ class MainActivity : AppCompatActivity(), LockedScreen {
     fun openReport() = openOnTop(ReportFragment())
 
     fun openProfile() = openOnTop(ProfileFragment())
+
+    fun openRecurringBills() = openOnTop(RecurringBillsFragment())
 
     /** Dibuka di atas Laporan. */
     fun openCategory(month: Date, type: TransactionType, categoryId: String) =

@@ -18,6 +18,7 @@ import com.example.moneymate.model.BalanceGoal
 import com.example.moneymate.model.Category
 import com.example.moneymate.model.HomeCurrency
 import com.example.moneymate.model.MonthlyBudget
+import com.example.moneymate.model.RecurringBill
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionSummary
 import com.example.moneymate.model.UserProfile
@@ -28,6 +29,8 @@ import com.example.moneymate.model.walletsOf
 import com.example.moneymate.ui.main.MainActivity
 import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.ui.receipt.ScanReceiptActivity
+import com.example.moneymate.ui.recurring.RecurringBillViewModel
+import com.example.moneymate.ui.recurring.dueLabel
 import com.example.moneymate.ui.savings.SavingsViewModel
 import com.example.moneymate.ui.transaction.TransactionAdapter
 import com.example.moneymate.ui.transaction.TransactionListItem
@@ -48,6 +51,7 @@ class DashboardFragment : Fragment() {
     private val profileViewModel: ProfileViewModel by activityViewModels()
     private val savingsViewModel: SavingsViewModel by activityViewModels()
     private val transactionViewModel: TransactionViewModel by activityViewModels()
+    private val recurringBillViewModel: RecurringBillViewModel by activityViewModels()
 
     private val adapter = TransactionAdapter(::openTransaction)
 
@@ -73,11 +77,18 @@ class DashboardFragment : Fragment() {
         binding.groupWallets.setOnClickListener { main.openSavings() }
         binding.cardBalanceGoal.setOnClickListener { BalanceGoalSheet.show(parentFragmentManager) }
         binding.cardBudget.setOnClickListener { BudgetSheet.show(parentFragmentManager) }
+        binding.cardRecurringBills.setOnClickListener { main.openRecurringBills() }
         binding.btnSeeAll.setOnClickListener { main.openTransactions() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { profileViewModel.profile.filterNotNull().collect(::renderProfile) }
+                launch {
+                    combine(
+                        recurringBillViewModel.bills.filterNotNull(), profileViewModel.currency,
+                        ::renderRecurringBills
+                    ).collect()
+                }
                 launch {
                     combine(
                         transactionViewModel.transactions.filterNotNull(),
@@ -176,6 +187,26 @@ class DashboardFragment : Fragment() {
         binding.tvBudgetStatus.setTextColor(
             ContextCompat.getColor(
                 requireContext(), if (isOver) R.color.danger_text else R.color.text_secondary
+            )
+        )
+    }
+
+    /** Hanya tagihan yang paling dekat. Sisanya ada di layarnya sendiri. */
+    private fun renderRecurringBills(bills: List<RecurringBill>, currency: HomeCurrency) {
+        val next = bills.firstOrNull()
+        val today = Date()
+        binding.tvRecurringStatus.text = if (next == null) {
+            getString(R.string.recurring_empty_short)
+        } else {
+            getString(
+                R.string.recurring_next,
+                next.name, requireContext().dueLabel(next, today), currency.format(next.amount)
+            )
+        }
+        val isOverdue = next != null && next.isOverdue(today)
+        binding.tvRecurringStatus.setTextColor(
+            ContextCompat.getColor(
+                requireContext(), if (isOverdue) R.color.danger_text else R.color.text_secondary
             )
         )
     }

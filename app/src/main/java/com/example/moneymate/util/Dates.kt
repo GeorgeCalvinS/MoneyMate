@@ -17,6 +17,9 @@ object Dates {
     /** Contoh: 2026-12. Dipakai untuk mengelompokkan transaksi per bulan. */
     fun monthKey(date: Date): String = SimpleDateFormat("yyyy-MM", Locale.ROOT).format(date)
 
+    /** Contoh: 2026-12-28. */
+    fun dayKey(date: Date): String = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(date)
+
     /** Contoh: Desember 2026. */
     fun monthLabel(date: Date): String = SimpleDateFormat("MMMM yyyy", indonesian).format(date)
 
@@ -47,6 +50,24 @@ object Dates {
     /** Tanggalnya disesuaikan jika tidak ada di bulan itu, misalnya 31 menjadi 30. */
     fun plusMonths(date: Date, months: Int): Date =
         Calendar.getInstance().apply { time = date; add(Calendar.MONTH, months) }.time
+
+    /** Seperti di atas, tetapi kembali ke tanggal [day] jika tanggal itu ada di bulannya. */
+    fun plusMonths(date: Date, months: Int, day: Int): Date = Calendar.getInstance().apply {
+        time = date
+        add(Calendar.MONTH, months)
+        set(Calendar.DAY_OF_MONTH, day.coerceAtMost(getActualMaximum(Calendar.DAY_OF_MONTH)))
+    }.time
+
+    fun dayOfMonth(date: Date): Int = dayFields(date).third
+
+    /** Hari yang sama, tepat pada pukul [hour]. */
+    fun atHour(date: Date, hour: Int): Date {
+        val (year, month, day) = dayFields(date)
+        return Calendar.getInstance().apply {
+            clear()
+            set(year, month, day, hour, 0)
+        }.time
+    }
 
     /** Selisih bulan kalender, tanpa melihat tanggalnya. Contoh: 31 Des ke 1 Feb adalah 2. */
     fun monthsBetween(from: Date, to: Date): Int {

@@ -40,6 +40,18 @@ service cloud.firestore {
           && isMoney(request.resource.data.target)
           && isMoney(request.resource.data.saved);
       }
+
+      match /recurringBills/{id} {
+        allow read, delete: if isOwner() && isActive();
+        allow create, update: if isOwner() && isActive()
+          && request.resource.data.name is string
+          && isMoney(request.resource.data.amount)
+          && request.resource.data.cycle in ['monthly', 'yearly']
+          && request.resource.data.dueDate is timestamp
+          && request.resource.data.dueDay is int
+          && request.resource.data.dueDay >= 1
+          && request.resource.data.dueDay <= 31;
+      }
     }
 
     match /categories/{id} {

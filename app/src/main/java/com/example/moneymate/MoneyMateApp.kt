@@ -4,10 +4,12 @@ import android.app.Application
 import com.example.moneymate.data.GeminiReceiptScanner
 import com.example.moneymate.data.ReceiptScanner
 import com.example.moneymate.ui.lock.AppLock
+import com.example.moneymate.ui.reminder.BillReminders
 import com.example.moneymate.util.AppTheme
 import com.google.firebase.Firebase
 import com.google.firebase.appcheck.appCheck
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.initialize
 
 class MoneyMateApp : Application() {
@@ -23,5 +25,9 @@ class MoneyMateApp : Application() {
         )
         AppTheme.start(this)
         AppLock.start(this)
+        // Pengingat akun yang sudah logout tidak boleh muncul lagi.
+        FirebaseAuth.getInstance().addAuthStateListener {
+            if (it.currentUser == null) BillReminders.clear(this)
+        }
     }
 }
