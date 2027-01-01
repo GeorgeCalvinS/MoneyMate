@@ -16,6 +16,7 @@ Dibuat dengan **Kotlin** dan **Firebase**, memakai paket gratis (Spark) tanpa ka
 | Target saldo: punya sejumlah uang pada tanggal tertentu | ✓ | ✓ | |
 | Anggaran bulanan: batas pengeluaran, dengan sisa dan persennya di Beranda | ✓ | ✓ | |
 | Tagihan rutin: kos dan langganan, dengan pengingat di HP dan tombol lunas | ✓ | ✓ | |
+| Widget di layar utama HP: sisa anggaran dan tagihan terdekat | ✓ | ✓ | |
 | Mata uang utama, dan transaksi dalam 16 mata uang dengan kurs otomatis | ✓ | ✓ | |
 | Laporan dan grafik bulanan, dengan rincian transaksi per kategori | ✓ | ✓ | |
 | Scan struk: foto dibaca Gemini, lalu diperiksa pengguna | ✓ | ✓ | |
@@ -74,14 +75,17 @@ Siapkan tiga akun: satu user biasa, satu VIP, dan satu admin. Isi akun VIP denga
 
 1. **Transaksi.** Login sebagai VIP, tambah pengeluaran, lalu tunjukkan saldo dan ringkasan bulan ini di Beranda berubah.
 2. **Offline.** Nyalakan mode pesawat, tambah transaksi, lalu matikan lagi. Datanya tersinkron sendiri.
-3. **Tabungan dan laporan.** Setor ke satu target, tunjukkan saldo utama berkurang di Beranda, lalu buka Laporan dan ganti bulannya.
+3. **Tabungan dan laporan.** Setor ke satu target, tunjukkan saldo utama berkurang di Beranda, lalu buka Laporan, ganti bulannya, dan ketuk satu kategori untuk melihat transaksinya.
 4. **Target saldo.** Di Beranda, buat target Rp 1.000.000 untuk minggu depan. Kartunya menghitung tambahan uang per hari.
-5. **Mata uang.** Tambah pengeluaran, tekan Rp di samping nominal, pilih US$, lalu tunjukkan kedua nominalnya di Beranda.
-6. **Scan struk.** Di Beranda, tekan Scan struk, foto satu struk, lalu periksa hasilnya di layar Cek struk.
-7. **Split bill.** Dari hasil scan, tekan Bagi dengan teman. Tambah nama teman, pilih siapa memakan apa, lalu simpan.
-8. **Undang teman.** Tekan Undang teman, lalu pindai kode QR-nya dari HP kedua dengan akun user biasa.
-9. **Kunci aplikasi.** Aktifkan di Profil, tutup aplikasi lebih dari satu menit, lalu buka lagi.
-10. **Admin.** Login sebagai admin, jadikan user biasa VIP, tambah satu kategori, lalu tunjukkan keduanya langsung muncul di HP lain.
+5. **Anggaran.** Di Beranda, buat anggaran bulanan. Batangnya dan uang aman per hari ikut menyesuaikan.
+6. **Tagihan rutin.** Tambah Kos yang jatuh tempo besok, lalu tekan Tandai lunas. Pengeluarannya tercatat dan jatuh temponya pindah ke bulan depan. Pengingatnya muncul pukul 9 pagi, sehari sebelumnya dan pada harinya.
+7. **Widget.** Tekan lama layar utama HP, pilih Widget, lalu cari MoneyMate.
+8. **Mata uang.** Tambah pengeluaran, tekan Rp di samping nominal, pilih US$, lalu tunjukkan kedua nominalnya di Beranda.
+9. **Scan struk.** Di Beranda, tekan Scan struk, foto satu struk, lalu periksa hasilnya di layar Cek struk.
+10. **Split bill.** Dari hasil scan, tekan Bagi dengan teman. Tambah nama teman, pilih siapa memakan apa, lalu simpan.
+11. **Undang teman.** Tekan Undang teman, lalu pindai kode QR-nya dari HP kedua dengan akun user biasa.
+12. **Kunci aplikasi.** Aktifkan di Profil, tutup aplikasi lebih dari satu menit, lalu buka lagi.
+13. **Admin.** Login sebagai admin, jadikan user biasa VIP, tambah satu kategori, lalu tunjukkan keduanya langsung muncul di HP lain.
 
 ## Privasi dan keamanan
 

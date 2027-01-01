@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
-import android.os.Build
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -20,6 +19,7 @@ import com.example.moneymate.model.BillCycle
 import com.example.moneymate.model.RecurringBill
 import com.example.moneymate.model.nextReminder
 import com.example.moneymate.model.toRemind
+import com.example.moneymate.ui.widget.HomeWidget
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Date
@@ -43,6 +43,7 @@ object BillReminders {
             if (KEY_LAST_CHECK !in preferences(context)) putLong(KEY_LAST_CHECK, Date().time)
         }
         schedule(context, bills, Date())
+        HomeWidget.refresh(context)
     }
 
     /** Dipanggil saat logout. */
@@ -68,6 +69,8 @@ object BillReminders {
         notify(context, R.string.reminder_today, today)
         notify(context, R.string.reminder_tomorrow, tomorrow)
         schedule(context, bills, now)
+        // "Besok" di widget sudah menjadi "hari ini".
+        HomeWidget.refresh(context)
     }
 
     /** Tagihan yang terakhir disalin ke HP ini. */
@@ -97,7 +100,11 @@ object BillReminders {
 
     /** Hanya nama tagihannya. Nominalnya baru terlihat setelah aplikasi dibuka. */
     private fun notify(context: Context, @StringRes title: Int, bills: List<RecurringBill>) {
-        if (bills.isEmpty() || !canNotify(context)) return
+        if (bills.isEmpty()) return
+        val permission =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+        if (permission != PackageManager.PERMISSION_GRANTED) return
+
         val manager = NotificationManagerCompat.from(context)
         manager.createNotificationChannel(
             NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT)
@@ -124,12 +131,6 @@ object BillReminders {
                 .build()
         )
     }
-
-    private fun canNotify(context: Context): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            ContextCompat.checkSelfPermission(
-                context, Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
 
     private fun preferences(context: Context): SharedPreferences =
         context.getSharedPreferences("bill_reminders", Context.MODE_PRIVATE)

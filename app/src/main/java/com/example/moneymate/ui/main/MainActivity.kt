@@ -12,6 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.R
 import com.example.moneymate.databinding.ActivityMainBinding
+import com.example.moneymate.model.MonthSpending
+import com.example.moneymate.model.TransactionSummary
 import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
@@ -32,9 +34,13 @@ import com.example.moneymate.ui.splitbill.SplitBillViewModel
 import com.example.moneymate.ui.transaction.TransactionFormSheet
 import com.example.moneymate.ui.transaction.TransactionFragment
 import com.example.moneymate.ui.transaction.TransactionViewModel
+import com.example.moneymate.ui.widget.HomeWidget
+import com.example.moneymate.util.Dates
 import com.example.moneymate.util.enableThemedEdgeToEdge
 import com.example.moneymate.util.isNightMode
 import com.example.moneymate.util.padForSystemBars
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import java.util.Date
@@ -63,6 +69,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         if (savedInstanceState == null) loadFragment(DashboardFragment())
         setUpNavigation()
         observeProfile()
+        updateWidget()
         showEventsFrom(profileViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(transactionViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(savingsViewModel.events, binding.root, ::messageAnchor)
@@ -87,6 +94,24 @@ class MainActivity : AppCompatActivity(), LockedScreen {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 profileViewModel.profile.filterNotNull().collect(::onProfileChanged)
             }
+        }
+    }
+
+    /** Tetap berjalan di belakang layar lain, misalnya saat hasil scan struk disimpan. */
+    private fun updateWidget() {
+        lifecycleScope.launch {
+            combine(
+                transactionViewModel.transactions.filterNotNull(),
+                profileViewModel.profile.filterNotNull()
+            ) { transactions, profile ->
+                val now = Date()
+                MonthSpending(
+                    monthKey = Dates.monthKey(now),
+                    expense = TransactionSummary.of(transactions, month = now).expense,
+                    budget = profile.budget,
+                    currency = profile.currency
+                )
+            }.distinctUntilChanged().collect { HomeWidget.update(this@MainActivity, it) }
         }
     }
 

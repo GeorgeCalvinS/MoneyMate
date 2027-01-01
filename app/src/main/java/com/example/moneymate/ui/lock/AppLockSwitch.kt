@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.moneymate.R
 import com.example.moneymate.databinding.ViewAppLockBinding
+import com.example.moneymate.ui.widget.HomeWidget
 
 /** Menyiapkan tombol kunci aplikasi di halaman profil. Panggil dari onViewCreated. */
 fun Fragment.setUpAppLockSwitch(binding: ViewAppLockBinding) {
@@ -18,6 +19,7 @@ fun Fragment.setUpAppLockSwitch(binding: ViewAppLockBinding) {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 AppLock.isEnabled = true
                 AppLock.unlock()
+                HomeWidget.refresh(requireContext())
                 switch.isChecked = true
             }
         }
@@ -41,6 +43,7 @@ fun Fragment.setUpAppLockSwitch(binding: ViewAppLockBinding) {
     switch.setOnClickListener {
         if (AppLock.isEnabled) {
             AppLock.isEnabled = false
+            HomeWidget.refresh(requireContext())
             switch.isChecked = false
         } else {
             switch.isChecked = false

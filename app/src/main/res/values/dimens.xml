@@ -3,4 +3,5 @@
     <dimen name="qr_size">240dp</dimen>
     <!-- Lebih tinggi di HP yang layarnya panjang, lihat values-h720dp -->
     <dimen name="number_key_height">42dp</dimen>
+    <dimen name="widget_corner">24dp</dimen>
 </resources>
