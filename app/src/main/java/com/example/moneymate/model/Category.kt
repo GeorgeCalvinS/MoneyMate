@@ -75,6 +75,12 @@ fun List<Category>.categoryOf(transaction: Transaction): Category =
         resolve(transaction.categoryId)
     }
 
+/** Kategori belanja untuk barang yang dibeli dengan tabungan. Admin bisa saja menggantinya. */
+fun List<Category>.forPurchases(): Category? {
+    val expenses = filter { it.kind == TransactionType.EXPENSE }
+    return expenses.firstOrNull { it.icon == "🛒" } ?: expenses.firstOrNull()
+}
+
 enum class CategoryProblem { NO_NAME, NAME_USED, BAD_ICON }
 
 /** Null jika [category] boleh disimpan ke daftar ini. */

@@ -26,9 +26,18 @@ data class TransactionSummary(
     }
 }
 
+/** Uang yang boleh dipakai per hari sampai [until], agar targetnya tetap tercapai. */
+data class DailyAllowance(val amount: Long, val until: Date)
+
 /**
- * Uang yang boleh dipakai per hari agar [balance] cukup sampai akhir bulan. Hari ini ikut
- * dihitung, dan hasilnya dibulatkan ke bawah ke kelipatan Rp 100.
+ * Membagi [balance] sampai akhir bulan. Jika ada [goal] yang masih berjalan, uang untuk target
+ * itu disisihkan dulu dan sisanya dibagi sampai tanggalnya. Hari ini ikut dihitung, dan hasilnya
+ * dibulatkan ke bawah ke kelipatan Rp 100.
  */
-fun dailyAllowance(balance: Long, today: Date): Long =
-    (balance.coerceAtLeast(0) / Dates.daysLeftInMonth(today)) / 100 * 100
+fun dailyAllowance(balance: Long, today: Date, goal: BalanceGoal? = null): DailyAllowance {
+    val activeGoal = goal?.takeUnless { it.isOverdue(today) }
+    val until = activeGoal?.dueDate ?: Dates.endOfMonth(today)
+    val free = (balance - (activeGoal?.amount ?: 0)).coerceAtLeast(0)
+    val days = Dates.daysBetween(today, until) + 1
+    return DailyAllowance(free / days / 100 * 100, until)
+}

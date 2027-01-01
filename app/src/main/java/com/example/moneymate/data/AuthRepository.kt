@@ -1,8 +1,11 @@
 package com.example.moneymate.data
 
+import com.example.moneymate.model.BalanceGoal
 import com.example.moneymate.model.ProfileType
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
+import com.google.android.gms.tasks.Task
+import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.UserProfileChangeRequest
@@ -74,6 +77,18 @@ class AuthRepository(
         }
         awaitClose { registration.remove() }
     }
+
+    /**
+     * Menyimpan target saldo, atau menghapusnya jika [goal] null. Task-nya baru selesai saat
+     * online, sama seperti di [TransactionRepository].
+     */
+    fun setBalanceGoal(goal: BalanceGoal?): Task<Void> {
+        val value = goal?.let { mapOf("amount" to it.amount, "dueDate" to Timestamp(it.dueDate)) }
+        return requireUserDocument().update(UserProfile.FIELD_BALANCE_GOAL, value)
+    }
+
+    private fun requireUserDocument() =
+        userDocument(checkNotNull(auth.currentUser?.uid) { "Belum login" })
 
     private suspend fun loadProfile(user: FirebaseUser): UserProfile {
         val snapshot = userDocument(user.uid).get().await()

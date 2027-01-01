@@ -1,5 +1,7 @@
 package com.example.moneymate.model
 
+import com.google.firebase.Timestamp
+
 enum class UserRole(val key: String) {
     USER("user"),
     VIP("vip"),
@@ -25,11 +27,13 @@ data class UserProfile(
     val email: String,
     val profileType: ProfileType,
     val role: UserRole,
-    val isBlocked: Boolean
+    val isBlocked: Boolean,
+    val balanceGoal: BalanceGoal? = null
 ) {
     companion object {
         const val STATUS_ACTIVE = "active"
         const val STATUS_BLOCKED = "blocked"
+        const val FIELD_BALANCE_GOAL = "balanceGoal"
 
         /** Status selain "active" dianggap diblokir, sama seperti di firestore.rules. */
         fun fromMap(uid: String, data: Map<String, Any?>): UserProfile = UserProfile(
@@ -38,7 +42,16 @@ data class UserProfile(
             email = data["email"] as? String ?: "",
             profileType = ProfileType.fromKey(data["profileType"] as? String),
             role = UserRole.fromKey(data["role"] as? String),
-            isBlocked = data["status"] != STATUS_ACTIVE
+            isBlocked = data["status"] != STATUS_ACTIVE,
+            balanceGoal = (data[FIELD_BALANCE_GOAL] as? Map<*, *>)?.let(::balanceGoalFrom)
         )
+
+        /** Null jika datanya tidak lengkap. */
+        private fun balanceGoalFrom(data: Map<*, *>): BalanceGoal? {
+            return BalanceGoal(
+                amount = (data["amount"] as? Long)?.takeIf { it > 0 } ?: return null,
+                dueDate = (data["dueDate"] as? Timestamp)?.toDate() ?: return null
+            )
+        }
     }
 }

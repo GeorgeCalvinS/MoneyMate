@@ -22,7 +22,6 @@ class GoalArchView @JvmOverloads constructor(
     private var percent = 0
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        textSize = resources.getDimension(R.dimen.goal_percent_text)
         typeface = ResourcesCompat.getFont(context, R.font.jakarta_extrabold)
     }
     private val arch = Path()
@@ -35,6 +34,8 @@ class GoalArchView @JvmOverloads constructor(
 
     override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
         super.onSizeChanged(width, height, oldWidth, oldHeight)
+        // Ukuran hurufnya mengikuti lebar lengkungan, agar 100% selalu muat.
+        paint.textSize = width * 0.24f
         val top = width / 2f
         val bottom = TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP, 14f, resources.displayMetrics

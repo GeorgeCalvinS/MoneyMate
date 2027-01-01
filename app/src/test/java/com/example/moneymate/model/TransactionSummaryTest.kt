@@ -53,11 +53,36 @@ class TransactionSummaryTest {
 
     @Test
     fun dailyAllowanceSpreadsBalanceUntilEndOfMonth() {
-        assertEquals(160_000L, dailyAllowance(640_000, day(2026, 12, 28)))
-        assertEquals(640_000L, dailyAllowance(640_000, day(2026, 12, 31)))
+        assertEquals(160_000L, dailyAllowance(640_000, day(2026, 12, 28)).amount)
+        assertEquals(640_000L, dailyAllowance(640_000, day(2026, 12, 31)).amount)
         // 1.000.000 / 28 = 35.714, dibulatkan ke bawah.
-        assertEquals(35_700L, dailyAllowance(1_000_000, day(2027, 2, 1)))
-        assertEquals(0L, dailyAllowance(-50_000, day(2026, 12, 28)))
+        assertEquals(35_700L, dailyAllowance(1_000_000, day(2027, 2, 1)).amount)
+        assertEquals(0L, dailyAllowance(-50_000, day(2026, 12, 28)).amount)
+    }
+
+    @Test
+    fun dailyAllowanceKeepsMoneyForTheGoal() {
+        val goal = BalanceGoal(1_000_000, day(2027, 1, 8))
+        val today = day(2027, 1, 1)
+
+        assertEquals(DailyAllowance(100_000, goal.dueDate), dailyAllowance(1_800_000, today, goal))
+        assertEquals(0L, dailyAllowance(900_000, today, goal).amount)
+        // Target yang sudah lewat tidak menahan uang lagi.
+        assertEquals(40_900L, dailyAllowance(900_000, day(2027, 1, 10), goal).amount)
+    }
+
+    @Test
+    fun savingsLeaveTheMainBalance() {
+        val transactions = listOf(
+            transaction(TransactionType.INCOME, 2_000_000, day(2027, 1, 1)),
+            transaction(TransactionType.EXPENSE, 300_000, day(2027, 1, 1))
+        )
+        val laptop = SavingsGoal(name = "Laptop", target = 10_000_000, saved = 500_000)
+
+        val wallets = walletsOf(transactions, listOf(laptop))
+        assertEquals(Wallets(main = 1_200_000, savings = 500_000), wallets)
+        assertEquals(1_700_000L, wallets.total)
+        assertEquals(Wallets(1_700_000, 0), walletsOf(transactions, emptyList()))
     }
 
     private fun transaction(type: TransactionType, amount: Long, date: Date) =

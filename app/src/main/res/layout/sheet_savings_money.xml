@@ -29,6 +29,14 @@
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
+        <TextView
+            android:id="@+id/tvMainBalance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggleDirection"
             android:layout_width="match_parent"
@@ -53,6 +61,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/savings_take" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSpend"
+                style="@style/Widget.MoneyMate.Button.Toggle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/savings_spend" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -76,10 +92,11 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
+            android:id="@+id/tvNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="@string/savings_separate_note"
+            android:text="@string/savings_add_note"
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 

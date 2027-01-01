@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.moneymate.R
 import com.example.moneymate.data.SavingsRepository
 import com.example.moneymate.model.SavingsGoal
+import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.sortedByUrgency
 import com.example.moneymate.ui.common.UiEvents
 import com.google.android.gms.tasks.Task
@@ -51,6 +52,11 @@ class SavingsViewModel : ViewModel() {
     fun takeMoney(goal: SavingsGoal, amount: Long) {
         repository.changeSaved(goal.id, -amount).reportFailure()
         events.show(R.string.savings_taken)
+    }
+
+    fun spendMoney(goal: SavingsGoal, purchase: Transaction) {
+        repository.spend(goal.id, purchase).reportFailure()
+        events.show(R.string.savings_spent)
     }
 
     fun delete(goal: SavingsGoal) {

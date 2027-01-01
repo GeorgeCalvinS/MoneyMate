@@ -1,6 +1,7 @@
 package com.example.moneymate.data
 
 import com.example.moneymate.model.SavingsGoal
+import com.example.moneymate.model.Transaction
 import com.google.android.gms.tasks.Task
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
@@ -41,6 +42,21 @@ class SavingsRepository(
      */
     fun changeSaved(id: String, change: Long): Task<Void> =
         savings(requireUid()).document(id).update(FIELD_SAVED, FieldValue.increment(change))
+
+    /** Mengambil uang untuk membeli sesuatu. [purchase] tercatat bersamaan sebagai pengeluaran. */
+    fun spend(id: String, purchase: Transaction): Task<Void> {
+        val user = firestore.collection("users").document(requireUid())
+        return firestore.batch()
+            .update(
+                savings(user.id).document(id),
+                FIELD_SAVED, FieldValue.increment(-purchase.amount)
+            )
+            .set(
+                user.collection("transactions").document(),
+                TransactionRepository.toMap(purchase)
+            )
+            .commit()
+    }
 
     fun delete(id: String): Task<Void> = savings(requireUid()).document(id).delete()
 

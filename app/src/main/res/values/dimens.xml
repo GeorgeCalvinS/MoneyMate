@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="qr_size">240dp</dimen>
-    <!-- Ikut ukuran gambarnya yang tetap, bukan ukuran huruf HP -->
-    <dimen name="goal_percent_text">20dp</dimen>
     <!-- Lebih tinggi di HP yang layarnya panjang, lihat values-h720dp -->
     <dimen name="number_key_height">42dp</dimen>
 </resources>

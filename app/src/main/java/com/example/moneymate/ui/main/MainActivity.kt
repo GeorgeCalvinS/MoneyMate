@@ -56,6 +56,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         if (savedInstanceState == null) loadFragment(DashboardFragment())
         setUpNavigation()
         observeProfile()
+        showEventsFrom(profileViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(transactionViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(savingsViewModel.events, binding.root, ::messageAnchor)
         showEventsFrom(splitBillViewModel.events, binding.root, ::messageAnchor)
@@ -114,6 +115,10 @@ class MainActivity : AppCompatActivity(), LockedScreen {
 
     fun openTransactions() {
         binding.bottomNavigation.selectedItemId = R.id.nav_transactions
+    }
+
+    fun openSavings() {
+        binding.bottomNavigation.selectedItemId = R.id.nav_savings
     }
 
     fun openReport() = openOnTop(ReportFragment())

@@ -3,7 +3,10 @@ package com.example.moneymate.model
 import com.example.moneymate.util.Dates
 import java.util.Date
 
-/** Tabungan dicatat terpisah dari transaksi, jadi menabung tidak mengubah saldo. */
+/**
+ * Target tabungan dengan uangnya sendiri. [saved] sudah dikeluarkan dari saldo utama, lihat
+ * [walletsOf]. Menabung bukan pengeluaran, jadi tidak masuk ke laporan.
+ */
 data class SavingsGoal(
     val id: String = "",
     val name: String,

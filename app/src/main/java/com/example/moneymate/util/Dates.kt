@@ -9,6 +9,8 @@ import java.util.TimeZone
 /** Memakai Calendar karena java.time baru tersedia mulai Android 8, sedangkan minSdk kita 24. */
 object Dates {
 
+    private const val MILLIS_PER_DAY = 86_400_000L
+
     private val indonesian: Locale = Locale.forLanguageTag("id-ID")
     private val utc: TimeZone = TimeZone.getTimeZone("UTC")
 
@@ -42,10 +44,6 @@ object Dates {
         set(Calendar.DAY_OF_MONTH, getActualMaximum(Calendar.DAY_OF_MONTH))
     }.time
 
-    /** Termasuk hari ini, jadi hasilnya 1 di hari terakhir. */
-    fun daysLeftInMonth(date: Date): Int =
-        dayFields(endOfMonth(date)).third - dayFields(date).third + 1
-
     /** Tanggalnya disesuaikan jika tidak ada di bulan itu, misalnya 31 menjadi 30. */
     fun plusMonths(date: Date, months: Int): Date =
         Calendar.getInstance().apply { time = date; add(Calendar.MONTH, months) }.time
@@ -56,6 +54,10 @@ object Dates {
         val (toYear, toMonth) = dayFields(to)
         return (toYear - fromYear) * 12 + (toMonth - fromMonth)
     }
+
+    /** Selisih hari kalender, tanpa melihat jamnya. Negatif jika [to] sudah lewat. */
+    fun daysBetween(from: Date, to: Date): Int =
+        ((toPickerMillis(to) - toPickerMillis(from)) / MILLIS_PER_DAY).toInt()
 
     /** MaterialDatePicker membaca tanggal sebagai tengah malam UTC, bukan waktu setempat. */
     fun toPickerMillis(date: Date): Long {
