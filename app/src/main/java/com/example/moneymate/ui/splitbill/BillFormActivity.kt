@@ -40,7 +40,7 @@ import com.example.moneymate.ui.receipt.ScanForBill
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableThemedEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
 import com.google.android.material.chip.Chip
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -70,7 +70,7 @@ class BillFormActivity : AppCompatActivity(), LockedScreen {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableThemedEdgeToEdge()
         binding = ActivityBillFormBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBars()

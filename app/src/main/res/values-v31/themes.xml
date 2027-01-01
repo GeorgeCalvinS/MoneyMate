@@ -2,6 +2,6 @@
 <resources>
     <!-- Android 12 ke atas menampilkan ikon aplikasi sebelum SplashActivity terbuka -->
     <style name="Theme.MoneyMate" parent="Base.Theme.MoneyMate">
-        <item name="android:windowSplashScreenBackground">@color/blue_accent</item>
+        <item name="android:windowSplashScreenBackground">@color/brand_blue</item>
     </style>
 </resources>

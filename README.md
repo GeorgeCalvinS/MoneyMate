@@ -10,8 +10,11 @@ Dibuat dengan **Kotlin** dan **Firebase**, memakai paket gratis (Spark) tanpa ka
 | --- | :-: | :-: | :-: |
 | Daftar, login, lupa password | ✓ | ✓ | ✓ |
 | Kunci aplikasi dengan sidik jari atau wajah | ✓ | ✓ | ✓ |
+| Mode terang dan gelap | ✓ | ✓ | ✓ |
 | Catat, ubah, cari, dan hapus transaksi, juga saat offline | ✓ | ✓ | |
-| Target tabungan dengan perkiraan setoran per bulan | ✓ | ✓ | |
+| Tabungan sebagai dompet sendiri, terpisah dari saldo utama | ✓ | ✓ | |
+| Target saldo: punya sejumlah uang pada tanggal tertentu | ✓ | ✓ | |
+| Mata uang utama, dan transaksi dalam 16 mata uang dengan kurs otomatis | ✓ | ✓ | |
 | Laporan dan grafik bulanan per kategori | ✓ | ✓ | |
 | Scan struk: foto dibaca Gemini, lalu diperiksa pengguna | ✓ | ✓ | |
 | Ikut split bill teman lewat kode QR | ✓ | ✓ | |
@@ -25,6 +28,7 @@ Dibuat dengan **Kotlin** dan **Firebase**, memakai paket gratis (Spark) tanpa ka
 - Firebase Authentication dan Cloud Firestore
 - Firebase AI Logic (Gemini) dan App Check (Play Integrity) untuk scan struk
 - ML Kit document scanner, Google code scanner, dan ZXing untuk QR
+- Kurs harian gratis dari [ExchangeRate-API](https://www.exchangerate-api.com), tanpa akun dan tanpa kunci
 - AndroidX Biometric dan Material 3
 
 ## Susunan kode
@@ -38,7 +42,11 @@ app/src/main/java/com/example/moneymate/
 firestore.rules   Aturan keamanan database
 ```
 
-Semua nominal disimpan sebagai Rupiah utuh (`Long`), bukan pecahan. Pembagian split bill selalu berjumlah tepat sama dengan totalnya.
+Semua nominal disimpan sebagai Rupiah utuh (`Long`), bukan pecahan. Transaksi dalam mata uang lain juga menyimpan nominal aslinya dalam satuan terkecil, misalnya sen.
+
+Saldo utama adalah semua transaksi dikurangi uang di tabungan. Menabung hanya memindahkan uang, jadi tidak dihitung sebagai pengeluaran.
+
+Pembagian split bill selalu berjumlah tepat sama dengan totalnya.
 
 ## Menjalankan proyek
 
@@ -64,12 +72,14 @@ Siapkan tiga akun: satu user biasa, satu VIP, dan satu admin. Isi akun VIP denga
 
 1. **Transaksi.** Login sebagai VIP, tambah pengeluaran, lalu tunjukkan saldo dan ringkasan bulan ini di Beranda berubah.
 2. **Offline.** Nyalakan mode pesawat, tambah transaksi, lalu matikan lagi. Datanya tersinkron sendiri.
-3. **Tabungan dan laporan.** Setor ke satu target, lalu buka Laporan dan ganti bulannya.
-4. **Scan struk.** Di Beranda, tekan Scan struk, foto satu struk, lalu periksa hasilnya di layar Cek struk.
-5. **Split bill.** Dari hasil scan, tekan Bagi dengan teman. Tambah nama teman, pilih siapa memakan apa, lalu simpan.
-6. **Undang teman.** Tekan Undang teman, lalu pindai kode QR-nya dari HP kedua dengan akun user biasa.
-7. **Kunci aplikasi.** Aktifkan di Profil, tutup aplikasi lebih dari satu menit, lalu buka lagi.
-8. **Admin.** Login sebagai admin, jadikan user biasa VIP, tambah satu kategori, lalu tunjukkan keduanya langsung muncul di HP lain.
+3. **Tabungan dan laporan.** Setor ke satu target, tunjukkan saldo utama berkurang di Beranda, lalu buka Laporan dan ganti bulannya.
+4. **Target saldo.** Di Beranda, buat target Rp 1.000.000 untuk minggu depan. Kartunya menghitung tambahan uang per hari.
+5. **Mata uang.** Tambah pengeluaran, tekan Rp di samping nominal, pilih US$, lalu tunjukkan kedua nominalnya di Beranda.
+6. **Scan struk.** Di Beranda, tekan Scan struk, foto satu struk, lalu periksa hasilnya di layar Cek struk.
+7. **Split bill.** Dari hasil scan, tekan Bagi dengan teman. Tambah nama teman, pilih siapa memakan apa, lalu simpan.
+8. **Undang teman.** Tekan Undang teman, lalu pindai kode QR-nya dari HP kedua dengan akun user biasa.
+9. **Kunci aplikasi.** Aktifkan di Profil, tutup aplikasi lebih dari satu menit, lalu buka lagi.
+10. **Admin.** Login sebagai admin, jadikan user biasa VIP, tambah satu kategori, lalu tunjukkan keduanya langsung muncul di HP lain.
 
 ## Privasi dan keamanan
 

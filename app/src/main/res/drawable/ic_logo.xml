@@ -10,10 +10,10 @@
         <path
             android:pathData="M18,75V54a15,15 0,0 1,30 0v21M48,54a15,15 0,0 1,30 0v21"
             android:strokeWidth="12"
-            android:strokeColor="@color/surface_white"
+            android:strokeColor="@color/on_brand"
             android:strokeLineCap="round" />
         <path
-            android:fillColor="@color/surface_white"
+            android:fillColor="@color/on_brand"
             android:pathData="M33,21m-8.5,0a8.5,8.5 0,1 1,17 0a8.5,8.5 0,1 1,-17 0" />
         <path
             android:fillColor="@color/gold"

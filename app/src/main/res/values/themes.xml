@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.Theme.MoneyMate" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.MoneyMate" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/blue_accent</item>
         <item name="colorOnPrimary">@color/surface_white</item>
         <item name="colorPrimaryContainer">@color/blue_soft</item>
@@ -10,7 +10,7 @@
         <item name="colorSecondaryContainer">@color/blue_soft</item>
         <item name="colorOnSecondaryContainer">@color/text_primary</item>
         <item name="colorTertiary">@color/gold</item>
-        <item name="colorOnTertiary">@color/text_primary</item>
+        <item name="colorOnTertiary">@color/on_gold</item>
         <item name="colorError">@color/danger_text</item>
         <item name="colorErrorContainer">@color/danger_bg</item>
         <!-- Tanpa ini, permukaan putih yang terangkat menjadi abu-abu -->
@@ -25,7 +25,8 @@
         <item name="colorSurfaceContainerHigh">@color/surface_white</item>
         <item name="colorSurfaceContainerHighest">@color/blue_soft</item>
         <item name="colorSurfaceInverse">@color/text_primary</item>
-        <item name="colorPrimaryInverse">@color/gold</item>
+        <item name="colorOnSurfaceInverse">@color/surface_white</item>
+        <item name="colorPrimaryInverse">@color/snackbar_action</item>
         <item name="android:windowBackground">@color/bg_light</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
 
@@ -51,6 +52,6 @@
 
     <!-- Layar pembuka langsung biru, tanpa kilatan putih -->
     <style name="Theme.MoneyMate.Blue">
-        <item name="android:windowBackground">@color/blue_accent</item>
+        <item name="android:windowBackground">@color/brand_blue</item>
     </style>
 </resources>

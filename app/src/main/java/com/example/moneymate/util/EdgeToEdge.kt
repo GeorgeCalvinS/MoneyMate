@@ -11,22 +11,32 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnAttach
 import androidx.core.view.updatePadding
 
-/** Ikon status bar selalu gelap karena MoneyMate hanya punya tema terang. */
-fun ComponentActivity.enableLightEdgeToEdge() {
-    enableEdgeToEdge(statusBarStyle = lightBar, navigationBarStyle = lightBar)
+/** Ikon status bar gelap di tema terang, dan putih di tema gelap. */
+fun ComponentActivity.enableThemedEdgeToEdge() {
+    enableEdgeToEdge(statusBarStyle = themedBar, navigationBarStyle = themedBar)
+}
+
+/** Ikon status bar selalu gelap, karena bagian atasnya emas di kedua tema. */
+fun ComponentActivity.enableGoldEdgeToEdge() {
+    enableEdgeToEdge(statusBarStyle = lightBar, navigationBarStyle = themedBar)
 }
 
 /** Ikon status bar putih di atas biru. Isi [isBlueToBottom] jika seluruh layarnya biru. */
 fun ComponentActivity.enableBlueEdgeToEdge(isBlueToBottom: Boolean = false) {
-    val darkBar = SystemBarStyle.dark(Color.TRANSPARENT)
     enableEdgeToEdge(
         statusBarStyle = darkBar,
-        navigationBarStyle = if (isBlueToBottom) darkBar else lightBar
+        navigationBarStyle = if (isBlueToBottom) darkBar else themedBar
     )
 }
 
 private val lightBar: SystemBarStyle
     get() = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+
+private val darkBar: SystemBarStyle
+    get() = SystemBarStyle.dark(Color.TRANSPARENT)
+
+private val ComponentActivity.themedBar: SystemBarStyle
+    get() = if (isNightMode) darkBar else lightBar
 
 /**
  * Memberi jarak agar isi layar tidak tertutup status bar, navigation bar, atau keyboard.

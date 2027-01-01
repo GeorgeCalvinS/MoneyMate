@@ -14,6 +14,7 @@ import com.example.moneymate.model.UserProfile
 import com.example.moneymate.ui.auth.openLogin
 import com.example.moneymate.ui.lock.setUpAppLockSwitch
 import com.example.moneymate.ui.main.ProfileViewModel
+import com.example.moneymate.ui.profile.setUpThemeChoice
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -46,6 +47,11 @@ class AdminProfileFragment : Fragment() {
                 profileViewModel.profile.filterNotNull().collect(::render)
             }
         }
+    }
+
+    override fun onViewStateRestored(savedInstanceState: Bundle?) {
+        super.onViewStateRestored(savedInstanceState)
+        setUpThemeChoice(binding.theme)
     }
 
     private fun render(profile: UserProfile) {

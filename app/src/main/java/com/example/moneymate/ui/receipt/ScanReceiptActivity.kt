@@ -46,7 +46,7 @@ import com.example.moneymate.ui.splitbill.showPrice
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableThemedEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
@@ -88,7 +88,7 @@ class ScanReceiptActivity : AppCompatActivity(), LockedScreen {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableThemedEdgeToEdge()
         binding = ActivityScanReceiptBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBars()

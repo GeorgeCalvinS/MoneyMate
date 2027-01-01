@@ -4,6 +4,7 @@ import android.app.Application
 import com.example.moneymate.data.GeminiReceiptScanner
 import com.example.moneymate.data.ReceiptScanner
 import com.example.moneymate.ui.lock.AppLock
+import com.example.moneymate.util.AppTheme
 import com.google.firebase.Firebase
 import com.google.firebase.appcheck.appCheck
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
@@ -20,6 +21,7 @@ class MoneyMateApp : Application() {
         Firebase.appCheck.installAppCheckProviderFactory(
             PlayIntegrityAppCheckProviderFactory.getInstance()
         )
+        AppTheme.start(this)
         AppLock.start(this)
     }
 }

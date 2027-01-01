@@ -99,6 +99,10 @@
     <string name="edit_transaction">Ubah Transaksi</string>
     <string name="hint_amount">Jumlah</string>
     <string name="currency_prefix">Rp</string>
+    <string name="theme_title">Tampilan</string>
+    <string name="theme_system">Ikuti HP</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
     <string name="home_currency">Mata uang utama</string>
     <string name="home_currency_rupiah">%1$s (%2$s)</string>
     <string name="home_currency_locked">%1$s (%2$s)\nKurs tetap: %2$s 1 = %3$s. Pilih lagi untuk memakai kurs terbaru.</string>

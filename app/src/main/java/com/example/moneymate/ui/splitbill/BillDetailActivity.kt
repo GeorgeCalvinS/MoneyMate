@@ -21,7 +21,7 @@ import com.example.moneymate.model.SplitBill
 import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.util.Dates
 import com.example.moneymate.util.Money
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableGoldEdgeToEdge
 import com.example.moneymate.util.padForStatusBar
 import com.example.moneymate.util.padForSystemBars
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -40,7 +40,7 @@ class BillDetailActivity : AppCompatActivity(), LockedScreen {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableLightEdgeToEdge()
+        enableGoldEdgeToEdge()
         binding = ActivityBillDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBars(includeTop = false)

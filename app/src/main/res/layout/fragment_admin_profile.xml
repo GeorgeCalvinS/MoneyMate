@@ -48,6 +48,13 @@
         </LinearLayout>
 
         <include
+            android:id="@+id/theme"
+            layout="@layout/view_theme_choice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+
+        <include
             android:id="@+id/appLock"
             layout="@layout/view_app_lock"
             android:layout_width="match_parent"

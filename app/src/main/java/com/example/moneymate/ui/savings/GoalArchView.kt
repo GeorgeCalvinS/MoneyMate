@@ -57,8 +57,8 @@ class GoalArchView @JvmOverloads constructor(
             drawColor(color(R.color.blue_soft))
             drawPercent(canvas, R.color.text_primary)
             clipRect(0f, fillTop, width.toFloat(), height.toFloat())
-            drawColor(color(if (isReached) R.color.gold else R.color.blue_accent))
-            drawPercent(canvas, if (isReached) R.color.text_primary else R.color.surface_white)
+            drawColor(color(if (isReached) R.color.gold else R.color.button_blue))
+            drawPercent(canvas, if (isReached) R.color.on_gold else R.color.on_brand)
         }
     }
 

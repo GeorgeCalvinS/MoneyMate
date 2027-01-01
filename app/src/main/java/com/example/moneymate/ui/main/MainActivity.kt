@@ -28,7 +28,8 @@ import com.example.moneymate.ui.splitbill.SplitBillViewModel
 import com.example.moneymate.ui.transaction.TransactionFormSheet
 import com.example.moneymate.ui.transaction.TransactionFragment
 import com.example.moneymate.ui.transaction.TransactionViewModel
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableThemedEdgeToEdge
+import com.example.moneymate.util.isNightMode
 import com.example.moneymate.util.padForSystemBars
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -47,7 +48,7 @@ class MainActivity : AppCompatActivity(), LockedScreen {
             openLogin()
             return
         }
-        enableLightEdgeToEdge()
+        enableThemedEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBars(includeTop = false, includeBottom = false)
@@ -62,13 +63,13 @@ class MainActivity : AppCompatActivity(), LockedScreen {
         showEventsFrom(splitBillViewModel.events, binding.root, ::messageAnchor)
     }
 
-    /** Bagian atas Beranda berwarna biru, jadi ikon status bar di sana putih. */
+    /** Bagian atas Beranda berwarna biru di kedua tema, jadi ikon status bar di sana putih. */
     private fun matchStatusBarToScreen() {
         val callbacks = object : FragmentManager.FragmentLifecycleCallbacks() {
             override fun onFragmentResumed(manager: FragmentManager, fragment: Fragment) {
                 if (fragment.id != R.id.fragmentContainer) return
                 WindowCompat.getInsetsController(window, binding.root)
-                    .isAppearanceLightStatusBars = fragment !is DashboardFragment
+                    .isAppearanceLightStatusBars = fragment !is DashboardFragment && !isNightMode
             }
         }
         supportFragmentManager.registerFragmentLifecycleCallbacks(callbacks, false)

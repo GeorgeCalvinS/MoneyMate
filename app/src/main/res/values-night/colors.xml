@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mode gelap. Warna yang tidak ada di sini sama dengan mode terang. -->
+<resources>
+    <color name="blue_accent">#A3B6FF</color>
+    <color name="blue_soft">#26376B</color>
+    <color name="brand_blue">#1B38B3</color>
+    <color name="blue_dark">#172F9A</color>
+    <color name="button_blue">#3A5BEA</color>
+
+    <color name="bg_light">#0C1424</color>
+    <color name="surface_white">#172238</color>
+    <color name="text_primary">#EEF2FC</color>
+    <color name="text_secondary">#AAB5CD</color>
+    <color name="divider_color">#2B3855</color>
+    <color name="outline">#7685A6</color>
+    <color name="snackbar_action">#2347D9</color>
+
+    <color name="income_text">#A3B6FF</color>
+    <color name="expense_text">#FFA878</color>
+    <color name="chart_income">#7D97FF</color>
+
+    <color name="danger_text">#FFB4AB</color>
+    <color name="danger_bg">#54211D</color>
+
+    <color name="tint_peach">#4C3428</color>
+    <color name="tint_mint">#1D4639</color>
+    <color name="tint_lemon">#473D1E</color>
+    <color name="tint_blue">#26376B</color>
+</resources>

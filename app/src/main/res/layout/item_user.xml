@@ -43,7 +43,7 @@
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="2dp"
                 android:text="@string/role_vip"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/on_gold"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 

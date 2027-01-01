@@ -16,7 +16,7 @@ import com.example.moneymate.ui.auth.openLogin
 import com.example.moneymate.ui.common.showEventsFrom
 import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.ui.main.ProfileViewModel
-import com.example.moneymate.util.enableLightEdgeToEdge
+import com.example.moneymate.util.enableThemedEdgeToEdge
 import com.example.moneymate.util.padForSystemBars
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -34,7 +34,7 @@ class AdminMainActivity : AppCompatActivity(), LockedScreen {
             openLogin()
             return
         }
-        enableLightEdgeToEdge()
+        enableThemedEdgeToEdge()
         binding = ActivityAdminMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.padForSystemBars(includeBottom = false)

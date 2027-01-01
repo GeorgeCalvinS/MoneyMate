@@ -93,11 +93,11 @@ class MatesView @JvmOverloads constructor(
 
         /** Warna badan dan hurufnya. Emas tidak dipakai karena latar tagihannya emas. */
         val colors = listOf(
-            R.color.blue_accent to R.color.surface_white,
-            R.color.chart_expense to R.color.text_primary,
+            R.color.button_blue to R.color.on_brand,
+            R.color.chart_expense to R.color.on_gold,
             R.color.text_primary to R.color.surface_white,
-            R.color.mate_mint to R.color.text_primary,
-            R.color.mate_lilac to R.color.text_primary
+            R.color.mate_mint to R.color.on_gold,
+            R.color.mate_lilac to R.color.on_gold
         )
     }
 }

@@ -63,6 +63,11 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    override fun onViewStateRestored(savedInstanceState: Bundle?) {
+        super.onViewStateRestored(savedInstanceState)
+        setUpThemeChoice(binding.theme)
+    }
+
     private fun render(profile: UserProfile) {
         binding.tvProfileName.text = profile.name
         binding.tvProfileEmail.text = profile.email

@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/blue_accent">
+    android:background="@color/brand_blue">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -21,7 +21,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/blue_accent">
+                android:background="@color/brand_blue">
 
                 <ImageView
                     android:layout_width="match_parent"
@@ -59,7 +59,7 @@
                             android:layout_weight="1"
                             android:ellipsize="end"
                             android:maxLines="1"
-                            android:textColor="@color/surface_white"
+                            android:textColor="@color/on_brand"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             tools:text="Halo, Raka" />
@@ -93,7 +93,7 @@
                         android:gravity="center_vertical"
                         android:letterSpacing="-0.02"
                         android:maxLines="1"
-                        android:textColor="@color/surface_white"
+                        android:textColor="@color/on_brand"
                         app:autoSizeMaxTextSize="42sp"
                         app:autoSizeMinTextSize="20sp"
                         app:autoSizeTextType="uniform"
@@ -128,7 +128,7 @@
                                 android:id="@+id/tvInSavings"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/surface_white"
+                                android:textColor="@color/on_brand"
                                 android:textSize="16sp"
                                 android:textStyle="bold"
                                 tools:text="Rp 500.000" />
@@ -151,7 +151,7 @@
                                 android:id="@+id/tvTotalMoney"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/surface_white"
+                                android:textColor="@color/on_brand"
                                 android:textSize="16sp"
                                 android:textStyle="bold"
                                 tools:text="Rp 500.000" />
@@ -166,7 +166,7 @@
                         android:background="@drawable/bg_allowance"
                         android:paddingHorizontal="16dp"
                         android:paddingVertical="9dp"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/on_gold"
                         android:textSize="14sp"
                         android:visibility="gone"
                         tools:text="Rp 160.000 per hari cukup sampai 31 Des"
