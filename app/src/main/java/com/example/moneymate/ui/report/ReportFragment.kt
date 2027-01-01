@@ -24,6 +24,7 @@ import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.categoryTotals
 import com.example.moneymate.model.monthTotals
 import com.example.moneymate.ui.common.showIcon
+import com.example.moneymate.ui.main.MainActivity
 import com.example.moneymate.ui.main.ProfileViewModel
 import com.example.moneymate.ui.transaction.TransactionViewModel
 import com.example.moneymate.util.Dates
@@ -113,7 +114,7 @@ class ReportFragment : Fragment() {
 
         val totals = transactions.categoryTotals(month, selection.type, categories)
         binding.categoryTotals.removeAllViews()
-        totals.forEach { addCategoryRow(it, currency) }
+        totals.forEach { addCategoryRow(it, selection, currency) }
         binding.tvEmptyCategories.isVisible = totals.isEmpty()
         binding.tvEmptyCategories.setText(
             if (selection.type == TransactionType.INCOME) {
@@ -124,7 +125,9 @@ class ReportFragment : Fragment() {
         )
     }
 
-    private fun addCategoryRow(total: CategoryTotal, currency: HomeCurrency) {
+    private fun addCategoryRow(
+        total: CategoryTotal, selection: ReportSelection, currency: HomeCurrency
+    ) {
         val row = ItemCategoryTotalBinding.inflate(layoutInflater, binding.categoryTotals, true)
         val percent = (total.share * 100).roundToInt()
         row.tvIcon.showIcon(total.category)
@@ -146,6 +149,10 @@ class ReportFragment : Fragment() {
             )
         )
         row.progressShare.progress = (total.share * row.progressShare.max).roundToInt()
+        row.root.setOnClickListener {
+            (requireActivity() as MainActivity)
+                .openCategory(selection.month, selection.type, total.category.id)
+        }
     }
 
     override fun onDestroyView() {

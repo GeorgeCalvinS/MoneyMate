@@ -28,6 +28,36 @@ class MonthlyReportTest {
     )
 
     @Test
+    fun categoryDetailMatchesItsRowInTheReport() {
+        val row = transactions.categoryTotals(december, TransactionType.EXPENSE, categories)
+            .first { it.category.id == "mahasiswa_makan" }
+        val detail = transactions.categoryDetail(
+            december, TransactionType.EXPENSE, categories, "mahasiswa_makan"
+        )
+
+        assertEquals(CategoryTotal(detail.category, detail.total, detail.share), row)
+        assertEquals(transactions.take(2), detail.transactions)
+        assertEquals(37_500, detail.average)
+    }
+
+    @Test
+    fun categoryDetailCountsOnlyYourShareOfASplitBill() {
+        val detail = transactions.categoryDetail(
+            december, TransactionType.EXPENSE, categories, "mahasiswa_hiburan"
+        )
+        assertEquals(25_000, detail.total)
+    }
+
+    @Test
+    fun emptyCategoryDetailHasNoAverage() {
+        val detail = transactions.categoryDetail(
+            december, TransactionType.EXPENSE, categories, "mahasiswa_kos"
+        )
+        assertEquals(CategoryDetail(detail.category, emptyList(), total = 0, share = 0f), detail)
+        assertEquals(0, detail.average)
+    }
+
+    @Test
     fun categoriesAreSortedAndAddUpToTheMonthTotal() {
         val totals = transactions.categoryTotals(december, TransactionType.EXPENSE, categories)
 

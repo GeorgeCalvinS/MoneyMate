@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.moneymate.R
 import com.example.moneymate.databinding.ActivityMainBinding
+import com.example.moneymate.model.TransactionType
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.model.UserRole
 import com.example.moneymate.ui.auth.openHome
@@ -20,6 +21,7 @@ import com.example.moneymate.ui.common.showEventsFrom
 import com.example.moneymate.ui.dashboard.DashboardFragment
 import com.example.moneymate.ui.lock.LockedScreen
 import com.example.moneymate.ui.profile.ProfileFragment
+import com.example.moneymate.ui.report.CategoryFragment
 import com.example.moneymate.ui.report.ReportFragment
 import com.example.moneymate.ui.savings.SavingsFragment
 import com.example.moneymate.ui.savings.SavingsViewModel
@@ -33,6 +35,7 @@ import com.example.moneymate.util.isNightMode
 import com.example.moneymate.util.padForSystemBars
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
+import java.util.Date
 
 class MainActivity : AppCompatActivity(), LockedScreen {
 
@@ -126,9 +129,14 @@ class MainActivity : AppCompatActivity(), LockedScreen {
 
     fun openProfile() = openOnTop(ProfileFragment())
 
-    private fun openOnTop(fragment: Fragment) {
+    /** Dibuka di atas Laporan. */
+    fun openCategory(month: Date, type: TransactionType, categoryId: String) =
+        openOnTop(CategoryFragment.of(month, type, categoryId), depth = 1)
+
+    /** [depth] adalah banyaknya layar yang sudah terbuka di atas tab. */
+    private fun openOnTop(fragment: Fragment, depth: Int = 0) {
         // Dua ketukan cepat tidak membuka dua layar.
-        if (supportFragmentManager.backStackEntryCount > 0) return
+        if (supportFragmentManager.backStackEntryCount != depth) return
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)
             .addToBackStack(null)

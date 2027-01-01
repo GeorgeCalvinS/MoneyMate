@@ -296,6 +296,11 @@
     <string name="chart_title">Pemasukan dan pengeluaran per bulan</string>
     <string name="chart_month_description">%1$s: pemasukan %2$s, pengeluaran %3$s</string>
     <string name="by_category">Per kategori</string>
+    <string name="category_average">Rata-rata per transaksi</string>
+    <string name="category_count">Jumlah transaksi</string>
+    <string name="category_share_expense">%1$s dari semua pengeluaran</string>
+    <string name="category_share_income">%1$s dari semua pemasukan</string>
+    <string name="no_transactions_in_category">Tidak ada transaksi di kategori ini</string>
     <string name="less_than_one_percent">&lt;1%</string>
     <string name="no_income_this_month">Tidak ada pemasukan di bulan ini</string>
     <string name="no_expense_this_month">Tidak ada pengeluaran di bulan ini</string>
