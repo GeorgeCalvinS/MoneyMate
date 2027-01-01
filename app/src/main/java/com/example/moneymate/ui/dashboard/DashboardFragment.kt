@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -16,6 +17,7 @@ import com.example.moneymate.databinding.FragmentDashboardBinding
 import com.example.moneymate.model.BalanceGoal
 import com.example.moneymate.model.Category
 import com.example.moneymate.model.HomeCurrency
+import com.example.moneymate.model.MonthlyBudget
 import com.example.moneymate.model.Transaction
 import com.example.moneymate.model.TransactionSummary
 import com.example.moneymate.model.UserProfile
@@ -70,6 +72,7 @@ class DashboardFragment : Fragment() {
         binding.btnOpenReport.setOnClickListener { main.openReport() }
         binding.groupWallets.setOnClickListener { main.openSavings() }
         binding.cardBalanceGoal.setOnClickListener { BalanceGoalSheet.show(parentFragmentManager) }
+        binding.cardBudget.setOnClickListener { BudgetSheet.show(parentFragmentManager) }
         binding.btnSeeAll.setOnClickListener { main.openTransactions() }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -81,18 +84,18 @@ class DashboardFragment : Fragment() {
                         savingsViewModel.goals.filterNotNull(),
                         profileViewModel.profile.filterNotNull()
                     ) { transactions, goals, profile ->
-                        renderBalance(
-                            walletsOf(transactions, goals), profile.balanceGoal, profile.currency
-                        )
+                        val expense = TransactionSummary.of(transactions, month = Date()).expense
+                        renderBalance(walletsOf(transactions, goals), expense, profile)
+                        renderBudget(expense, profile.budget, profile.currency)
                     }.collect()
                 }
                 combine(
                     transactionViewModel.transactions.filterNotNull(),
                     transactionViewModel.categories,
-                    profileViewModel.currency,
+                    profileViewModel.profile.filterNotNull(),
                     ::Triple
-                ).collect { (transactions, categories, currency) ->
-                    renderTransactions(transactions, categories, currency)
+                ).collect { (transactions, categories, profile) ->
+                    renderTransactions(transactions, categories, profile)
                 }
             }
         }
@@ -103,14 +106,18 @@ class DashboardFragment : Fragment() {
         binding.btnProfile.text = profile.name.take(1).uppercase()
     }
 
-    private fun renderBalance(wallets: Wallets, goal: BalanceGoal?, currency: HomeCurrency) {
+    private fun renderBalance(wallets: Wallets, expense: Long, profile: UserProfile) {
+        val goal = profile.balanceGoal
+        val currency = profile.currency
         val now = Date()
         binding.tvTotalBalance.text = currency.format(wallets.main)
         binding.groupWallets.isVisible = wallets.savings > 0
         binding.tvInSavings.text = currency.format(wallets.savings)
         binding.tvTotalMoney.text = currency.format(wallets.total)
 
-        val allowance = dailyAllowance(wallets.main, today = now, goal = goal)
+        val allowance = dailyAllowance(
+            wallets.main, today = now, goal = goal, budgetLeft = profile.budget?.remaining(expense)
+        )
         binding.tvAllowance.isVisible = allowance.amount > 0
         binding.tvAllowance.text = getString(
             R.string.allowance,
@@ -150,16 +157,43 @@ class DashboardFragment : Fragment() {
         }
     }
 
-    private fun renderTransactions(transactions: List<Transaction>, categories: List<Category>,
-        currency: HomeCurrency) {
+    private fun renderBudget(expense: Long, budget: MonthlyBudget?, currency: HomeCurrency) {
+        val isOver = budget != null && budget.isOver(expense)
+        binding.tvBudgetTitle.setText(
+            if (budget == null) R.string.budget_add else R.string.budget_title
+        )
+        binding.tvBudgetStatus.text = when {
+            budget == null -> getString(R.string.budget_empty)
+            isOver -> getString(
+                R.string.budget_over,
+                currency.format(-budget.remaining(expense)), currency.format(budget.amount)
+            )
+            else -> getString(
+                R.string.budget_left,
+                currency.format(budget.remaining(expense)), currency.format(budget.amount)
+            )
+        }
+        binding.tvBudgetStatus.setTextColor(
+            ContextCompat.getColor(
+                requireContext(), if (isOver) R.color.danger_text else R.color.text_secondary
+            )
+        )
+    }
+
+    private fun renderTransactions(
+        transactions: List<Transaction>, categories: List<Category>, profile: UserProfile
+    ) {
+        val currency = profile.currency
         val now = Date()
         val summary = TransactionSummary.of(transactions, month = now)
-        val spentPercent = summary.spentPercent
+        // Dibandingkan dengan anggaran jika ada, atau dengan pemasukan jika tidak.
+        val budget = profile.budget
+        val spentPercent = budget?.usedPercent(summary.expense) ?: summary.spentPercent
         binding.tvMonth.text = Dates.monthLabel(now)
-        binding.tvSpentShare.text = if (spentPercent == null) {
-            getString(R.string.no_income_yet)
-        } else {
-            getString(R.string.spent_share, spentPercent)
+        binding.tvSpentShare.text = when {
+            spentPercent == null -> getString(R.string.no_income_yet)
+            budget != null -> getString(R.string.budget_share, spentPercent)
+            else -> getString(R.string.spent_share, spentPercent)
         }
         // Sedikit pun pengeluarannya tetap terlihat di batangnya.
         binding.progressSpent.progress =

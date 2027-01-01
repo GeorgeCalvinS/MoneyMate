@@ -14,6 +14,7 @@ Dibuat dengan **Kotlin** dan **Firebase**, memakai paket gratis (Spark) tanpa ka
 | Catat, ubah, cari, dan hapus transaksi, juga saat offline | ✓ | ✓ | |
 | Tabungan sebagai dompet sendiri, terpisah dari saldo utama | ✓ | ✓ | |
 | Target saldo: punya sejumlah uang pada tanggal tertentu | ✓ | ✓ | |
+| Anggaran bulanan: batas pengeluaran, dengan sisa dan persennya di Beranda | ✓ | ✓ | |
 | Mata uang utama, dan transaksi dalam 16 mata uang dengan kurs otomatis | ✓ | ✓ | |
 | Laporan dan grafik bulanan per kategori | ✓ | ✓ | |
 | Scan struk: foto dibaca Gemini, lalu diperiksa pengguna | ✓ | ✓ | |

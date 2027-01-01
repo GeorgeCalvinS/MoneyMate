@@ -10,6 +10,7 @@ import com.example.moneymate.model.BalanceGoal
 import com.example.moneymate.model.Currency
 import com.example.moneymate.model.ExchangeRates
 import com.example.moneymate.model.HomeCurrency
+import com.example.moneymate.model.MonthlyBudget
 import com.example.moneymate.model.UserProfile
 import com.example.moneymate.ui.common.UiEvents
 import kotlinx.coroutines.flow.Flow
@@ -71,6 +72,21 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
 
     private fun writeBalanceGoal(goal: BalanceGoal?) {
         repository.setBalanceGoal(goal)
+            .addOnFailureListener { events.show(R.string.error_save_profile) }
+    }
+
+    fun setBudget(budget: MonthlyBudget?) {
+        val previous = _profile.value?.budget
+        writeBudget(budget)
+        if (budget == null) {
+            events.show(R.string.budget_deleted, undo = { writeBudget(previous) })
+        } else {
+            events.show(R.string.budget_saved)
+        }
+    }
+
+    private fun writeBudget(budget: MonthlyBudget?) {
+        repository.setBudget(budget)
             .addOnFailureListener { events.show(R.string.error_save_profile) }
     }
 
