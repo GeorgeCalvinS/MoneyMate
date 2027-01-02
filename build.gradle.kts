@@ -2,7 +2,7 @@
 buildscript {
     dependencies {
         // Firebase membutuhkan Kotlin yang lebih baru daripada bawaan Android Gradle Plugin.
-        classpath(libs.kotlin.gradle.plugin)
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     }
 }
 
